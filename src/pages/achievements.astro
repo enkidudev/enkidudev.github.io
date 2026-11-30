@@ -1,26 +1,31 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
-import { bountySummary, competitions, labs, podiums, wins } from "../data/achievements";
+import { bountySummary, competitions, labs, nationalWins, wins } from "../data/achievements";
 
 const placements = ["", "1st", "2nd", "3rd", "4th"];
 ---
-<BaseLayout title="Achievements" description="Arman Mishra’s CTF results, private bug bounty outcomes, HackVerse contributions, and lab progress.">
+<BaseLayout title="Achievements" description="Arman Mishra’s 10 CTF wins, 5 national victories, first-place PhishGuard hackathon project, vulnerability research, and challenge development.">
   <header class="page-hero container">
     <h1>Achievements</h1>
-    <p class="lead">{wins} CTF wins and {podiums} podium finishes, alongside independent vulnerability research and challenge development.</p>
+    <p class="lead">{wins} CTF victories, including {nationalWins} national victories, alongside independent vulnerability research and security project development.</p>
   </header>
   <section class="container section timeline">
     <article class="timeline-item">
-      <h2>CTF results</h2>
+      <h2>Selected CTF results</h2>
       <div class="table-scroll" role="region" aria-label="CTF results table" tabindex="0">
         <table class="results-table">
-          <caption>Competition results, 2025–2026</caption>
+          <caption>Selected competition placements, 2025–2026 (not a complete list of all wins)</caption>
           <thead><tr><th scope="col">Event</th><th scope="col">Place</th><th scope="col">Format</th><th scope="col">Details</th></tr></thead>
           <tbody>{competitions.map(({ event, place, format, participation, detail }) => (
             <tr><th scope="row">{event}</th><td>{placements[place]}</td><td>{participation === "Solo" ? "Solo entry" : format}</td><td>{detail ?? "—"}</td></tr>
           ))}</tbody>
         </table>
       </div>
+    </article>
+    <article class="timeline-item">
+      <h2>Hackathon — first place overall</h2>
+      <p><a class="inline-link" href="/projects/phishguard/">PhishGuard</a> won first place overall at a cybersecurity hackathon in November 2026. It is a consent-based phishing awareness platform with a simulated inbox, coaching, and baseline/follow-up assessments.</p>
+      <a class="text-link" href="https://github.com/enkidudev/PhishGuard">View the project on GitHub ↗</a>
     </article>
     <article class="timeline-item">
       <h2>Vulnerability research</h2>
