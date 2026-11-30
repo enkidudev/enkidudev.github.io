@@ -3,9 +3,9 @@ export const profile = {
   alias: "Enkidu",
   title: "Penetration Tester",
   availability: "Open to penetration testing and red team internships",
-  tagline: "The wild man learnt to enumerate.",
+  tagline: "The wild man learned to enumerate.",
   email: "contact@armanmishra.in",
-  linkedin: "https://www.linkedin.com/in/armanmishra/",
+  linkedin: "https://www.linkedin.com/in/arman-cybersec/",
   github: "https://github.com/enkidudev",
   education: "BCA, specialization in cybersecurity",
   university: "Lovely Professional University",
@@ -38,7 +38,7 @@ export const certifications = [
 export const skillGroups = [
   {
     title: "Programming & scripting",
-    items: ["Python", "C", "C++", "Bash"],
+    items: ["Python", "C", "C++", "Bash", "TypeScript", "SQL"],
   },
   {
     title: "Reconnaissance & network discovery",
@@ -62,7 +62,7 @@ export const skillGroups = [
   },
   {
     title: "Pivoting & personal tooling",
-    items: ["Ligolo-ng", "Shredder", "INK"],
+    items: ["Ligolo-ng", "Shredder", "INK", "Houdini", "SCOPE", "PhishGuard"],
   },
 ];
 
