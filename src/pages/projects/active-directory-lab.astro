@@ -2,33 +2,55 @@
 import BaseLayout from "../../components/BaseLayout.astro";
 import { projects } from "../../data/projects";
 
-const project = projects[2];
+const project = projects.find((item) => item.title === "Project Outer Heaven")!;
 ---
-<BaseLayout title="Active Directory Attack Lab" description={project.description} work={{ type: "CreativeWork" }}>
+<BaseLayout title="Project Outer Heaven | Active Directory Lab" description={project.description} work={{ type: "CreativeWork" }}>
   <header class="page-hero container">
-    <p class="eyebrow">Project / Lab engineering</p>
-    <h1>Active Directory Attack Lab</h1>
+    <p class="eyebrow">Project / Active Directory red-team lab</p>
+    <h1>Project Outer Heaven</h1>
     <a class="text-link" href="/projects/">← All projects</a>
-    <p class="lead">An isolated Windows domain for studying how endpoint configuration and authentication affect domain-wide exposure.</p>
+    <p class="lead">A hardened Windows Server 2025 domain designed for realistic, multi-stage Active Directory testing. Built locally, with deliberate attack paths and just enough defender telemetry to understand the evidence.</p>
   </header>
   <section class="container section">
-    <figure class="lab-topology">
-      <div class="topology-node dc-node"><span>Domain controller</span><strong>Windows Server 2019</strong><small>Active Directory Domain Services</small></div>
-      <div class="topology-branches">
-        <div class="topology-node"><span>Domain member</span><strong>Windows 10 · Workstation A</strong></div>
-        <div class="topology-node"><span>Domain member</span><strong>Windows 10 · Workstation B</strong></div>
+    <figure class="lab-topology" aria-label="Outer Heaven lab topology and build status">
+      <div class="topology-node dc-node">
+        <span>Configured and verified · Domain controller</span>
+        <strong>OH-DC01</strong>
+        <small>Windows Server 2025 · AD DS and DNS · 10.77.10.10</small>
       </div>
-      <figcaption>Logical topology of the isolated lab. The workstation labels are generic.</figcaption>
+      <div class="topology-branches">
+        <div class="topology-node">
+          <span>Next · Workstation setup</span>
+          <strong>OH-WS01</strong>
+          <small>Windows 11 · Domain join pending · planned 10.77.10.101</small>
+        </div>
+        <div class="topology-node">
+          <span>Later phase · Attack-path expansion</span>
+          <strong>Additional targets</strong>
+          <small>Not yet provisioned</small>
+        </div>
+      </div>
+      <figcaption>Current and planned lab components. Only the domain controller is configured and domain-validated at this stage.</figcaption>
     </figure>
     <div class="content-layout">
-      <aside class="side-note"><span>Research question</span><strong>How far can an endpoint weakness reach when systems share an identity boundary?</strong></aside>
+      <aside class="side-note">
+        <span>Lab objective</span>
+        <strong>Can a realistic, hardened Windows domain still expose useful attack paths through identity and permission relationships?</strong>
+      </aside>
       <div class="prose">
         <h2>Environment</h2>
-        <p>I configured a Windows Server 2019 domain controller and joined two Windows 10 workstations by hand. This gave me a controlled environment for comparing workstation behavior, domain authentication, and identity permissions.</p>
-        <h2>Security concepts</h2>
-        <p>The exercises covered Windows credential storage, shortcut handling, Kerberos service accounts, legacy name resolution, and NTLM authentication. Several paths reached domain-level impact in the lab.</p>
-        <h2>What I learned</h2>
-        <p>Assessing an authentication issue requires tracing the affected identity, the systems that trust it, and the permissions it carries. Controls such as signing, credential isolation, and tighter service account management address different parts of that chain.</p>
+        <p>The lab domain is <code>corp.outerheaven.test</code>. Its first domain controller, <code>OH-DC01</code>, runs Windows Server 2025 with Active Directory Domain Services and DNS. Domain-controller advertising, key services, SYSVOL, NETLOGON, and DNS resolution have been verified.</p>
+        <p>The directory uses organizational units for Command, Security, and IT, with separate personnel, privileged identities, role-based groups, and scoped password-reset delegation. The directory structure is designed to support later identity-focused scenarios.</p>
+
+        <h2>Security baseline</h2>
+        <p>Rather than starting with an intentionally wide-open domain, I configured SMB signing, disabled SMBv1, enforced LDAP channel binding, and applied a 14-character minimum password length with complexity and account lockout. Auditing covers logon events, privileged logons, process creation with command lines, and PowerShell script-block and module activity.</p>
+
+        <h2>Build status</h2>
+        <p>The domain controller and baseline are operational. A Windows 11 workstation, <code>OH-WS01</code>, has been created but still needs its hostname, static address, DNS configuration, and domain join. The multi-stage red-team paths are a planned next step, not completed exploitation results.</p>
+
+        <h2>What I want to test</h2>
+        <p>The focus is on careful enumeration, understanding the consequences of delegated permissions, tracing authentication relationships, and building attack chains that require more than a single misconfiguration. Targeted telemetry will help compare what the operator discovers with what a defender could investigate.</p>
+
         <div class="tag-list">{project.stack.map((tag) => <span class="tag">{tag}</span>)}</div>
       </div>
     </div>

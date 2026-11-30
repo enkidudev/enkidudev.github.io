@@ -4,7 +4,7 @@ import BaseLayout from "../components/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import FieldNote from "../components/FieldNote.astro";
 import { profile } from "../data/profile";
-import { wins, podiums } from "../data/achievements";
+import { wins, nationalWins } from "../data/achievements";
 import { projects } from "../data/projects";
 import { writeups } from "../data/writeups";
 
@@ -22,7 +22,7 @@ const expertise = [
         <h1 id="home-title">Arman <em>Mishra.</em></h1>
         <p class="hero-tagline">{profile.tagline}</p>
         <p class="hero-description">I test web apps, APIs, internal networks, and Active Directory. I build tools to make assessments easier to document and reproduce.</p>
-        <p class="hero-proof"><a href="/certifications/">CPTS · PJPT</a> <span aria-hidden="true">·</span> <a href="/achievements/">{wins} CTF wins · {podiums} podiums · HTB Dante completed</a></p>
+        <p class="hero-proof"><a href="/certifications/">CPTS · PJPT</a> <span aria-hidden="true">·</span> <a href="/achievements/">{wins} CTF wins · {nationalWins} national wins · HTB Dante completed</a></p>
         <div class="hero-actions">
           <a class="button button-primary" href="/about/" data-astro-prefetch>About me <Icon name="lucide:arrow-up-right" /></a>
           <a class="button button-secondary" href="/projects/" data-astro-prefetch>Explore projects</a>
@@ -66,7 +66,7 @@ const expertise = [
   </section>
 
   <section class="container section">
-    <h2 class="section-title">Tools and lab work</h2>
+    <h2 class="section-title">Tools, simulations, and lab work</h2>
     <div class="project-grid">
       {projects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}
     </div>
@@ -89,7 +89,7 @@ const expertise = [
   <section class="container section split-section">
     <div>
       <h2>Beyond the lab</h2>
-      <p>CTF competition wins, independent vulnerability disclosures, and challenge development for HackVerse.</p>
+      <p>CTF wins, a first-place hackathon project, independent vulnerability research, and challenge development for HackVerse.</p>
       <a class="text-link" href="/achievements/">Achievements and recognition <Icon name="lucide:arrow-up-right" /></a>
     </div>
     <div>

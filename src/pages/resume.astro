@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import { certifications, profile } from "../data/profile";
-import { bountySummary, labs, podiums, wins } from "../data/achievements";
+import { bountySummary, labs, nationalWins, wins } from "../data/achievements";
 const resumeUrl = "/resume/Arman_Mishra_Cybersecurity_Resume.pdf";
 ---
 <BaseLayout title="Résumé" description="Arman Mishra’s penetration testing résumé, certifications, research, projects, and education.">
@@ -32,15 +32,18 @@ const resumeUrl = "/resume/Arman_Mishra_Cybersecurity_Resume.pdf";
       <h2>Projects</h2>
       <ul>
         <li><a class="text-link" href="/projects/shredder/">Shredder</a> · Python CLI for service discovery and evidence-led triage.</li>
-        <li><a class="text-link" href="/projects/active-directory-lab/">Active Directory lab</a> · A hand-built domain controller and two Windows workstations.</li>
+        <li><a class="text-link" href="/projects/active-directory-lab/">Project Outer Heaven</a> · Ongoing Windows Server 2025 AD red-team lab with a validated domain controller, security baseline, and workstation onboarding in progress.</li>
         <li><a class="text-link" href="/projects/ink/">INK</a> · Open-source, encrypted assessment notebook with offline HTML export.</li>
+        <li><a class="text-link" href="/projects/houdini/">Houdini</a> · Python SSH honeypot with a simulated shell and JSONL telemetry.</li>
+        <li><a class="text-link" href="/projects/scope/">SCOPE</a> · Local security-record retention and integrity workspace.</li>
+        <li><a class="text-link" href="/projects/phishguard/">PhishGuard</a> · Consent-based phishing awareness platform; first place overall at a hackathon.</li>
         <li>Offline Security Field Manual · A private, searchable collection of playbooks, case studies, and reporting references.</li>
       </ul>
     </article>
     <article class="timeline-item">
       <h2>CTF competitions and challenge development</h2>
-      <p>{wins} wins and {podiums} podium finishes, including first at ROOTBREACH CTF (NITJ) in a field of 300+ teams.</p>
-      <p>As a ScriptJackers member, designed seven HackVerse challenges in October 2026, including four forensics challenges and three boxes.</p>
+      <p>{wins} CTF victories, including {nationalWins} national wins and first at ROOTBREACH CTF (NITJ) in a field of 300+ teams.</p>
+      <p>As a ScriptJackers member, designed seven HackVerse challenges in October 2026, including four forensics challenges and three boxes. PhishGuard placed first overall at a cybersecurity hackathon in November 2026.</p>
       <a class="text-link" href="/achievements/">View full competition results ↗</a>
     </article>
     <article class="timeline-item">

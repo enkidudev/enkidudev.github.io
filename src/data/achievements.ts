@@ -63,7 +63,9 @@ export const competitions = [
   },
 ];
 
-export const wins = competitions.filter(({ place }) => place === 1).length;
+// Reported career totals; the competition list above is a selection, not a complete history.
+export const wins = 10;
+export const nationalWins = 5;
 export const podiums = competitions.filter(({ place }) => place <= 3).length;
 
 export const labs = [

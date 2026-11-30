@@ -1,0 +1,41 @@
+---
+import { Icon } from "astro-icon/components";
+import BaseLayout from "../../components/BaseLayout.astro";
+import { projects } from "../../data/projects";
+
+const project = projects.find((item) => item.title === "Houdini")!;
+---
+<BaseLayout title="Houdini | SSH Honeypot" description={project.description} work={{ type: "CreativeWork" }}>
+  <header class="page-hero container">
+    <p class="eyebrow">Project / SSH deception &amp; telemetry</p>
+    <h1>Houdini</h1>
+    <p class="lead">A small SSH deception service that gives a visitor a convincing interactive shell without executing their commands on the host.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href={project.repository}>View source <Icon name="lucide:arrow-up-right" /></a>
+      <a class="button button-secondary" href="/projects/">All projects</a>
+    </div>
+  </header>
+  <section class="container section content-layout">
+    <figure class="project-flow">
+      <ol>
+        <li>Accept an SSH connection and record its handshake</li>
+        <li>Present a simulated, session-isolated Linux shell</li>
+        <li>Populate a virtual filesystem with fictional bait</li>
+        <li>Record commands and session events in JSONL</li>
+      </ol>
+      <figcaption>Houdini’s controlled deception and telemetry workflow.</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>Why I built it</h2>
+      <p>I wanted to explore what an interactive SSH honeypot should expose to a visitor, and what useful activity an analyst could recover from the session afterward. A connection banner alone reveals far less than a simulated environment that can accept commands.</p>
+      <h2>How it works</h2>
+      <p>Houdini uses Python and Paramiko to handle SSH transport, password authentication, and shell sessions. Commands such as <code>whoami</code>, <code>ls</code>, <code>cat</code>, and network-inspection commands return simulated results. Each session gets its own in-memory filesystem, so commands never run against the host operating system.</p>
+      <h2>Evidence collected</h2>
+      <p>Structured JSONL events record connections, SSH negotiation, authentication outcomes, entered commands, bait references, and session lifetimes. Basic rules group activity into categories such as reconnaissance and sensitive-file access. These labels are leads for analysis, not evidence of attacker intent by themselves.</p>
+      <h2>Deployment and limits</h2>
+      <p>A Docker deployment runs as an unprivileged user with a read-only container filesystem, reduced privileges, resource limits, and a loopback-only published port. The current project is intended for local experimentation and controlled networks, not direct exposure to the public internet.</p>
+      <div class="tag-list">{project.stack.map((tag) => <span class="tag">{tag}</span>)}</div>
+      <a class="text-link section-end-link" href={project.repository + "/blob/main/README.md"}>Setup and documentation <Icon name="lucide:arrow-up-right" /></a>
+    </div>
+  </section>
+</BaseLayout>
