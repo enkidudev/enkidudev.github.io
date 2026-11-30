@@ -1,5 +1,11 @@
 export const competitions = [
   {
+    event: "CyberArena CTF 2026",
+    place: 1,
+    format: "Team",
+    detail: "~150 participants · non-national event",
+  },
+  {
     event: "ROOTBREACH CTF 2026 (NITJ)",
     place: 1,
     format: "Team",
