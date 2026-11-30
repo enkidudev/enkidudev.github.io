@@ -9,50 +9,186 @@ const project = projects.find((item) => item.title === "Project Outer Heaven")!;
     <p class="eyebrow">Project / Active Directory red-team lab</p>
     <h1>Project Outer Heaven</h1>
     <a class="text-link" href="/projects/">← All projects</a>
-    <p class="lead">A hardened Windows Server 2025 domain designed for realistic, multi-stage Active Directory testing. Built locally, with deliberate attack paths and just enough defender telemetry to understand the evidence.</p>
+    <p class="lead">A multi-host Active Directory lab built on an isolated VMware network. The goal is to study realistic, multi-stage attack paths against a hardened enterprise-style environment, with targeted defender visibility.</p>
   </header>
+
   <section class="container section">
-    <figure class="lab-topology" aria-label="Outer Heaven lab topology and build status">
-      <div class="topology-node dc-node">
-        <span>Configured and verified · Domain controller</span>
-        <strong>OH-DC01</strong>
-        <small>Windows Server 2025 · AD DS and DNS · 10.77.10.10</small>
-      </div>
-      <div class="topology-branches">
-        <div class="topology-node">
-          <span>Next · Workstation setup</span>
-          <strong>OH-WS01</strong>
-          <small>Windows 11 · Domain join pending · planned 10.77.10.101</small>
+    <figure class="oh-topology" aria-labelledby="oh-topology-title">
+      <div class="oh-topology-heading">
+        <div>
+          <p class="eyebrow">Infrastructure / Current build and planned expansion</p>
+          <h2 id="oh-topology-title">Outer Heaven topology</h2>
         </div>
-        <div class="topology-node">
-          <span>Later phase · Attack-path expansion</span>
-          <strong>Additional targets</strong>
-          <small>Not yet provisioned</small>
+        <div class="oh-legend" aria-label="Build status legend">
+          <span><i class="oh-dot oh-dot-live" aria-hidden="true"></i> Built</span>
+          <span><i class="oh-dot oh-dot-progress" aria-hidden="true"></i> In progress</span>
+          <span><i class="oh-dot oh-dot-planned" aria-hidden="true"></i> Planned</span>
         </div>
       </div>
-      <figcaption>Current and planned lab components. Only the domain controller is configured and domain-validated at this stage.</figcaption>
+
+      <div class="oh-network">
+        <span>ISOLATED LAB NETWORK</span>
+        <strong>VMware VMnet2 · 10.77.10.0/24</strong>
+        <small>Host-only · Static addressing · DNS via OH-DC01 · No external gateway</small>
+      </div>
+
+      <div class="oh-tier">
+        <h3>Domain infrastructure <small>Windows Server 2025</small></h3>
+        <div class="oh-node-grid">
+          <article class="oh-node oh-node-live">
+            <span class="oh-status">Built &amp; verified</span>
+            <strong>OH-DC01</strong>
+            <p>Domain controller · Windows Server 2025</p>
+            <small>10.77.10.10 · Active Directory Domain Services, DNS, organizational units, groups, and delegated permissions</small>
+          </article>
+          <article class="oh-node oh-node-live">
+            <span class="oh-status">Built &amp; domain-joined</span>
+            <strong>OH-FS01</strong>
+            <p>File server · Windows Server 2025</p>
+            <small>10.77.10.20 · SMB / NTFS shares, access-control configuration, auditing, and baseline snapshot</small>
+          </article>
+        </div>
+      </div>
+
+      <div class="oh-tier">
+        <h3>Domain workstations <small>Windows 11 Enterprise target builds</small></h3>
+        <div class="oh-node-grid">
+          <article class="oh-node oh-node-progress">
+            <span class="oh-status">VM created · Domain join pending</span>
+            <strong>OH-WS01</strong>
+            <p>Employee workstation · Windows 11 Enterprise target</p>
+            <small>Planned 10.77.10.101 · Hostname, static IP, DNS, and domain membership still being configured</small>
+          </article>
+          <article class="oh-node oh-node-planned">
+            <span class="oh-status">Planned</span>
+            <strong>OH-WS02</strong>
+            <p>Operations workstation · Windows 11 Enterprise</p>
+            <small>Second user endpoint for identity, permissions, and lateral-movement scenarios · IP not assigned</small>
+          </article>
+        </div>
+      </div>
+
+      <div class="oh-tier">
+        <h3>Operations and security <small>Later build phases</small></h3>
+        <div class="oh-node-grid oh-node-grid-three">
+          <article class="oh-node oh-node-planned">
+            <span class="oh-status">Planned</span>
+            <strong>OH-MGMT01</strong>
+            <p>Administrative management</p>
+            <small>Management workflows and privileged access scenarios</small>
+          </article>
+          <article class="oh-node oh-node-planned">
+            <span class="oh-status">Planned</span>
+            <strong>OH-SOC01</strong>
+            <p>Security monitoring</p>
+            <small>Collect selected Windows events for attack/defender comparison</small>
+          </article>
+          <article class="oh-node oh-node-planned">
+            <span class="oh-status">Optional later phase</span>
+            <strong>OH-CA01</strong>
+            <p>Certificate authority / AD CS</p>
+            <small>Certificate-based identity and permission testing when added</small>
+          </article>
+        </div>
+      </div>
+
+      <div class="oh-tier">
+        <h3>Assessment workstation <small>Outside the Windows domain</small></h3>
+        <div class="oh-node-grid">
+          <article class="oh-node oh-node-live">
+            <span class="oh-status">Existing attacker VM</span>
+            <strong>PARROT</strong>
+            <p>Parrot Security Linux</p>
+            <small>Authorized red-team testing from the same isolated lab network</small>
+          </article>
+        </div>
+      </div>
+
+      <figcaption>Build status reflects the current lab record, not a completed attack exercise. Windows 11 Enterprise is the target workstation edition; only OH-WS01 has an initial VM so far. The management, SOC, and CA hosts are future additions.</figcaption>
     </figure>
+
     <div class="content-layout">
       <aside class="side-note">
         <span>Lab objective</span>
-        <strong>Can a realistic, hardened Windows domain still expose useful attack paths through identity and permission relationships?</strong>
+        <strong>Can a hardened Windows domain still present meaningful attack paths through permissions, credentials, and trusted services?</strong>
       </aside>
       <div class="prose">
         <h2>Environment</h2>
-        <p>The lab domain is <code>corp.outerheaven.test</code>. Its first domain controller, <code>OH-DC01</code>, runs Windows Server 2025 with Active Directory Domain Services and DNS. Domain-controller advertising, key services, SYSVOL, NETLOGON, and DNS resolution have been verified.</p>
-        <p>The directory uses organizational units for Command, Security, and IT, with separate personnel, privileged identities, role-based groups, and scoped password-reset delegation. The directory structure is designed to support later identity-focused scenarios.</p>
+        <p>Outer Heaven uses the private Active Directory domain <code>corp.outerheaven.test</code> on an isolated <code>10.77.10.0/24</code> VMware VMnet2 host-only network. Its foundation consists of two Windows Server 2025 systems: <code>OH-DC01</code> for AD DS and DNS, and <code>OH-FS01</code> for SMB file services.</p>
+        <p>The domain includes Command, Security, and IT organizational units, separate privileged accounts, security groups, and scoped delegation. The file server has been domain-joined and configured with multiple SMB shares, access controls, security logging, and a baseline snapshot.</p>
+
+        <h2>Windows endpoints</h2>
+        <p>The intended endpoint layout has <strong>two Windows 11 Enterprise workstations</strong>: <code>OH-WS01</code> for an employee role and <code>OH-WS02</code> for Operations. <code>OH-WS01</code> has been created as a VM, but its final configuration and domain join are pending. <code>OH-WS02</code> is planned, not yet provisioned.</p>
 
         <h2>Security baseline</h2>
-        <p>Rather than starting with an intentionally wide-open domain, I configured SMB signing, disabled SMBv1, enforced LDAP channel binding, and applied a 14-character minimum password length with complexity and account lockout. Auditing covers logon events, privileged logons, process creation with command lines, and PowerShell script-block and module activity.</p>
+        <p>The domain controller uses SMB signing, disabled SMBv1, enforced LDAP channel binding, and a password policy with a 14-character minimum, complexity, and lockout protection. Logon, privileged activity, process creation, and PowerShell script-block/module activity are audited. These controls are intended to make the lab less trivial than an intentionally unprotected domain.</p>
 
-        <h2>Build status</h2>
-        <p>The domain controller and baseline are operational. A Windows 11 workstation, <code>OH-WS01</code>, has been created but still needs its hostname, static address, DNS configuration, and domain join. The multi-stage red-team paths are a planned next step, not completed exploitation results.</p>
+        <h2>Expansion plan</h2>
+        <p><code>OH-MGMT01</code> will support management and privileged-operation scenarios; <code>OH-SOC01</code> is intended for lightweight event collection and investigation; and a later optional <code>OH-CA01</code> would introduce Active Directory Certificate Services. The Parrot testing VM is kept separate from the Windows domain.</p>
 
-        <h2>What I want to test</h2>
-        <p>The focus is on careful enumeration, understanding the consequences of delegated permissions, tracing authentication relationships, and building attack chains that require more than a single misconfiguration. Targeted telemetry will help compare what the operator discovers with what a defender could investigate.</p>
+        <h2>What I am building toward</h2>
+        <p>The focus is enumeration-first red teaming: tracing identities, permissions, authentication paths, file-share exposure, and multi-stage movement between machines. Defender telemetry will be used to compare the operator's observations with what a security analyst could investigate. These later attack chains are design goals, not completed exercises.</p>
 
         <div class="tag-list">{project.stack.map((tag) => <span class="tag">{tag}</span>)}</div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .oh-topology {
+    margin-bottom: clamp(32px, 5vw, 58px);
+    padding: clamp(18px, 3vw, 34px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .oh-topology-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+  .oh-topology-heading h2 { margin-top: 7px; font-size: clamp(2.2rem, 4vw, 3.6rem); }
+  .oh-legend { display: flex; gap: 15px; flex-wrap: wrap; color: var(--muted); font: .72rem/1.5 var(--mono); }
+  .oh-legend span { display: flex; align-items: center; gap: 6px; }
+  .oh-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+  .oh-dot-live { background: var(--accent); }
+  .oh-dot-progress { background: var(--gold); }
+  .oh-dot-planned { border: 1px solid var(--muted); }
+  .oh-network {
+    display: grid;
+    gap: 5px;
+    margin-top: 26px;
+    padding: 20px 22px;
+    border: 1px solid var(--accent);
+    background: var(--panel);
+    border-radius: 10px;
+  }
+  .oh-network span { color: var(--accent); font: .69rem/1.5 var(--mono); letter-spacing: .08em; }
+  .oh-network strong { font: clamp(1.35rem, 2.5vw, 2rem)/1.2 var(--serif); }
+  .oh-network small { color: var(--muted); font-size: .82rem; }
+  .oh-tier { position: relative; margin-top: 26px; padding-top: 17px; border-top: 1px solid var(--line); }
+  .oh-tier h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px 15px; margin-bottom: 14px; font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
+  .oh-tier h3 small { color: var(--muted); font: .72rem/1.5 var(--mono); }
+  .oh-node-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .oh-node-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oh-node {
+    min-width: 0;
+    padding: clamp(16px, 2.5vw, 23px);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--muted);
+    border-radius: 10px;
+    background: var(--bg);
+  }
+  .oh-node-live { border-left-color: var(--accent); }
+  .oh-node-progress { border-left-color: var(--gold); }
+  .oh-node-planned { border-style: dashed; }
+  .oh-status { display: block; margin-bottom: 8px; color: var(--gold); font: .7rem/1.5 var(--mono); }
+  .oh-node-live .oh-status { color: var(--accent); }
+  .oh-node strong { display: block; font: clamp(1.65rem, 3vw, 2.3rem)/1.1 var(--serif); }
+  .oh-node p { margin-top: 8px; color: var(--ink); font-size: .92rem; }
+  .oh-node small { display: block; margin-top: 10px; color: var(--muted); font-size: .79rem; line-height: 1.5; }
+  .oh-topology figcaption { margin-top: 22px; color: var(--muted); font-size: .81rem; }
+  @media (max-width: 800px) {
+    .oh-node-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 620px) {
+    .oh-node-grid, .oh-node-grid-three { grid-template-columns: 1fr; }
+  }
+</style>
