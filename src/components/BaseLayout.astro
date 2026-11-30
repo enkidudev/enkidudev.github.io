@@ -30,8 +30,8 @@ const pageTitle = title
   ? (fullTitle ? title : `${title} | ${profile.name}`)
   : `${profile.name} | ${profile.title} & Cybersecurity Researcher`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const socialCard = work ? Astro.url.pathname.split("/").filter(Boolean).join("-") : "";
-const socialImage = new URL(socialCard ? `/social/${socialCard}.jpg` : "/social-cover.jpg", Astro.site).href;
+// Use the existing site-wide social image until per-project cards are published.
+const socialImage = new URL("/social-cover.jpg", Astro.site).href;
 const siteUrl = Astro.site!.href;
 const person = {
   "@type": "Person",
@@ -86,7 +86,7 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={socialCard ? pageTitle : "An ink illustration of a wanderer facing a misty forest"} />
+    <meta property="og:image:alt" content="An ink illustration of a wanderer facing a misty forest" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
