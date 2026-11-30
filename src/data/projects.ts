@@ -29,8 +29,8 @@ export const projects = [
     category: "Active Directory red-team lab",
     status: "In progress",
     description:
-      "A hardened Windows Server 2025 domain lab built for realistic Active Directory attack paths, careful enumeration, and targeted defender telemetry. The domain controller is configured; workstation onboarding is next.",
-    stack: ["AD DS", "Windows Server 2025", "DNS", "Kerberos"],
+      "An isolated enterprise-style AD red-team lab with a Windows Server 2025 domain controller and file server, two planned Windows 11 Enterprise workstations, and future management and monitoring hosts.",
+    stack: ["Windows Server 2025", "AD DS", "SMB", "Windows 11 Enterprise"],
     href: "/projects/active-directory-lab/",
     repository: "",
     repositoryLabel: "",
