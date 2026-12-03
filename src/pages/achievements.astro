@@ -4,7 +4,7 @@ import { bountySummary, competitions, labs, nationalWins, wins } from "../data/a
 
 const placements = ["", "1st", "2nd", "3rd", "4th"];
 ---
-<BaseLayout title="Achievements" description="Arman Mishra’s 10 CTF wins, 5 national victories, first-place PhishGuard hackathon project, vulnerability research, and challenge development.">
+<BaseLayout title="Achievements" description={`Arman Mishra’s ${wins} CTF wins, ${nationalWins} national victories, first-place PhishGuard hackathon project, vulnerability research, and challenge development.`}>
   <header class="page-hero container">
     <h1>Achievements</h1>
     <p class="lead">{wins} CTF victories, including {nationalWins} national victories, alongside independent vulnerability research and security project development.</p>
