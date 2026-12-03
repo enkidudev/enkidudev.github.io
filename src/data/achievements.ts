@@ -18,10 +18,10 @@ export const competitions = [
     detail: "~90 teams",
   },
   {
-    event: "CYBERWAR CTF 2026",
+    event: "CYBERWAR CTF 2026 (2× winner)",
     place: 1,
     format: "Team",
-    detail: "300+ teams",
+    detail: "300+ teams · Highest individual rank",
   },
   {
     event: "QuickHeal BCA CTF 2026",
@@ -70,7 +70,7 @@ export const competitions = [
 ];
 
 // Reported career totals; the competition list above is a selection, not a complete history.
-export const wins = 10;
+export const wins = 11;
 export const nationalWins = 5;
 export const podiums = competitions.filter(({ place }) => place <= 3).length;
 
