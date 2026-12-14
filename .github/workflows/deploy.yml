@@ -47,6 +47,24 @@ jobs:
           rsync -a --delete --exclude=".git" writeups-source/ src/content/writeups/
           rm -rf writeups-source
 
+      - name: Prepare the Field Manual reader
+        run: |
+          archive="public/documents/field-manual-ui-refined.zip"
+          test -s "$archive"
+          rm -rf "$RUNNER_TEMP/field-manual" public/field-manual
+          mkdir -p "$RUNNER_TEMP/field-manual" public/field-manual
+          unzip -q "$archive" -d "$RUNNER_TEMP/field-manual"
+          rsync -a --delete "$RUNNER_TEMP/field-manual/The Field Manual/" public/field-manual/
+          test -s public/field-manual/index.html
+          test -s public/field-manual/assets/site.css
+          test -s public/field-manual/assets/site.js
+          test -s public/field-manual/assets/search-index.js
+          html_count=$(find public/field-manual -type f -name '*.html' | wc -l)
+          test "$html_count" -eq 313
+          node --check public/field-manual/assets/site.js
+          node --check public/field-manual/assets/search-index.js
+          echo "Prepared Field Manual reader: $html_count HTML pages."
+      
       - name: Install dependencies
         run: npm install
 

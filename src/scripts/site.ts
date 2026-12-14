@@ -10,6 +10,53 @@ function initializeReveals() {
   if (document.querySelector(details)) reveal(details, gentle);
 }
 
+function initializeFieldManualBook(signal: AbortSignal) {
+  const intro = document.querySelector<HTMLElement>("[data-book-intro]");
+  const frame = document.querySelector<HTMLIFrameElement>("[data-manual-frame]");
+  const skip = document.querySelector<HTMLButtonElement>("[data-book-skip]");
+  if (!intro || !frame) return;
+
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (motion.matches) {
+    intro.hidden = true;
+    return;
+  }
+
+  frame.inert = true;
+  frame.setAttribute("aria-hidden", "true");
+  let openTimer = 0;
+  let revealTimer = 0;
+  let finished = false;
+
+  const revealManual = () => {
+    if (finished) return;
+    finished = true;
+    window.clearTimeout(openTimer);
+    window.clearTimeout(revealTimer);
+    intro.classList.add("is-finished");
+    revealTimer = window.setTimeout(() => {
+      intro.hidden = true;
+      frame.inert = false;
+      frame.removeAttribute("aria-hidden");
+    }, 400);
+  };
+
+  skip?.addEventListener("click", revealManual, { signal });
+  motion.addEventListener("change", (event) => {
+    if (event.matches) revealManual();
+  }, { signal });
+  signal.addEventListener("abort", () => {
+    window.clearTimeout(openTimer);
+    window.clearTimeout(revealTimer);
+  }, { once: true });
+
+  openTimer = window.setTimeout(() => {
+    if (signal.aborted) return;
+    intro.classList.add("is-opening");
+    revealTimer = window.setTimeout(revealManual, 1520);
+  }, 120);
+}
+
 function initializeTypewriter(signal: AbortSignal) {
   const typed = document.querySelector<HTMLElement>("[data-typewriter]");
   const toggle = document.querySelector<HTMLButtonElement>("[data-typewriter-toggle]");
@@ -153,6 +200,7 @@ function initializePage() {
   initializeReveals();
   initializeTypewriter(signal);
   initializeAscii(signal);
+  initializeFieldManualBook(signal);
 
   const navigation = document.querySelector<HTMLDetailsElement>("[data-mobile-nav]");
   navigation?.addEventListener("keydown", (event) => {
