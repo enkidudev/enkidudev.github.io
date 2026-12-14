@@ -22,6 +22,7 @@ function initializeFieldManualBook(signal: AbortSignal) {
     return;
   }
 
+  intro.hidden = false;
   frame.inert = true;
   frame.setAttribute("aria-hidden", "true");
   let openTimer = 0;
@@ -48,6 +49,9 @@ function initializeFieldManualBook(signal: AbortSignal) {
   signal.addEventListener("abort", () => {
     window.clearTimeout(openTimer);
     window.clearTimeout(revealTimer);
+    intro.hidden = true;
+    frame.inert = false;
+    frame.removeAttribute("aria-hidden");
   }, { once: true });
 
   openTimer = window.setTimeout(() => {

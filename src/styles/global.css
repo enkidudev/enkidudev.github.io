@@ -271,7 +271,7 @@ summary::-webkit-details-marker { display: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .header-inner { grid-template-columns: 1fr auto; }
   .nav-links, .header-resume { display: none; }
   .mobile-nav { display: block; }

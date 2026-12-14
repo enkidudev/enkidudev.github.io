@@ -52,17 +52,17 @@ jobs:
           archive="public/documents/field-manual-ui-refined.zip"
           test -s "$archive"
           rm -rf "$RUNNER_TEMP/field-manual" public/field-manual
-          mkdir -p "$RUNNER_TEMP/field-manual" public/field-manual
+          mkdir -p "$RUNNER_TEMP/field-manual" public/field-manual/reader
           unzip -q "$archive" -d "$RUNNER_TEMP/field-manual"
-          rsync -a --delete "$RUNNER_TEMP/field-manual/The Field Manual/" public/field-manual/
-          test -s public/field-manual/index.html
-          test -s public/field-manual/assets/site.css
-          test -s public/field-manual/assets/site.js
-          test -s public/field-manual/assets/search-index.js
-          html_count=$(find public/field-manual -type f -name '*.html' | wc -l)
+          rsync -a --delete "$RUNNER_TEMP/field-manual/The Field Manual/" public/field-manual/reader/
+          test -s public/field-manual/reader/index.html
+          test -s public/field-manual/reader/assets/site.css
+          test -s public/field-manual/reader/assets/site.js
+          test -s public/field-manual/reader/assets/search-index.js
+          html_count=$(find public/field-manual/reader -type f -name '*.html' | wc -l)
           test "$html_count" -eq 313
-          node --check public/field-manual/assets/site.js
-          node --check public/field-manual/assets/search-index.js
+          node --check public/field-manual/reader/assets/site.js
+          node --check public/field-manual/reader/assets/search-index.js
           echo "Prepared Field Manual reader: $html_count HTML pages."
       
       - name: Install dependencies
@@ -70,6 +70,17 @@ jobs:
 
       - name: Build Astro site
         run: npm run build
+
+      - name: Verify distinct reader and portfolio routes
+        run: |
+          test -s dist/field-manual/index.html
+          test -s dist/field-manual/reader/index.html
+          grep -Fq 'src="/field-manual/reader/index.html"' dist/field-manual/index.html
+          grep -Fq 'id="searchTrigger"' dist/field-manual/reader/index.html
+          test "$(find dist/field-manual/reader -type f -name '*.html' | wc -l)" -eq 313
+          test -s dist/field-manual/reader/assets/search-index.js
+          test -s dist/field-manual/reader/assets/site.css
+          echo "Portfolio wrapper and archive reader are separate; all 313 pages present."
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

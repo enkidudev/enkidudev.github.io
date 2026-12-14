@@ -13,20 +13,20 @@ import BaseLayout from "../components/BaseLayout.astro";
           <span>FIELD ARCHIVE // VOLUME II</span>
           <small><i></i> 7 DISCIPLINES · 305 SEARCHABLE RECORDS</small>
         </div>
-        <a class="text-link" href="/">Return to portfolio <span aria-hidden="true">↗</span></a>
+        <div class="field-manual-actions"><a class="text-link" href="/field-manual/reader/index.html" target="_blank" rel="noopener">Full-screen reader ↗</a><a class="text-link" href="/">Return to portfolio ↗</a></div>
       </div>
 
       <div class="field-manual-frame">
         <iframe
           data-manual-frame
           title="The Field Manual interactive reader"
-          src="/field-manual/index.html"
+          src="/field-manual/reader/index.html"
           loading="eager"
           allow="clipboard-read; clipboard-write"
           referrerpolicy="same-origin"
         ></iframe>
 
-        <div class="book-intro" data-book-intro>
+        <div class="book-intro" data-book-intro hidden>
           <div class="book-intro-top">
             <span>FIELD ARCHIVE / VOLUME II</span>
             <button type="button" data-book-skip>SKIP OPENING <span aria-hidden="true">↗</span></button>
@@ -55,11 +55,11 @@ import BaseLayout from "../components/BaseLayout.astro";
     </div>
   </section>
 
-  <noscript><style>.book-intro { display: none !important; }</style></noscript>
+  
 
   <style>
     .field-manual-page {
-      padding: clamp(18px, 3vw, 34px) var(--gutter) clamp(30px, 4vw, 48px);
+      padding: 12px clamp(8px, 2vw, 24px) 20px;
     }
     .field-manual-shell {
       width: min(1720px, 100%);
@@ -73,6 +73,8 @@ import BaseLayout from "../components/BaseLayout.astro";
       margin-bottom: 13px;
       padding-inline: 4px;
     }
+    .field-manual-actions { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: flex-end; }
+    .field-manual-actions a { min-height: 36px; }
     .field-manual-label {
       display: flex;
       flex-direction: column;
@@ -107,7 +109,7 @@ import BaseLayout from "../components/BaseLayout.astro";
     .field-manual-frame iframe {
       display: block;
       width: 100%;
-      height: max(76svh, 720px);
+      height: max(440px, calc(100dvh - var(--header) - 78px));
       border: 0;
       background: #0f191c;
     }
@@ -295,9 +297,13 @@ import BaseLayout from "../components/BaseLayout.astro";
       to { opacity: 0; transform: translateY(6px); }
     }
     @media (max-width: 760px) {
-      .field-manual-page { padding-inline: 12px; }
+      .field-manual-page { padding-inline: 8px; }
+      .field-manual-toolbar { flex-wrap: wrap; gap: 6px; }
+      .field-manual-actions { justify-content: flex-start; }
+      .book-intro-top { flex-wrap: wrap; }
+      .book-object { width: min(220px, 48vw); }
       .field-manual-frame { border-radius: 12px; }
-      .field-manual-frame iframe { height: max(78svh, 640px); }
+      .field-manual-frame iframe { height: max(420px, calc(100dvh - var(--header) - 116px)); }
       .book-intro { padding: 18px; }
       .book-stage { height: 54vh; }
     }
