@@ -68,3 +68,29 @@ body { background:var(--bg); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
+
+/* Second edition: editorial composition, not just a palette swap. */
+:root { --sidebar:260px; --toc:208px; }
+.sidebar { padding:22px 15px 20px; }
+.sidebar .brand { border-bottom:1px solid var(--line); margin-bottom:10px; }
+.brand-mark { width:40px;height:48px;flex:none; }
+.brand b { font-weight:400;letter-spacing:.035em;font-size:20px; }
+.primary-nav a { letter-spacing:.06em;min-height:40px; }
+.module-nav { padding:9px 9px; }
+.main-content { padding:clamp(26px,5vw,76px) clamp(20px,4vw,68px) 80px; }
+.topbar { border-bottom:1px solid var(--line); padding-inline:clamp(12px,3vw,38px); }
+.page-hero { border-bottom:1px solid var(--line); }
+.page-hero h1 { text-transform:none; font-size:clamp(36px,4.3vw,66px); font-weight:400; line-height:1.04; }
+.eyebrow { letter-spacing:.12em; }
+.opening-stats { background:var(--panel); border:1px solid var(--line); padding:0 16px; }
+.stat strong { color:var(--teal);font-weight:400; }
+.opening-quote { border-left:3px solid var(--gold); }
+.home-trio,.module-cards,.playbook-grid,.case-grid { gap:0; border-top:1px solid var(--line); }
+.home-trio>a,.module-card,.play-card,.case-card { border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:transparent; }
+.home-trio>a:hover,.module-card:hover,.play-card:hover,.case-card:hover { background:var(--panel); }
+.home-trio h3,.module-card strong,.play-card h3,.case-card h3 { font-weight:400; }
+.toc { background:var(--panel); }
+.report-actions button { color:var(--action-text); }
+[data-theme='paper'] .sidebar .brand-star { color:#f0cda1; }
+@media (max-width:1100px) { :root { --sidebar:240px; --toc:185px; } }
+@media (max-width:780px) { .sidebar { width:min(260px,88vw); } .main-content { padding-inline:18px; } .home-trio>a,.module-card,.play-card,.case-card { border-right:0; } }
