@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#103c2c"/>
-  <path d="M13 42c8-19 21-25 38-24-3 17-14 29-33 29" fill="none" stroke="#a9c7a9" stroke-width="3" stroke-linecap="round"/>
-  <path d="M16 48c10-10 19-17 31-25" fill="none" stroke="#b08a67" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="47" cy="17" r="3" fill="#b08a67"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Arman Mishra — AM research sigil</title><rect width="64" height="64" rx="12" fill="#f5f1e8"/><g fill="none" stroke="#173c2b" stroke-linecap="round" stroke-linejoin="round"><path d="M32 4 56 18V46L32 60 8 46V18Z" stroke-width="2"/><circle cx="32" cy="32" r="21" stroke-width=".9"/><path d="M16 47 32 12 48 47M24 30H40" stroke-width="3"/><path d="M20 48V30L32 43 44 30V48" stroke-width="3"/><path d="M32 4V12M32 43V60M8 32H17M47 32H56" stroke-width=".9"/></g><path d="M32 30 34 34 38 36 34 38 32 42 30 38 26 36 30 34Z" fill="#a27d48"/></svg>

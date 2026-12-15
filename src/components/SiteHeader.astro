@@ -19,7 +19,7 @@ const active = (href: string) =>
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/" aria-label="Arman Mishra home">arman<span>.</span></a>
+    <a class="wordmark" href="/" aria-label="Arman Mishra home"><img class="brand-sigil" src="/brand-sigil.png" width="42" height="42" alt="" decoding="async" /><span class="brand-name">arman<span>.</span></span></a>
     <nav class="nav-links" aria-label="Main navigation">
       {primary.map(({ label, href }) => <a href={href} aria-current={active(href)}>{label}</a>)}
     </nav>

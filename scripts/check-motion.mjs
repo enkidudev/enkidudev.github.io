@@ -64,6 +64,7 @@ try {
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   await navigate("/");
+  await until(()=>evaluate('(()=>{const marks=[...document.querySelectorAll(".brand-sigil")];return marks.length===2 && marks.every(m=>m.complete && m.naturalWidth===104) && !!document.querySelector("link[rel=icon][href*=am1]");})()'),"Canonical sigil did not load");
   assert(await evaluate('document.querySelector(".grove-art") !== null'));
   assert(await evaluate('document.querySelectorAll(".grove-boughs path").length > 70'));
   assert(await evaluate('document.documentElement.scrollWidth <= innerWidth+1'),"Desktop overflow");
