@@ -43,6 +43,7 @@ const colors=["#c29158","#b7c193","#d5b580","#98734d"];
       <path d="M250 12V452M22 224H478" stroke-dasharray="2 6"/>
       <circle cx="250" cy="224" r="215" stroke-dasharray="1 7"/>
     </g>
+    <g transform="translate(250 235) scale(.83) translate(-250 -235)">
     <g class="grove-roots" stroke="#c4a476" stroke-linecap="round">
       {roots.map((d,i)=><path d={d} stroke-width={i===5?3:1.25} pathLength="1"/>)}
     </g>
@@ -56,6 +57,7 @@ const colors=["#c29158","#b7c193","#d5b580","#98734d"];
     </g>
     <g class="grove-foliage">
       {foliage.map(({x,y,angle,size,tint},i)=><path d={`M0 0 Q${size*.9} ${-size*.9} 0 ${-size*2} Q${-size*.85} ${-size*.75} 0 0Z`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})`} fill={colors[tint]} opacity={i%3===0?".7":".94"}/>)}
+    </g>
     </g>
     <g class="grove-falling" fill="#cfa06a">
       <path d="M0 0Q5 -6 0 -12Q-5 -5 0 0Z" transform="translate(105 130) rotate(-35)"/>

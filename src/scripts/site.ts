@@ -5,7 +5,9 @@ function initializeFieldManualBook() {
   if (!intro || !frame) return;
 
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (motion.matches) return;
+  let motionDisabled = false;
+  try { motionDisabled = localStorage.getItem("atelier-motion") === "off"; } catch {}
+  if (motion.matches || motionDisabled) return;
   intro.hidden = false;
   frame.inert = true;
   frame.setAttribute("aria-hidden", "true");
@@ -35,6 +37,7 @@ function initializeFieldManualBook() {
   };
   motion.addEventListener("change", onMotion);
   skip?.addEventListener("click", () => unlock(true));
+  document.querySelector("[data-motion-toggle]")?.addEventListener("click", () => unlock());
   intro.addEventListener("keydown", (event) => {
     if (event.key === "Escape") unlock(true);
   });

@@ -40,6 +40,7 @@ function initializeWoodland() {
     if(control) {
       control.textContent = active ? "Motion: on" : "Motion: off";
       control.setAttribute("aria-pressed",String(!active));
+      control.setAttribute("aria-label", "Disable decorative motion");
       control.disabled = preference.matches;
       control.title = preference.matches ? "Reduced motion is enabled in your device settings" : "Toggle decorative motion";
       control.hidden = false;
