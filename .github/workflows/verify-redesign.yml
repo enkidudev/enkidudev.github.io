@@ -2,7 +2,7 @@ name: Verify Walnut & Moss redesign
 
 on:
   push:
-    branches: [design/atelier-section-refinement]
+    branches: [design/yggdrasil-motion]
   workflow_dispatch:
 
 permissions:
@@ -69,3 +69,13 @@ jobs:
           test -s dist/field-manual/reader/assets/site.css
           echo "Portfolio wrapper and archive reader are separate; all 313 pages present."
 
+      - name: Browser smoke tests for motion and responsive pages
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist >/tmp/atelier-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)" node scripts/check-motion.mjs

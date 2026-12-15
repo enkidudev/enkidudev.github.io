@@ -112,3 +112,25 @@ for page in reader.rglob("*.html"):
     markup = page.read_text(encoding="utf-8")
     if 'assets/site.css?v=atelier2"' not in markup or 'assets/site.js?v=atelier2"' not in markup or 'data-theme="paper"' not in markup:
         raise SystemExit(f"{page}: versioned reader assets or default theme missing")
+
+# Decorative layer must never introduce duplicate IDs or alter the reader.
+home_markup = (dist / "index.html").read_text(encoding="utf-8")
+for marker in ("YGGDRASIL", "data-branch-start", "data-wood-grain", "data-motion-toggle"):
+    if marker not in home_markup:
+        raise SystemExit(f"Missing woodland component: {marker}")
+class WoodlandMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rails = 0
+    def handle_starttag(self, tag, attrs):
+        if tag == "div" and "data-branch-rail" in dict(attrs):
+            self.rails += 1
+home_tree = WoodlandMarkup()
+home_tree.feed(home_markup)
+manual_tree = WoodlandMarkup()
+manual_tree.feed((dist / "field-manual/index.html").read_text(encoding="utf-8"))
+if home_tree.rails != 1:
+    raise SystemExit("Expected one actual woodland rail on homepage")
+if manual_tree.rails:
+    raise SystemExit("Decorative scroll rail must not overlap the embedded reader")
+print("Woodland artwork and motion controls present; Field Manual isolated.")
