@@ -1,0 +1,105 @@
+/* Rooted interactions — shared by portfolio and extracted reader.
+   Native links/buttons retain their hit targets, roles and focus behavior. */
+:root {
+  --botanical-branch: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%2018%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23745239%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1%2014Q37%208%2066%2012T129%2010T190%209L239%204%22%20stroke-width%3D%221.35%22%2F%3E%3Cpath%20d%3D%22M29%2011Q36%206%2048%203M66%2012Q76%2015%2088%2016M101%2010Q109%203%20120%202M145%2010Q156%2015%20169%2015M185%2010Q198%203%20211%202%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23526b42%22%3E%3Cpath%20d%3D%22M48%203Q40%20-1%2036%206Q43%208%2048%203ZM88%2016Q79%2011%2075%2015Q81%2020%2088%2016ZM120%202Q112%20-1%20108%204Q115%208%20120%202ZM169%2015Q159%2010%20155%2014Q162%2019%20169%2015ZM211%202Q201%20-1%20197%205Q206%208%20211%202Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23a77a43%22%3E%3Cpath%20d%3D%22M56%2011Q62%204%2069%206Q67%2012%2056%2011ZM130%2010Q137%204%20143%205Q141%2011%20130%2010ZM221%206Q227%200%20233%202Q230%207%20221%206Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --botanical-bark: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%2048%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M23%203Q10%202%205%2014L4%2021%205%2030Q7%2042%2023%2044L41%2045%2056%2043%2071%2045%2092%2044%20109%2045%20127%2043%20145%2045%20158%2044Q173%2043%20176%2030L175%2022%20176%2015Q173%203%20157%204L141%203%20120%205%20103%203%2084%204%2066%202%2049%204Z%22%20fill%3D%22none%22%20stroke%3D%22%238c6a49%22%20stroke-width%3D%221%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M13%2013Q21%207%2034%208M5%2027L11%2034M48%2041L79%2040M98%207L125%208M148%2040Q166%2039%20170%2031M160%208L171%2016%22%20stroke%3D%22%23b69a71%22%20stroke-width%3D%22.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+  --botanical-roots: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20110%22%3E%3Crect%20width%3D%22180%22%20height%3D%22110%22%20fill%3D%22%23dfcfb4%22%2F%3E%3Cg%20stroke%3D%22%2360432c%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M3%20110Q15%2084%2028%2070T38%200M63%20110Q51%2086%2070%2065T87%200M111%20110Q103%2077%20120%2056T144%200M171%20110Q160%2088%20166%2064T177%200%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M28%2070Q7%2049%207%2013M28%2070Q48%2052%2053%2020M38%2031L21%2012M70%2065Q93%2045%20100%2012M70%2065L48%2043M87%2029L72%208M120%2056L98%2038L96%203M120%2056Q148%2038%20156%2015M144%2030L130%2011M166%2064L153%2042M166%2064L179%2039M3%20110L20%2091M63%20110L81%2091M111%20110L139%2091%22%20stroke-width%3D%221.8%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%2355704a%22%20stroke-width%3D%221.2%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M7%2013L19%205M53%2020L65%202M100%2012L109%203M156%2015L170%206M48%2043L34%2035M98%2038L85%2029%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --botanical-white: #fffefa;
+  --botanical-ease: cubic-bezier(.22,.75,.24,1);
+}
+/* Image-only links, skip links, icon-only controls and disabled controls keep
+   their existing styling. Text links receive an inline, non-layout-changing wipe. */
+a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),
+button:not(:disabled), summary {
+  background-image: var(--botanical-branch), linear-gradient(var(--botanical-white),var(--botanical-white));
+  background-repeat:no-repeat;
+  background-position:left bottom,left center;
+  background-size:0% 7px,0% 100%;
+  transition:background-size .72s var(--botanical-ease),color .38s ease,border-color .4s ease,background-color .4s ease;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty):is(:hover,:focus-visible),
+button:not(:disabled):is(:hover,:focus-visible),summary:is(:hover,:focus-visible) {
+  background-image:var(--botanical-branch),linear-gradient(var(--botanical-white),var(--botanical-white)) !important;
+  background-repeat:no-repeat !important;
+  background-position:left bottom,left center !important;
+  background-size:100% 7px,100% 100% !important;
+  color:#211e19 !important;
+}
+a[href]:not(.skip-link,.about-avatar):is(:hover,:focus-visible) > :is(span,small,strong,b,em),
+button:not(:disabled):is(:hover,:focus-visible) > :is(span,small,strong,b,em),
+summary:is(:hover,:focus-visible) > :is(span,small,strong,b,em) { color:inherit; }
+/* Carved, asymmetrical rounded silhouettes. The SVG traces irregular bark grain
+   without clipping focus outlines, text, or hit targets. */
+:is(.button,button,summary.button,.primary-action,.search-trigger,.theme-toggle,.mobile-menu):not(:disabled) {
+  border-radius:24px 21px 23px 20px !important;
+  border-color:#927454;
+  background-image:var(--botanical-branch),linear-gradient(var(--botanical-white),var(--botanical-white)),var(--botanical-bark);
+  background-size:0% 9px,0% 100%,100% 100%;
+  background-position:left bottom,left center,center;
+  background-repeat:no-repeat;
+  box-shadow:inset 0 0 0 1px #a78a6538;
+}
+:is(.button,button,summary.button,.primary-action,.search-trigger,.theme-toggle,.mobile-menu):not(:disabled):is(:hover,:focus-visible) {
+  background-image:var(--botanical-branch),var(--botanical-bark),linear-gradient(var(--botanical-white),var(--botanical-white)) !important;
+  background-size:calc(100% - 16px) 9px,100% 100%,100% 100% !important;
+  background-position:center bottom,center,left center !important;
+  border-color:#795539;
+}
+:is(a[href],button,summary):focus-visible { outline:2px solid #977148; outline-offset:3px; }
+.nav-links a:is(:hover,:focus-visible)::after { transform:scaleX(0); }
+:is(.button,.primary-action,.search-trigger):active { transform:translateY(1px); }
+/* The heading remains actual text. A branch-patterned layer follows the contour
+   of every letter while the solid ink grows from an irregular root front. */
+.rooted-word { position:relative;display:inline-block;white-space:nowrap; }
+.rooted-ink { display:inline-block; }
+.rooted-word::after {
+  content:attr(data-root-word);position:absolute;inset:0;pointer-events:none;
+  background-image:var(--botanical-roots);
+  background-size:auto 100%;background-repeat:repeat-x;
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  opacity:0;user-select:none;
+}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+ @media(prefers-reduced-motion:no-preference) {
+   .rooted-home .rooted-ink { animation:root-ink-once 3s var(--botanical-ease) both; }
+   .rooted-home .rooted-word::after { animation:root-veins-once 3s var(--botanical-ease) both; }
+   .rooted-about .rooted-ink { animation:root-ink-cycle 16s ease-in-out infinite; }
+   .rooted-about .rooted-word::after { animation:root-veins-cycle 16s ease-in-out infinite; }
+   .rooted-about[data-root-paused] .rooted-ink,.rooted-about[data-root-paused] .rooted-word::after { animation-play-state:paused; }
+ }
+}
+@keyframes root-ink-once {
+  0% { clip-path:polygon(0 100%,25% 100%,50% 100%,75% 100%,100% 100%,100% 100%,0 100%);opacity:.1; }
+  28% { clip-path:polygon(0 75%,25% 88%,50% 69%,75% 94%,100% 80%,100% 100%,0 100%);opacity:.35; }
+  65% { clip-path:polygon(0 25%,25% 45%,50% 18%,75% 38%,100% 29%,100% 100%,0 100%);opacity:.82; }
+  100% { clip-path:polygon(0 0,25% 0,50% 0,75% 0,100% 0,100% 100%,0 100%);opacity:1; }
+}
+@keyframes root-veins-once {
+  0% { clip-path:inset(100% 0 0);opacity:0; }
+  22% { opacity:1; }
+  72% { clip-path:inset(0 0 0);opacity:1; }
+  100% { clip-path:inset(0 0 0);opacity:0; }
+}
+@keyframes root-ink-cycle {
+  0% { opacity:.34;clip-path:inset(14% 0 0); }
+  20%,58% { opacity:1;clip-path:inset(0 0 0); }
+  82% { opacity:.6;clip-path:inset(4% 0 0); }
+  100% { opacity:.34;clip-path:inset(14% 0 0); }
+}
+@keyframes root-veins-cycle {
+  0% { opacity:.88;clip-path:inset(24% 0 0); }
+  18% { opacity:.86;clip-path:inset(0 0 0); }
+  27%,58% { opacity:0;clip-path:inset(0 0 0); }
+  82% { opacity:.8;clip-path:inset(8% 0 0); }
+  100% { opacity:.88;clip-path:inset(24% 0 0); }
+}
+html.motion-off .rooted-ink,html.motion-off .rooted-word::after { animation:none!important;clip-path:none!important; }
+html.motion-off .rooted-word::after { opacity:0!important; }
+html.motion-off :is(a,button,summary) { transition:none!important; }
+@media(prefers-reduced-motion:reduce) {
+  :is(a,button,summary),.rooted-ink,.rooted-word::after { animation:none!important;transition:none!important; }
+  .rooted-ink { clip-path:none!important;opacity:1!important; }
+  .rooted-word::after { opacity:0!important; }
+}
