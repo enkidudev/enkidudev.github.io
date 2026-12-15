@@ -411,3 +411,11 @@ html.motion-off .woodland-progress { display:none; }
 @keyframes walnut-current { 0%{transform:translate(-5%,-4%) rotate(-7deg)} 50%{transform:translate(6%,3%) rotate(5deg)} 100%{transform:translate(-2%,8%) rotate(-3deg)} }
 @keyframes walnut-light { 0%{transform:translate(5%,-3%) rotate(4deg)} 100%{transform:translate(-6%,6%) rotate(-8deg)} }
 html.motion-off .woodland-wash::before,html.motion-off .woodland-wash::after { animation:none!important;will-change:auto; }
+
+/* Header mist capsules: keep the navigation compact, with stable hit areas. */
+.nav-links { gap:clamp(2px,.45vw,8px); }
+.nav-links a { padding-inline:clamp(8px,.75vw,13px); border-radius:999px; white-space:nowrap; justify-content:center; background-clip:padding-box; }
+.nav-links a::after { left:13px;right:13px;bottom:6px; }
+.mobile-nav nav a { border-radius:18px; padding:10px 14px; background-clip:padding-box; }
+.mobile-nav nav a + a { border-top:0; margin-top:2px; }
+.site-header .wordmark { border-radius:12px; }

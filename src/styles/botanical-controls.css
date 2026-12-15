@@ -54,3 +54,9 @@ html.motion-off :is(.name-rootwork) { opacity:0!important; }
  .rooted-ink { opacity:1!important;mask-image:none!important;filter:none!important;transform:none!important; }
  .name-rootwork { opacity:0!important; }
 }
+
+/* Feather the mist at the capsule's edge, rather than painting a solid tile. */
+.site-header :is(.nav-links a,.mobile-nav nav a)[data-mist-ready] {
+ background-image:radial-gradient(ellipse at 34% 44%,rgb(255 254 250 / var(--mist-density)) 12%,transparent 78%),radial-gradient(ellipse at 68% 56%,rgb(255 254 250 / var(--mist-density)) 10%,transparent 78%) !important;
+ background-clip:padding-box;
+}

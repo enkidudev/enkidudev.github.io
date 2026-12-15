@@ -81,6 +81,15 @@ try {
   await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
   await evaluate('document.querySelector(".hero-actions .button").focus()');
   await until(()=>evaluate('document.querySelector(".hero-actions .button").matches(":focus-visible") && getComputedStyle(document.querySelector(".hero-actions .button")).color === "rgb(33, 30, 25)"'),"Keyboard focus interaction missing");
+  for(const width of [1440,1140]) {
+    await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
+    await evaluate("scrollTo(0,0)");
+    assert(await evaluate('(()=>{const links=[...document.querySelectorAll(".nav-links a")];const nav=document.querySelector(".nav-links");const resume=document.querySelector(".header-resume");return links.length===8 && links.every(a=>parseFloat(getComputedStyle(a).borderTopLeftRadius)>=22 && a.getBoundingClientRect().height>=44) && nav.getBoundingClientRect().right<=resume.getBoundingClientRect().left && document.documentElement.scrollWidth<=innerWidth+1;})()'),"Header capsule layout at "+width);
+  }
+  const navPoint=await evaluate('(()=>{const a=document.querySelector(".nav-links a");const r=a.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
+  await send("Input.dispatchMouseEvent",{type:"mouseMoved",...navPoint});
+  await until(()=>evaluate('(()=>{const a=document.querySelector(".nav-links a");return a.hasAttribute("data-mist-active") && parseFloat(getComputedStyle(a).getPropertyValue("--mist-density"))>.95 && getComputedStyle(a).backgroundImage.includes("radial-gradient") && parseFloat(getComputedStyle(a).borderTopLeftRadius)>=22;})()'),"Rounded nav fog missing");
+  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await navigate("/about/");
   await until(()=>evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-cycle" && a.effect.getTiming().iterations === Infinity) && !!document.querySelector(".rooted-about .name-rootwork")'),"Recurring rooted name animation missing");
   await navigate("/");
