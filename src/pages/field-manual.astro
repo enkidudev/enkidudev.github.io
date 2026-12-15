@@ -7,20 +7,21 @@ import BaseLayout from "../components/BaseLayout.astro";
   description="A searchable, offline-first cybersecurity field reference covering network enumeration, credentials, Active Directory, web and application exploitation, privilege escalation, and reporting."
 >
   <section class="field-manual-page" aria-label="My Field Manual">
+    <header class="manual-masthead"><div><p class="eyebrow">Archive / Volume II</p><h1>My Field Manual</h1></div><p>7 disciplines · 305 searchable records</p></header>
     <div class="field-manual-shell">
       <div class="field-manual-toolbar">
         <div class="field-manual-label">
-          <span>My Field Manual</span>
+          <span>THE FIELD MANUAL / ONLINE EDITION</span>
           <small><i></i> 7 disciplines · 305 searchable records</small>
         </div>
-        <div class="field-manual-actions"><a class="text-link" href="/field-manual/reader/index.html" target="_blank" rel="noopener">Open reader in new tab ↗</a><a class="text-link" href="/">Return to portfolio ↗</a></div>
+        <div class="field-manual-actions"><a class="text-link" href="/field-manual/reader/index.html?v=atelier2" target="_blank" rel="noopener">Open reader in new tab ↗</a><a class="text-link" href="/">Return to portfolio ↗</a></div>
       </div>
 
       <div class="field-manual-frame">
         <iframe
           data-manual-frame
           title="The Field Manual interactive reader"
-          src="/field-manual/reader/index.html"
+          src="/field-manual/reader/index.html?v=atelier2"
           loading="eager"
           allow="clipboard-read 'none'; clipboard-write 'self'; camera 'none'; microphone 'none'; geolocation 'none'"
           referrerpolicy="same-origin"
@@ -377,5 +378,11 @@ import BaseLayout from "../components/BaseLayout.astro";
     @keyframes atelier-spread { 0% { transform:rotateX(8deg) rotateZ(-3deg); } 100% { transform:translateX(45%) rotateX(3deg) rotateZ(0); } }
     @media(max-width:760px) { .book-object { width:min(200px,38vw,30vh); } .book-stage { height:auto; } }
     @media(prefers-reduced-motion:reduce) { .book-intro { display:none; } }
-  </style>
+  
+    .manual-masthead { display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; width:min(1720px,100%); margin:0 auto; padding:22px 4px 18px; border-bottom:1px solid var(--line); }
+    .manual-masthead h1 { font:400 clamp(2.7rem,5vw,4.8rem)/1 var(--serif); letter-spacing:-.04em; margin-top:8px; }
+    .manual-masthead > p { color:var(--muted); font:.72rem var(--mono); }
+    .field-manual-toolbar { margin-top:12px; }
+    .field-manual-frame { border:1px solid #a9957c; box-shadow:0 10px 34px #6748311a; }
+</style>
 </BaseLayout>

@@ -25,6 +25,9 @@ with ZipFile("public/documents/field-manual-ui-refined.zip") as archive:
             html = data.decode("utf-8")
             if "<head>" not in html:
                 raise ValueError(f"Missing head in {dest}")
+            html = html.replace('data-theme="nocturne"', 'data-theme="paper"', 1)
+            for asset in ("site.css", "site.js"):
+                html = html.replace(f"assets/{asset}\"", f"assets/{asset}?v=atelier2\"")
             data = html.replace("<head>", "<head>" + meta, 1).encode()
         dest.write_bytes(data)
 if len(list(root.rglob("*.html"))) != 313:
@@ -38,7 +41,7 @@ with stylesheet.open("a", encoding="utf-8") as output:
 reader_script = root / "assets/site.js"
 script = reader_script.read_text(encoding="utf-8")
 old = "if (localStorage.getItem('field-manual-theme') === 'paper') root.dataset.theme = 'paper';"
-new = "root.dataset.theme = localStorage.getItem('field-manual-theme') === 'nocturne' ? 'nocturne' : 'paper';"
+new = "root.dataset.theme = localStorage.getItem('field-manual-theme-atelier2') === 'nocturne' ? 'nocturne' : 'paper';"
 if script.count(old) != 1:
     raise ValueError("Reader theme initialisation changed; review the web theme patch")
-reader_script.write_text(script.replace(old, new, 1), encoding="utf-8")
+reader_script.write_text(script.replace(old, new, 1).replace("localStorage.setItem(\'field-manual-theme\'", "localStorage.setItem(\'field-manual-theme-atelier2\'"), encoding="utf-8")
