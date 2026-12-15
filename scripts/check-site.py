@@ -76,3 +76,15 @@ for page, href in links:
 if errors:
     raise SystemExit("\n".join(errors))
 print(f"Checked {len(anchors)} HTML files and {len(entries)} reader search entries.")
+
+# The Pages uploader must include .well-known. Reject any other hidden output.
+security_file = dist / ".well-known/security.txt"
+if not security_file.is_file() or not security_file.read_text().startswith("Contact: mailto:"):
+    raise SystemExit("Missing security contact")
+for item in dist.rglob("*"):
+    if item == reader / ".nojekyll" and item.is_file() and item.stat().st_size == 0:
+        continue
+    if item in (security_file, security_file.parent):
+        continue
+    if any(part.startswith(".") for part in item.relative_to(dist).parts):
+        raise SystemExit(f"Unexpected hidden output: {item}")
