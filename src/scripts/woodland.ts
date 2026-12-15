@@ -9,6 +9,31 @@ function initializeWoodland() {
   const leaves = Array.from(document.querySelectorAll<SVGPathElement>("[data-leaf-at]"));
   const grain = document.querySelector<SVGGElement>("[data-wood-grain]");
   const progress = document.querySelector<HTMLElement>("[data-woodland-progress]");
+  const fluid = Array.from(document.querySelectorAll<SVGPathElement>("[data-fluid-grain]"));
+  const originalGrain = fluid.map(path=>path.getAttribute("d") ?? "");
+  let fluidFrame = 0;
+  let lastFluid = 0;
+  // Continuous, low-frequency deformation of actual grain curves, not image stretching.
+  function flow(now: number) {
+    fluidFrame=0;
+    if(!active || document.hidden || !fluid.length) return;
+    if(now-lastFluid>=50) {
+      lastFluid=now;
+      const t=now/1000;
+      fluid.forEach((path,i)=>{
+        const x=20+i*35;
+        const a=Math.sin(t*.16+i*.19)*34;
+        const b=Math.sin(t*.11+i*.24+1.3)*48;
+        const c=Math.sin(t*.21+i*.12+2.1)*27;
+        path.setAttribute("d",`M${x} -100 C${x+65+a} 120 ${x-90+b} 255 ${x+5+c} 470 S${x+65+b} 760 ${x-12+a} 1050`);
+      });
+    }
+    fluidFrame=requestAnimationFrame(flow);
+  }
+  function syncFlow() {
+    cancelAnimationFrame(fluidFrame);fluidFrame=0;
+    if(active && !document.hidden && fluid.length) fluidFrame=requestAnimationFrame(flow);
+  }
   let observer: IntersectionObserver | undefined;
   let frame = 0;
   let active = false;
@@ -46,12 +71,14 @@ function initializeWoodland() {
       control.hidden = false;
     }
     observer?.disconnect();
+    syncFlow();
     if(!active) {
       cancelAnimationFrame(frame); frame=0;
       animations.forEach(a=>a.cancel()); animations.clear();
       branches.forEach(b=>{b.removeAttribute("stroke-dasharray");b.removeAttribute("stroke-dashoffset");});
       leaves.forEach(l=>l.removeAttribute("opacity"));
       grain?.removeAttribute("transform");
+      fluid.forEach((path,i)=>path.setAttribute("d",originalGrain[i]));
       if(progress) progress.style.removeProperty("transform");
       return;
     }
@@ -64,7 +91,7 @@ function initializeWoodland() {
           if(el.dataset.woodlandSeen) continue;
           el.dataset.woodlandSeen = "1";
           // Content is fully readable even before the effect begins.
-          const anim = el.animate([{transform:"translateY(18px)",opacity:.72},{transform:"none",opacity:1}],{duration:680,easing:"cubic-bezier(.22,.8,.25,1)",fill:"none"});
+          const anim = el.animate([{transform:"translateY(10px)",opacity:.82},{transform:"none",opacity:1}],{duration:850,easing:"cubic-bezier(.22,.8,.25,1)",fill:"none"});
           animations.add(anim);
           anim.addEventListener("finish",()=>animations.delete(anim),{once:true});
           anim.addEventListener("cancel",()=>animations.delete(anim),{once:true});
@@ -80,6 +107,7 @@ function initializeWoodland() {
     configure();
   });
   preference.addEventListener("change",configure);
+  document.addEventListener("visibilitychange",syncFlow);
   window.addEventListener("scroll",schedule,{passive:true});
   window.addEventListener("resize",schedule,{passive:true});
   window.addEventListener("pageshow",schedule);

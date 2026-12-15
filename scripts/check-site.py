@@ -110,7 +110,7 @@ print("Verified reader theme overlay, unchanged search index and theme-only Java
 
 for page in reader.rglob("*.html"):
     markup = page.read_text(encoding="utf-8")
-    if 'assets/site.css?v=atelier3"' not in markup or 'assets/site.js?v=atelier3"' not in markup or 'data-theme="paper"' not in markup:
+    if 'assets/site.css?v=atelier4"' not in markup or 'assets/site.js?v=atelier4"' not in markup or 'data-theme="paper"' not in markup:
         raise SystemExit(f"{page}: versioned reader assets or default theme missing")
 
 # Decorative layer must never introduce duplicate IDs or alter the reader.
