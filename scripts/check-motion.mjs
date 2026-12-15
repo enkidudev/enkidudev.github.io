@@ -92,6 +92,7 @@ try {
   await navigate("/field-manual/");
   assert(await evaluate('document.querySelector("[data-book-intro]").hidden && !document.querySelector("[data-manual-frame]").inert'),"Motion opt-out must skip book introduction");
   await until(()=>evaluate('document.querySelector("[data-manual-frame]").contentDocument?.documentElement.classList.contains("motion-off")'),"Reader motion preference not synchronized");
+  assert(await evaluate('(()=>{const doc=document.querySelector("[data-manual-frame]").contentDocument;const link=doc.querySelector("a[href]:not(.skip-link)");return !!link;})()'),"Reader navigation missing");
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   for(const path of ["/","/projects/","/research/","/about/"]) {
     await navigate(path);

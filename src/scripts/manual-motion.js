@@ -28,6 +28,7 @@
   function makeVine(el) {
     const width = Math.max(20, Math.round(el.getBoundingClientRect().width));
     const prior = el.querySelector(":scope > .botanical-vine");
+    if (getComputedStyle(el).position === "static") el.setAttribute("data-vine-position","");
     if (prior && Number(prior.getAttribute("data-width")) === width) return;
     prior?.remove();
     const w = Math.min(width, 1600);
@@ -72,7 +73,7 @@
     el.removeAttribute("data-vine-active");
   }
   document.addEventListener("pointerover",e=>{ if(e.pointerType!=="touch") activate(target(e)); });
-  document.addEventListener("pointerout",e=>{const el=target(e); if(el&&!el.contains(e.relatedTarget)){requestAnimationFrame(()=>deactivate(el,e.relatedTarget));}});
+  document.addEventListener("pointerout",e=>{const el=target(e); if(el&&(!(e.relatedTarget instanceof Node)||!el.contains(e.relatedTarget))){requestAnimationFrame(()=>deactivate(el,e.relatedTarget));}});
   document.addEventListener("focusin",e=>{const el=target(e);if(el?.matches(":focus-visible")) activate(el);});
   document.addEventListener("focusout",e=>{const el=target(e);if(el) requestAnimationFrame(()=>deactivate(el,e.relatedTarget));});
   // Preserve heading semantics and actual text; draw real root filaments behind it.
@@ -102,7 +103,7 @@
     }
   }
   prepareNames();
-  document.fonts?.ready.then(prepareNames).catch(()=>{});
+  if(document.fonts) document.fonts.ready.then(prepareNames).catch(()=>{});
   let resizeTimer=0;
   window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(prepareNames,160);},{passive:true});
 })();

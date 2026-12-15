@@ -25,7 +25,8 @@ function initializeWoodland() {
         const a=Math.sin(t*.16+i*.19)*34;
         const b=Math.sin(t*.11+i*.24+1.3)*48;
         const c=Math.sin(t*.21+i*.12+2.1)*27;
-        path.setAttribute("d",`M${x} -100 C${x+65+a} 120 ${x-90+b} 255 ${x+5+c} 470 S${x+65+b} 760 ${x-12+a} 1050`);
+        const q=(n: number)=>n.toFixed(2);
+        path.setAttribute("d",`M${x} -100 C${q(x+65+a)} 120 ${q(x-90+b)} 255 ${q(x+5+c)} 470 S${q(x+65+b)} 760 ${q(x-12+a)} 1050`);
       });
     }
     fluidFrame=requestAnimationFrame(flow);
