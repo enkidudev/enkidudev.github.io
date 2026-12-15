@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 import BaseLayout from "../../components/BaseLayout.astro";
 import { projects } from "../../data/projects";
 
-const project = projects[0];
+const project = projects.find((item) => item.href === "/projects/shredder/")!;
 ---
 <BaseLayout title="Shredder" description={project.description} work={{ type: "CreativeWork" }}>
   <header class="page-hero container">

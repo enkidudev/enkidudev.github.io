@@ -9,9 +9,21 @@ import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 export default defineConfig({
   site: "https://www.armanmishra.in",
   trailingSlash: "always",
+  security: {
+    csp: {
+      styleDirective: { resources: [{ resource: "'unsafe-inline'", kind: "attribute" }] },
+      directives: [
+        "default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+        "frame-src 'self'",
+        "img-src 'self' data: https://github.com https://avatars.githubusercontent.com",
+      ],
+    },
+  },
+  markdown: { syntaxHighlight: false },
   prefetch: { prefetchAll: false },
   integrations: [
     expressiveCode({
+      shiki: { langAlias: { aspx: "html", smtp: "text" } },
       themes: ["github-dark"],
       plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
       defaultProps: { showLineNumbers: false },

@@ -10,10 +10,10 @@ import BaseLayout from "../components/BaseLayout.astro";
     <div class="field-manual-shell">
       <div class="field-manual-toolbar">
         <div class="field-manual-label">
-          <span>FIELD ARCHIVE // VOLUME II</span>
-          <small><i></i> 7 DISCIPLINES · 305 SEARCHABLE RECORDS</small>
+          <span>My Field Manual</span>
+          <small><i></i> 7 disciplines · 305 searchable records</small>
         </div>
-        <div class="field-manual-actions"><a class="text-link" href="/field-manual/reader/index.html" target="_blank" rel="noopener">Full-screen reader ↗</a><a class="text-link" href="/">Return to portfolio ↗</a></div>
+        <div class="field-manual-actions"><a class="text-link" href="/field-manual/reader/index.html" target="_blank" rel="noopener">Open reader in new tab ↗</a><a class="text-link" href="/">Return to portfolio ↗</a></div>
       </div>
 
       <div class="field-manual-frame">
@@ -22,7 +22,7 @@ import BaseLayout from "../components/BaseLayout.astro";
           title="The Field Manual interactive reader"
           src="/field-manual/reader/index.html"
           loading="eager"
-          allow="clipboard-read; clipboard-write"
+          allow="clipboard-read 'none'; clipboard-write 'self'; camera 'none'; microphone 'none'; geolocation 'none'"
           referrerpolicy="same-origin"
         ></iframe>
 

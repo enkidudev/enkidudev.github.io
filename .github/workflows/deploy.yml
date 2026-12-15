@@ -9,15 +9,12 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: true
 
 env:
-  # Replace this with the actual owner/repository for your writeups.
   WRITEUPS_REPO: enkidudev/security-writeups
 
 jobs:
@@ -25,54 +22,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout portfolio
-        uses: actions/checkout@v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: 22.16.0
+          node-version: 24
           cache: npm
 
-      - name: Fetch the latest writeups
-        env:
-          WRITEUPS_REPO_READ_TOKEN: ${{ secrets.WRITEUPS_REPO_READ_TOKEN }}
-        run: |
-          if [ -n "$WRITEUPS_REPO_READ_TOKEN" ]; then
-            git clone --depth 1 "https://x-access-token:${WRITEUPS_REPO_READ_TOKEN}@github.com/${WRITEUPS_REPO}.git" writeups-source
-          else
-            git clone --depth 1 "https://github.com/${WRITEUPS_REPO}.git" writeups-source
-          fi
+      - name: Checkout trusted writeups
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ env.WRITEUPS_REPO }}
+          token: ${{ secrets.WRITEUPS_REPO_READ_TOKEN || github.token }}
+          persist-credentials: false
+          path: writeups-source
 
+      - name: Import writeups
+        run: |
           mkdir -p src/content/writeups
-          rsync -a --delete --exclude=".git" writeups-source/ src/content/writeups/
+          rsync -a --no-links --delete --exclude=".git" --exclude=".github" writeups-source/ src/content/writeups/
           rm -rf writeups-source
 
       - name: Prepare the Field Manual reader
         run: |
-          archive="public/documents/field-manual-ui-refined.zip"
-          test -s "$archive"
-          rm -rf "$RUNNER_TEMP/field-manual" public/field-manual
-          mkdir -p "$RUNNER_TEMP/field-manual" public/field-manual/reader
-          unzip -q "$archive" -d "$RUNNER_TEMP/field-manual"
-          rsync -a --delete "$RUNNER_TEMP/field-manual/The Field Manual/" public/field-manual/reader/
-          test -s public/field-manual/reader/index.html
-          test -s public/field-manual/reader/assets/site.css
-          test -s public/field-manual/reader/assets/site.js
-          test -s public/field-manual/reader/assets/search-index.js
-          html_count=$(find public/field-manual/reader -type f -name '*.html' | wc -l)
-          test "$html_count" -eq 313
+          python3 scripts/prepare-manual.py
           node --check public/field-manual/reader/assets/site.js
           node --check public/field-manual/reader/assets/search-index.js
-          echo "Prepared Field Manual reader: $html_count HTML pages."
-      
+
       - name: Install dependencies
-        run: npm install
+        run: npm ci
+
+      - name: Check Astro source
+        run: npm run check
 
       - name: Build Astro site
         run: npm run build
 
       - name: Verify distinct reader and portfolio routes
         run: |
+          python3 scripts/check-site.py
           test -s dist/field-manual/index.html
           test -s dist/field-manual/reader/index.html
           grep -Fq 'src="/field-manual/reader/index.html"' dist/field-manual/index.html
@@ -83,11 +74,15 @@ jobs:
           echo "Portfolio wrapper and archive reader are separate; all 313 pages present."
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: ./dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -96,4 +91,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

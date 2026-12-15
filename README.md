@@ -4,18 +4,20 @@ A static Astro portfolio for security research, project case studies, and techni
 
 ## Development
 
-Use Node.js 20.19 or newer.
+Use Node.js 24 LTS and Python 3.10 or newer. The reader is generated from the bundled ZIP. Only run the preparation script on a generated reader directory, as it replaces that directory.
 
 ```sh
 npm ci
+python3 scripts/prepare-manual.py
 npm run dev
 npm run check
 npm run build
+python3 scripts/check-site.py
 ```
 
 Shared page metadata, navigation, and footer live in `src/components/`. Design tokens and responsive layouts live in `src/styles/global.css`. Project and profile details live in `src/data/`. Static PDFs and favicon files live in `public/`. Astro builds responsive WebP variants from the artwork under `src/assets/`.
 
-Astro ClientRouter handles transitions. CSS handles hero entrances and card interactions, with reduced-motion support. The site script uses Astro page lifecycle events to bind and remove filters, image fallbacks, and reading progress.
+Pages use native navigation and cross-document view transitions where supported. Reduced-motion preferences disable transitions and the book intro. The build generates a content security policy for Astro pages.
 
 ## Publishing writeups
 

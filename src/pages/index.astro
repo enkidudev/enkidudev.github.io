@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import forest from "../assets/forest-wanderer.webp";
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../components/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
@@ -9,9 +11,9 @@ import { projects } from "../data/projects";
 import { writeups } from "../data/writeups";
 
 const expertise = [
-  { title: "Web & API", detail: "I test how applications handle data, authenticate users, and enforce access." },
-  { title: "Network", detail: "I map exposed services and verify what each one reveals about the network." },
-  { title: "Active Directory", detail: "I study how identity, permissions, and authentication shape security in Windows domains." },
+  { title: "Web & API", detail: "I check whether users can access another account’s data or perform actions outside their role." },
+  { title: "Internal networks", detail: "I compare the services reachable from each network segment with the access its users need." },
+  { title: "Active Directory", detail: "I trace group memberships and delegated permissions to see which accounts can control sensitive resources." },
 ];
 ---
 <BaseLayout description="Arman Mishra is a CPTS- and PJPT-certified penetration tester and cybersecurity researcher focused on web apps, APIs, internal networks, and Active Directory.">
@@ -20,13 +22,11 @@ const expertise = [
       <div class="hero-copy">
         <p class="eyebrow">Penetration tester &amp; security researcher</p>
         <h1 id="home-title">Arman <em>Mishra.</em></h1>
-        <p class="hero-tagline">{profile.tagline}</p>
-        <p class="hero-description">I test web apps, APIs, internal networks, and Active Directory. I build tools to make assessments easier to document and reproduce.</p>
-        <p class="hero-proof"><a href="/certifications/">CPTS · PJPT</a> <span aria-hidden="true">·</span> <a href="/achievements/">{wins} CTF wins · {nationalWins} national wins</a></p>
+        <p class="hero-description">I test web applications, APIs and Windows networks. My reports show how to reproduce each finding, assess its impact and verify the fix.</p>
+        <p class="hero-proof"><a href="/certifications/">CPTS · PJPT</a> <span aria-hidden="true">/</span> <a href="/achievements/">{wins} CTF wins, including {nationalWins} national titles</a></p>
         <div class="hero-actions">
-          <a class="button button-primary" href="/about/" data-astro-prefetch>About me <Icon name="lucide:arrow-up-right" /></a>
-          <a class="button button-secondary" href="/projects/" data-astro-prefetch>Explore projects</a>
-          <a class="text-link" href="/resume/">Résumé <Icon name="lucide:arrow-up-right" /></a>
+          <a class="button button-primary" href="/projects/" data-astro-prefetch>View projects <Icon name="lucide:arrow-up-right" /></a>
+          <a class="button button-secondary" href="/writeups/" data-astro-prefetch>Read writeups</a>
         </div>
         <div class="hero-socials">
           <a href={profile.github} rel="me"><Icon name="lucide:github" /> GitHub</a>
@@ -34,16 +34,7 @@ const expertise = [
           <a href={`mailto:${profile.email}`}><Icon name="lucide:mail" /> Email</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <div class="hero-art-stage">
-          <div class="ascii-stage" data-ascii-stage hidden></div>
-          <p class="ascii-status" role="status" data-ascii-status>Rainforest Falls Mist</p>
-        </div>
-        <figcaption>
-          <span>Rainforest Falls Mist</span>
-          <button class="art-toggle" type="button" hidden data-ascii-toggle>Pause ASCII</button>
-        </figcaption>
-      </figure>
+      <Image class="hero-art" src={forest} alt="A traveller overlooking a forest and a ruined stone arch" widths={[360, 540, 720, 960, 1100]} sizes="(max-width: 760px) 90vw, (max-width: 1380px) 42vw, 580px" quality={82} loading="eager" fetchpriority="high" />
     </section>
   </div>
 
@@ -58,7 +49,7 @@ const expertise = [
   <section class="section section-soft">
     <div class="container split-section">
       <div>
-        <h2>Enumeration first.</h2>
+        <h2>How I assess a system</h2>
         <p>I start by mapping what’s exposed, then verify what I can reach and why it matters. I document the evidence so another tester can reproduce the finding.</p>
       </div>
       <FieldNote />
@@ -66,10 +57,11 @@ const expertise = [
   </section>
 
   <section class="container section">
-    <h2 class="section-title">Tools, simulations, and lab work</h2>
+    <h2 class="section-title">Selected projects</h2>
     <div class="project-grid">
-      {projects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}
+      {projects.slice(0, 4).map(project => <ProjectCard project={project} />)}
     </div>
+    <a class="text-link section-end-link" href="/projects/">All projects →</a>
   </section>
 
   <section class="section section-soft">
@@ -89,7 +81,7 @@ const expertise = [
   <section class="container section split-section">
     <div>
       <h2>Beyond the lab</h2>
-      <p>CTF wins, a first-place hackathon project, independent vulnerability research, and challenge development for HackVerse.</p>
+      <p>I designed seven challenges for HackVerse and built PhishGuard, a phishing awareness simulator that won first place at a cybersecurity hackathon.</p>
       <a class="text-link" href="/achievements/">Achievements and recognition <Icon name="lucide:arrow-up-right" /></a>
     </div>
     <div>

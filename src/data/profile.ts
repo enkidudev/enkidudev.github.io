@@ -2,8 +2,8 @@ export const profile = {
   name: "Arman Mishra",
   alias: "Enkidu",
   title: "Penetration Tester",
-  availability: "Open to penetration testing and red team internships",
-  tagline: "The wild man learned to enumerate.",
+  availability: "I’m available for internships in penetration testing and red teaming",
+  tagline: "Penetration testing and security research",
   email: "contact@armanmishra.in",
   linkedin: "https://www.linkedin.com/in/arman-cybersec/",
   github: "https://github.com/enkidudev",
@@ -11,7 +11,7 @@ export const profile = {
   university: "Lovely Professional University",
   graduation: "Expected 2028",
   summary:
-    "Arman Mishra is a CPTS- and PJPT-certified penetration tester and cybersecurity researcher who tests web apps, APIs, internal networks, and Active Directory. He builds security tools, Windows labs, and CTF challenges.",
+    "Arman Mishra tests web applications, APIs and Windows networks. He holds the CPTS and PJPT certifications and builds tools for documenting security assessments.",
 };
 
 export const certifications = [

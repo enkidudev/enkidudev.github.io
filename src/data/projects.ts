@@ -5,7 +5,7 @@ export const projects = [
     category: "Reconnaissance tooling",
     status: "Open source",
     description:
-      "A Python-based reconnaissance and service-enumeration tool combining fast port discovery, Nmap fingerprinting, script-based enumeration, and evidence-led triage.",
+      "Shredder groups RustScan and Nmap results by service so each lead can be checked against the original output.",
     stack: ["Python", "RustScan", "Nmap", "NSE"],
     href: "/projects/shredder/",
     repository: "https://github.com/enkidudev/shredder",
@@ -17,7 +17,7 @@ export const projects = [
     category: "Credential & evidence management",
     status: "Open source",
     description:
-      "A local-first, passphrase-encrypted credential notebook for penetration testing. Capture identities, preserve authentication evidence, track reuse observations, and export offline HTML reports.",
+      "INK stores credentials and authentication results in an encrypted local notebook. Each record links an identity to its source and the services it can access.",
     stack: ["Python", "SQLite", "Fernet", "CLI"],
     href: "/projects/ink/",
     repository: "https://github.com/enkidudev/INK",
@@ -29,7 +29,7 @@ export const projects = [
     category: "Active Directory red-team lab",
     status: "In progress",
     description:
-      "An isolated enterprise-style AD red-team lab with a Windows Server 2025 domain controller and file server, two planned Windows 11 Enterprise workstations, and future management and monitoring hosts.",
+      "An isolated Active Directory lab for studying delegated permissions. The domain controller and file server run Windows Server 2025, with two Windows 11 workstations planned.",
     stack: ["Windows Server 2025", "AD DS", "SMB", "Windows 11 Enterprise"],
     href: "/projects/active-directory-lab/",
     repository: "",
@@ -41,7 +41,7 @@ export const projects = [
     category: "SSH deception & telemetry",
     status: "Open source",
     description:
-      "A Python SSH honeypot with an interactive simulated Linux shell, session-isolated virtual filesystems, synthetic bait, and structured JSONL telemetry.",
+      "Houdini simulates a Linux shell over SSH. Each session gets its own filesystem, and the honeypot records commands and connection events in JSONL.",
     stack: ["Python", "Paramiko", "Docker", "JSONL"],
     href: "/projects/houdini/",
     repository: "https://github.com/enkidudev/Houdini",
@@ -53,7 +53,7 @@ export const projects = [
     category: "Security data preservation",
     status: "Open source",
     description:
-      "A local investigation workspace that retains selected security-record fields and compares full and retained data sizes, with integrity checks and compression benchmarks.",
+      "SCOPE measures how much storage an investigation needs when only selected fields are retained. It compares compression results and checks record integrity.",
     stack: ["Python", "SQLite", "SHA-256", "zlib"],
     href: "/projects/scope/",
     repository: "https://github.com/enkidudev/SCOPE",
@@ -65,7 +65,7 @@ export const projects = [
     category: "Phishing awareness simulation",
     status: "Hackathon winner",
     description:
-      "A consent-based phishing awareness lab with simulated inbox campaigns, immediate coaching, baseline and follow-up quizzes, and privacy-conscious reporting.",
+      "Participants review simulated messages in a test inbox and receive feedback on their decisions. Two quizzes measure what they learned.",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
     href: "/projects/phishguard/",
     repository: "https://github.com/enkidudev/PhishGuard",

@@ -7,14 +7,14 @@ const placements = ["", "1st", "2nd", "3rd", "4th"];
 <BaseLayout title="Achievements" description={`Arman Mishra’s ${wins} CTF wins, ${nationalWins} national victories, first-place PhishGuard hackathon project, vulnerability research, and challenge development.`}>
   <header class="page-hero container">
     <h1>Achievements</h1>
-    <p class="lead">{wins} CTF victories, including {nationalWins} national victories, alongside independent vulnerability research and security project development.</p>
+    <p class="lead">I’ve won {wins} CTFs, including {nationalWins} national competitions. The results below include selected wins and other placements.</p>
   </header>
   <section class="container section timeline">
     <article class="timeline-item">
       <h2>Selected CTF results</h2>
       <div class="table-scroll" role="region" aria-label="CTF results table" tabindex="0">
         <table class="results-table">
-          <caption>Selected competition placements, 2025–2026 (not a complete list of all wins)</caption>
+          <caption>Team and solo placements, 2025–2026</caption>
           <thead><tr><th scope="col">Event</th><th scope="col">Place</th><th scope="col">Format</th><th scope="col">Details</th></tr></thead>
           <tbody>{competitions.map(({ event, place, format, participation, detail }) => (
             <tr><th scope="row">{event}</th><td>{placements[place]}</td><td>{participation === "Solo" ? "Solo entry" : format}</td><td>{detail ?? "—"}</td></tr>
@@ -34,7 +34,7 @@ const placements = ["", "1st", "2nd", "3rd", "4th"];
     </article>
     <article class="timeline-item">
       <h2>HackVerse CTF</h2>
-      <p>As a ScriptJackers member, I designed and shipped seven challenges for HackVerse in October 2026 with the Ginius Cyber Security Council. The set included four forensics challenges and three boxes, with containerized infrastructure and verified solve paths.</p>
+      <p>As a ScriptJackers member, I designed and tested seven challenges for HackVerse in October 2026 with the Ginius Cyber Security Council. The set included four forensics challenges and three boxes, with containerized infrastructure and verified solve paths.</p>
       <a class="text-link" href="/documents/GCS_HackVerse_Appreciation_Letter.pdf">View the appreciation letter ↗</a>
     </article>
     <article class="timeline-item">
