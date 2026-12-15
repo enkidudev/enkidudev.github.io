@@ -84,5 +84,16 @@ function initializeWoodland() {
   window.addEventListener("resize",schedule,{passive:true});
   window.addEventListener("pageshow",schedule);
   configure();
+  const livingName = document.querySelector<HTMLElement>(".rooted-about");
+  if(livingName && "IntersectionObserver" in window) {
+    let visible = true;
+    function pauseName() { livingName!.toggleAttribute("data-root-paused", !visible || document.hidden); }
+    const nameObserver = new IntersectionObserver(entries=>{
+      visible = entries.some(entry=>entry.isIntersecting);
+      pauseName();
+    },{threshold:.05});
+    nameObserver.observe(livingName);
+    document.addEventListener("visibilitychange",pauseName);
+  }
 }
 initializeWoodland();

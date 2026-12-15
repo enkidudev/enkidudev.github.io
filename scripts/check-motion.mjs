@@ -67,17 +67,32 @@ try {
   assert(await evaluate('document.querySelector(".grove-art") !== null'));
   assert(await evaluate('document.querySelectorAll(".grove-boughs path").length > 70'));
   assert(await evaluate('document.documentElement.scrollWidth <= innerWidth+1'),"Desktop overflow");
+  assert(await evaluate('document.querySelector("#home-title .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-once" && a.effect.getTiming().duration === 3000)'),"Rooted homepage name animation missing");
+  const button = await evaluate('(()=>{const r=document.querySelector(".hero-actions .button").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
+  await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:button.x,y:button.y});
+  await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));return s.color === "rgb(33, 30, 25)" && s.backgroundSize.includes("100% 100%") && parseFloat(s.borderTopLeftRadius)>15;})()'),"Botanical button hover did not activate");
+  await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:0,y:0});
+  await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  await evaluate('document.querySelector(".hero-actions .button").focus()');
+  await until(()=>evaluate('document.querySelector(".hero-actions .button").matches(":focus-visible") && getComputedStyle(document.querySelector(".hero-actions .button")).color === "rgb(33, 30, 25)"'),"Keyboard focus interaction missing");
+  await navigate("/about/");
+  assert(await evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-cycle" && a.effect.getTiming().iterations === Infinity)'),"Recurring rooted name animation missing");
+  await navigate("/");
   await evaluate("scrollTo(0,document.documentElement.scrollHeight)");
   await until(()=>evaluate('Number(document.querySelector("[data-branch-start]").getAttribute("stroke-dashoffset")) === 0 && document.querySelector("[data-wood-grain]").hasAttribute("transform")'),"Scroll-linked art did not update");
   await evaluate('document.querySelector("[data-motion-toggle]").click()');
   assert(await evaluate('document.documentElement.classList.contains("motion-off")'));
   await navigate("/field-manual/");
   assert(await evaluate('document.querySelector("[data-book-intro]").hidden && !document.querySelector("[data-manual-frame]").inert'),"Motion opt-out must skip book introduction");
+  await until(()=>evaluate('document.querySelector("[data-manual-frame]").contentDocument?.documentElement.classList.contains("motion-off")'),"Reader motion preference not synchronized");
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
-  for(const path of ["/","/projects/","/research/"]) {
+  for(const path of ["/","/projects/","/research/","/about/"]) {
     await navigate(path);
     assert(await evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"Mobile overflow: "+path);
   }
+  assert(await evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().length === 0'),"Motion opt-out must stop rooted name");
+  assert(await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).transitionDuration === "0s"'),"Motion opt-out must stop hover transitions");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   await until(()=>evaluate('document.documentElement.classList.contains("motion-off") && document.querySelector("[data-motion-toggle]").disabled'),"Reduced motion preference ignored");
   console.log("Chromium: artwork, scroll growth, persistent opt-out, reader skip, mobile layout and reduced motion passed.");

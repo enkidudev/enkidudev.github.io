@@ -25,7 +25,7 @@ const interests = [
         <img src={avatar} width="320" height="320" alt="" data-external-image />
         <span aria-hidden="true" hidden>AM</span>
       </a>
-      <h1 class="about-name">{profile.name}</h1>
+      <h1 class="about-name rooted-about" aria-label={profile.name}>{profile.name.split(" ").map((word,index) => <>{index > 0 && " "}<span class="rooted-word" data-root-word={word}><span class="rooted-ink">{word}</span></span></>)}</h1>
       <p class="about-alias">Known online as {profile.alias}</p>
       <p class="lead">I’m a penetration tester and security researcher. I’m pursuing a BCA in cybersecurity at {profile.university} and working toward a career in red team operations.</p>
       <div class="hero-actions">
