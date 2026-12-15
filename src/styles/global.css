@@ -242,12 +242,8 @@ summary::-webkit-details-marker { display: none; }
 .footer-links a:hover { color: var(--ink); text-decoration: underline; }
 .footer-note, .footer-copy { color: var(--muted); font-size: .75rem; margin-top: 8px; }
 
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .15s; }
-}
 
-@media (max-width: 1050px) {
+@media (max-width: 1130px) {
   .header-inner { grid-template-columns: 1fr auto; }
   .nav-links, .header-resume { display: none; }
   .mobile-nav { display: block; }
@@ -276,7 +272,6 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .project-card:hover, .project-card:focus-within, .writeup-card:hover, .writeup-card:focus-within { transform: none; }
 }
 

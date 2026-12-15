@@ -17,7 +17,7 @@ python3 scripts/check-site.py
 
 Shared page metadata, navigation, and footer live in `src/components/`. Design tokens and responsive layouts live in `src/styles/global.css`. Project and profile details live in `src/data/`. Static PDFs and favicon files live in `public/`. Astro builds responsive WebP variants from the artwork under `src/assets/`.
 
-Pages use native navigation and cross-document view transitions where supported. Reduced-motion preferences disable transitions and the book intro. The build generates a content security policy for Astro pages.
+Pages use native navigation. Reduced-motion preferences disable animations and the book intro. The build generates a content security policy for Astro pages.
 
 ## Publishing writeups
 
@@ -56,3 +56,11 @@ Each Markdown file needs `title`, `description`, `date` (YYYY-MM-DD), `category`
 GitHub Pages uses the existing Actions workflow. Pushes to `main` and `writeups_updated` repository dispatch events rebuild the site. The source workflow can use a repository secret named `PORTFOLIO_DISPATCH_TOKEN` to send that event. If the writeup repository becomes private, configure a read-only `WRITEUPS_REPO_READ_TOKEN` in the portfolio repository.
 
 Set the canonical origin in `astro.config.mjs`. Page metadata, sitemap, and robots.txt use this setting.
+
+## Hosting and traffic measurement
+
+GitHub Pages serves the static site. The build sets a per-page CSP and referrer policy in HTML. The optional Netlify profile in netlify.toml adds response headers at the host, including same-origin framing for the embedded manual. It has no effect on GitHub Pages. The profile expects the public writeups repository. Keep the existing BigRock records until the alternate host, domain verification and TLS have been reviewed.
+
+Analytics is off by default. To use an existing GoatCounter account, configure the repository variable PUBLIC_GOATCOUNTER_CODE with the site code alone and rebuild. Clear the variable and rebuild to turn it off. This is a public identifier. Never use an API token here.
+
+The production site sends a credential-free count request for the section only, with no query, fragment, article ID or referrer. Counts exclude the standalone reader, 404 pages, embedded views, Do Not Track and Global Privacy Control requests. The counter service receives normal network metadata, including the request IP. Use the resulting numbers as approximate section views.

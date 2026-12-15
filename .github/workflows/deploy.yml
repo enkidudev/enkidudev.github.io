@@ -59,6 +59,8 @@ jobs:
         run: npm run check
 
       - name: Build Astro site
+        env:
+          PUBLIC_GOATCOUNTER_CODE: ${{ vars.PUBLIC_GOATCOUNTER_CODE }}
         run: npm run build
 
       - name: Verify distinct reader and portfolio routes

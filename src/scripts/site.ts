@@ -166,3 +166,21 @@ function initializePage() {
 }
 
 initializePage();
+
+// Count sections only. Never forward queries, article names or manual searches.
+function countSection() {
+  const origin = document.querySelector<HTMLMetaElement>('meta[name="page-counter"]')?.content;
+  const privacy = navigator as Navigator & { globalPrivacyControl?: boolean };
+  if (!origin || location.hostname !== "www.armanmishra.in" || window.top !== window ||
+      privacy.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  const section = location.pathname.split("/")[1];
+  const allowed = ["", "projects", "research", "writeups", "blog", "about", "contact",
+    "credentials", "skills", "certifications", "achievements", "github", "resume", "field-manual"];
+  if (!allowed.includes(section)) return;
+  const url = new URL("/count", origin);
+  url.searchParams.set("p", section ? `/${section}/` : "/");
+  void fetch(url, { mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+    cache: "no-store" }).catch(() => {});
+}
+
+countSection();

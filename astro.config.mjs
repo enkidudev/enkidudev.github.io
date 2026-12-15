@@ -1,3 +1,4 @@
+import { counterOrigin } from "./analytics.mjs";
 import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
@@ -14,6 +15,7 @@ export default defineConfig({
       styleDirective: { resources: [{ resource: "'unsafe-inline'", kind: "attribute" }] },
       directives: [
         "default-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+        `connect-src 'self' ${counterOrigin}`.trim(),
         "frame-src 'self'",
         "img-src 'self' data: https://github.com https://avatars.githubusercontent.com",
       ],
