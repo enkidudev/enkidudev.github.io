@@ -38,15 +38,13 @@
   transition-delay:.04s,0s,.1s,.12s,0s,0s !important;
 }
 :is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary):not([aria-disabled="true"]):focus-visible > :is(span,small,strong,b,em) { color:inherit; }
-@media (hover:hover) {
-  :is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary):not([aria-disabled="true"]):hover {
-    --mist-density:1; --mist-light:.9; --mist-haze:.72;
-    color:#211e19 !important;
-    border-color:#927454;
-    transition-delay:.04s,0s,.1s,.12s,0s,0s !important;
-  }
-  :is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary):not([aria-disabled="true"]):hover > :is(span,small,strong,b,em) { color:inherit; }
+:is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary):not([aria-disabled="true"]):hover {
+  --mist-density:1; --mist-light:.9; --mist-haze:.72;
+  color:#211e19 !important;
+  border-color:#927454;
+  transition-delay:.04s,0s,.1s,.12s,0s,0s !important;
 }
+:is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary):not([aria-disabled="true"]):hover > :is(span,small,strong,b,em) { color:inherit; }
 /* Preserve the established organic silhouettes without animated decoration. */
 :is(.button,button,summary.button,.primary-action,.search-trigger,.theme-toggle,.mobile-menu):not(:disabled) {
   border-radius:23px 20px 25px 21px !important;

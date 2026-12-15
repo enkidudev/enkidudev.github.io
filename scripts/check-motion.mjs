@@ -72,7 +72,12 @@ try {
   await until(()=>evaluate(`document.querySelector("[data-fluid-grain]").getAttribute("d") !== ${JSON.stringify(grainBefore)}`),"Fluid grain did not deform");
   const button = await evaluate('(()=>{const r=document.querySelector(".hero-actions .button").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
   await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:button.x,y:button.y});
-  await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));const d=Number(s.getPropertyValue("--mist-density"));return d>.02 && d<.98 && s.backgroundImage.includes("radial-gradient");})()'),"Mist must diffuse through intermediate alpha values");
+  try {
+    await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));const d=Number(s.getPropertyValue("--mist-density"));return d>.02 && d<.98 && s.backgroundImage.includes("radial-gradient");})()'),"Mist must diffuse through intermediate alpha values");
+  } catch(error) {
+    console.log("Mist diagnostics:", await evaluate('(()=>{const b=document.querySelector(".hero-actions .button");const s=getComputedStyle(b);return {hover:b.matches(":hover"),hoverMedia:matchMedia("(hover:hover)").matches,density:s.getPropertyValue("--mist-density"),image:s.backgroundImage,transition:s.transition,motionOff:document.documentElement.classList.contains("motion-off"),animations:b.getAnimations().map(a=>({name:a.transitionProperty,state:a.playState}))};})()'));
+    throw error;
+  }
   await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));return Number(s.getPropertyValue("--mist-density"))>.99 && s.color==="rgb(33, 30, 25)";})()'),"Mist and text did not settle");
   assert(await evaluate('!document.querySelector(".botanical-vine,.vine-stem,.vine-leaf,[data-vine-active]")'),"Hover branches must be removed");
   const settledSize=await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).backgroundSize');
