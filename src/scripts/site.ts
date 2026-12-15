@@ -5,41 +5,45 @@ function initializeFieldManualBook() {
   if (!intro || !frame) return;
 
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (motion.matches) {
-    intro.hidden = true;
-    return;
-  }
-
+  if (motion.matches) return;
   intro.hidden = false;
   frame.inert = true;
   frame.setAttribute("aria-hidden", "true");
-  let openTimer = 0;
-  let revealTimer = 0;
-  let finished = false;
 
-  const revealManual = () => {
+  let timer = 0;
+  let finished = false;
+  let fading = false;
+  const unlock = (focusReader = false) => {
     if (finished) return;
     finished = true;
-    window.clearTimeout(openTimer);
-    window.clearTimeout(revealTimer);
-    intro.classList.add("is-finished");
-    revealTimer = window.setTimeout(() => {
-      intro.hidden = true;
-      frame.inert = false;
-      frame.removeAttribute("aria-hidden");
-    }, 400);
+    window.clearTimeout(timer);
+    intro.hidden = true;
+    frame.inert = false;
+    frame.removeAttribute("aria-hidden");
+    motion.removeEventListener("change", onMotion);
+    if (focusReader || intro.contains(document.activeElement)) frame.focus();
   };
-
-  skip?.addEventListener("click", revealManual);
-  motion.addEventListener("change", (event) => {
-    if (event.matches) revealManual();
+  const reveal = () => {
+    if (finished || fading) return;
+    fading = true;
+    window.clearTimeout(timer);
+    intro.classList.add("is-finished");
+    timer = window.setTimeout(() => unlock(), 360);
+  };
+  const onMotion = (event: MediaQueryListEvent) => {
+    if (event.matches) unlock();
+  };
+  motion.addEventListener("change", onMotion);
+  skip?.addEventListener("click", () => unlock(true));
+  intro.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") unlock(true);
   });
-
-  openTimer = window.setTimeout(() => {
-    if (finished) return;
-    intro.classList.add("is-opening");
-    revealTimer = window.setTimeout(revealManual, 1520);
-  }, 120);
+  intro.addEventListener("animationend", (event) => {
+    if (event.animationName === "atelier-spread") reveal();
+  });
+  // A hard fallback ensures a missing animation event can never trap the reader.
+  intro.classList.add("is-opening");
+  timer = window.setTimeout(reveal, 1850);
 }
 
 function initializePage() {

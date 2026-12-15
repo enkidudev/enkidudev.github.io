@@ -29,3 +29,16 @@ with ZipFile("public/documents/field-manual-ui-refined.zip") as archive:
         dest.write_bytes(data)
 if len(list(root.rglob("*.html"))) != 313:
     raise ValueError("Unexpected reader page count")
+
+# Keep the offline download byte-for-byte intact; theme only the extracted web reader.
+theme = Path("src/styles/manual-atelier.css").read_text(encoding="utf-8")
+stylesheet = root / "assets/site.css"
+with stylesheet.open("a", encoding="utf-8") as output:
+    output.write("\n" + theme + "\n")
+reader_script = root / "assets/site.js"
+script = reader_script.read_text(encoding="utf-8")
+old = "if (localStorage.getItem('field-manual-theme') === 'paper') root.dataset.theme = 'paper';"
+new = "root.dataset.theme = localStorage.getItem('field-manual-theme') === 'nocturne' ? 'nocturne' : 'paper';"
+if script.count(old) != 1:
+    raise ValueError("Reader theme initialisation changed; review the web theme patch")
+reader_script.write_text(script.replace(old, new, 1), encoding="utf-8")
