@@ -361,3 +361,35 @@ body { -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) {
   .button:hover svg, .text-link:hover svg, .editorial-list a:hover svg { transform: none; }
 }
+
+/* Yggdrasil: botanical engraving, scroll-bound woodgrain and cross-document motion. */
+body { isolation:isolate; }
+.woodland-wash { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; opacity:.23; background:radial-gradient(ellipse at 98% 10%,#c4a37646,transparent 48%),radial-gradient(ellipse at 0 76%,#a9ae8735,transparent 42%); }
+.woodland-wash svg { width:100%;height:112%;position:absolute;top:-4%;left:0;opacity:.47; }
+.home-hero { background:linear-gradient(110deg,#f5f1e8a8 30%,#e6dfcea8); }
+.section-soft { background:#ede8dbd9; }
+.branch-rail { position:fixed;top:calc(var(--header) + 12px);right:5px;bottom:18px;width:clamp(28px,4vw,64px);pointer-events:none;z-index:2;display:none; }
+.branch-rail svg { display:block;width:100%;height:100%; }
+@media(min-width:1450px){ .branch-rail { display:block; } }
+.woodland-progress { position:fixed;top:calc(var(--header) - 2px);left:0;right:0;height:2px;z-index:6;pointer-events:none; }
+.woodland-progress span { display:block;height:100%;background:linear-gradient(90deg,#674831,#9a7545,#526a42);transform:scaleX(0);transform-origin:left; }
+.motion-preference { background:#e6ddcc;display:flex;justify-content:flex-end;padding:0 var(--gutter) 12px; }
+.motion-preference button { border:1px solid #9c8a70;background:#f5f1e8;color:#493728;padding:7px 12px;min-height:44px;font:.72rem var(--mono);border-radius:3px; }
+.motion-preference button:hover { background:#ede8db; }
+.motion-preference button:disabled { cursor:default;opacity:.75; }
+@media(prefers-reduced-motion:no-preference) {
+  @view-transition { navigation:auto; }
+  ::view-transition-old(root) { animation:woodland-out .19s ease-in both; }
+  ::view-transition-new(root) { animation:woodland-in .38s cubic-bezier(.22,.8,.25,1) both; }
+  .archive-copy h1,.research-heading h1 { animation:atelier-enter .65s var(--ease) both; }
+  .hero-actions .button { transition:background .25s ease,transform .25s var(--ease); }
+  .hero-actions .button:hover { transform:translateY(-2px); }
+  .research-plate svg { animation:diagram-reveal 1.2s var(--ease) both; transform-origin:center; }
+}
+@keyframes woodland-out { to { opacity:0; } }
+@keyframes woodland-in { from { opacity:.5; } to { opacity:1; } }
+@keyframes diagram-reveal { from { opacity:.2;transform:scale(.96); } to { opacity:1;transform:none; } }
+html.motion-off *,html.motion-off *::before,html.motion-off *::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
+html.motion-off::view-transition-old(root),html.motion-off::view-transition-new(root) { animation:none!important; }
+html.motion-off .woodland-progress { display:none; }
+@media(prefers-reduced-motion:reduce){ .woodland-progress { display:none; } ::view-transition-old(root),::view-transition-new(root){animation:none!important;} }

@@ -2,7 +2,7 @@ name: Verify Walnut & Moss redesign
 
 on:
   push:
-    branches: [design/atelier-section-refinement]
+    branches: [design/yggdrasil-motion]
   workflow_dispatch:
 
 permissions:

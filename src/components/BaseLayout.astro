@@ -8,6 +8,7 @@ import "../styles/global.css";
 import { profile, certifications } from "../data/profile";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
+import WoodlandBackdrop from "./WoodlandBackdrop.astro";
 
 interface Props {
   title?: string;
@@ -97,10 +98,13 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
     {counterOrigin && !noindex && <meta name="page-counter" content={counterOrigin} />}
   </head>
   <body>
+    {Astro.url.pathname !== "/field-manual/" && <WoodlandBackdrop />}
     <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader />
     <main id="main-content" tabindex="-1"><slot /></main>
     <SiteFooter />
+    <div class="motion-preference"><button type="button" data-motion-toggle hidden aria-pressed="false">Motion: on</button></div>
     <script src="../scripts/site.ts"></script>
+    <script src="../scripts/woodland.ts"></script>
   </body>
 </html>

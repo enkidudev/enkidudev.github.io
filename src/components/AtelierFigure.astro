@@ -1,53 +1,91 @@
 ---
-const paths = Array.from({ length: 33 }, (_, ring) => {
-  const r = 28 + ring * 5.55;
-  return Array.from({ length: 181 }, (_, i) => {
-    const a = i / 180 * Math.PI * 2;
-    const v = r * (1 + .085 * Math.sin(3*a + ring*.16) + .047*Math.cos(7*a-ring*.13));
-    const x = 250 + Math.cos(a) * v;
-    const y = 235 + Math.sin(a) * v * .91;
-    return (i === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
-  }).join(" ") + " Z";
+// Deterministic botanical engraving. No remote art, canvas or runtime generation.
+const limbs: { d: string; width: number; depth: number }[] = [];
+const foliage: { x: number; y: number; angle: number; size: number; tint: number }[] = [];
+let seed = 7231;
+function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+function branch(x: number, y: number, angle: number, length: number, width: number, depth: number) {
+  const ex = x + Math.cos(angle) * length;
+  const ey = y + Math.sin(angle) * length;
+  const bend = (rnd() - .5) * length * .38;
+  const cx = x + Math.cos(angle)*length*.48 - Math.sin(angle)*bend;
+  const cy = y + Math.sin(angle)*length*.48 + Math.cos(angle)*bend;
+  limbs.push({d:`M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,width,depth});
+  if (depth >= 4 || length < 12) {
+    if (depth >= 3) {
+      for (let i=0;i<2;i++) foliage.push({x:ex+(rnd()-.5)*12,y:ey+(rnd()-.5)*9,angle:angle*180/Math.PI+70+(rnd()-.5)*55,size:3+rnd()*4,tint:Math.floor(rnd()*4)});
+    }
+    return;
+  }
+  branch(ex,ey,angle-.25-rnd()*.42,length*(.65+rnd()*.08),width*.63,depth+1);
+  branch(ex,ey,angle+.25+rnd()*.42,length*(.63+rnd()*.1),width*.59,depth+1);
+  if(depth===1) branch(ex,ey,angle+(rnd()-.5)*.25,length*.72,width*.45,depth+1);
+}
+const boughs = [
+  [253,321,-2.81,92,6.5],[253,298,-.30,95,6],
+  [248,266,-2.38,94,5.8],[249,245,-.78,91,5.5],
+  [246,213,-2.0,81,4.5],[249,206,-1.05,79,4.5],
+  [249,177,-1.62,70,4.4]
+];
+for(const [x,y,a,l,w] of boughs) branch(x,y,a,l,w,1);
+const roots = Array.from({length:11},(_,i)=>{
+ const a=(i-5)/5; const end=250+a*(112+rnd()*52);
+ return `M250 389 Q${250+a*32} 413 ${end.toFixed(1)} ${(424+Math.abs(a)*12+rnd()*9).toFixed(1)}`;
 });
-const nodes = Array.from({length: 12}, (_, i) => {
-  const a = i * Math.PI / 6;
-  return { x: 250 + 220*Math.cos(a), y: 235 + 201*Math.sin(a) };
-});
+const rings = Array.from({length:8},(_,i)=>({r:45+i*24}));
+const colors=["#c29158","#b7c193","#d5b580","#98734d"];
 ---
-<figure class="atelier-figure" aria-hidden="true">
-  <div class="atelier-top"><span>RESEARCH / SYSTEMS</span><span>PLATE 01</span></div>
-  <svg viewBox="0 0 500 470" xmlns="http://www.w3.org/2000/svg" class="atelier-svg" fill="none">
-    <g class="atelier-grid" stroke="currentColor" stroke-width=".5" opacity=".28">
-      {Array.from({length: 9}, (_, i) => <path d={`M30 ${35+i*50}H470 M${50+i*50} 25V445`} />)}
-      <ellipse cx="250" cy="235" rx="220" ry="201" stroke-dasharray="2 5"/>
-      <path d="M250 15V455 M10 235H490" stroke-dasharray="4 6"/>
+<figure class="grove-plate" aria-hidden="true">
+  <div class="grove-label"><span>FIELD STUDY / 01</span><span>YGGDRASIL</span></div>
+  <svg class="grove-art" viewBox="0 0 500 470" xmlns="http://www.w3.org/2000/svg" fill="none">
+    <g class="grove-orbits" stroke="#d9c39b" stroke-width=".55" opacity=".32">
+      {rings.map(({r})=><circle cx="250" cy="224" r={r}/>)}
+      <path d="M250 12V452M22 224H478" stroke-dasharray="2 6"/>
+      <circle cx="250" cy="224" r="215" stroke-dasharray="1 7"/>
     </g>
-    <g class="atelier-contours">
-      {paths.map((d, i) => <path d={d} class:list={["contour", { major: i%5 === 0 }]} stroke="currentColor" stroke-width={i%5 === 0 ? 1.1 : .65} />)}
+    <g class="grove-roots" stroke="#c4a476" stroke-linecap="round">
+      {roots.map((d,i)=><path d={d} stroke-width={i===5?3:1.25} pathLength="1"/>)}
     </g>
-    <g class="atelier-nodes" fill="currentColor">
-      {nodes.map(({x,y}) => <circle cx={x} cy={y} r="2.2" />)}
-      <circle cx="250" cy="235" r="3.5"/>
+    <g class="grove-trunk" stroke-linecap="round">
+      <path d="M242 391 C257 353 240 321 251 281 S238 216 249 177 Q252 151 246 117" stroke="#c4a476" stroke-width="12" pathLength="1"/>
+      <path d="M240 390 C253 348 235 320 246 280 S234 215 245 179 Q248 148 243 118" stroke="#745b40" stroke-width="2" pathLength="1"/>
+      <path d="M249 391 Q261 353 253 326" stroke="#e6cfa6" stroke-width="1.3" pathLength="1"/>
+    </g>
+    <g class="grove-boughs" stroke="#d3b58a" stroke-linecap="round">
+      {limbs.map(({d,width,depth})=><path d={d} stroke-width={width.toFixed(2)} pathLength="1" class:list={[`grove-depth-${depth}`]}/>)}
+    </g>
+    <g class="grove-foliage">
+      {foliage.map(({x,y,angle,size,tint},i)=><path d={`M0 0 Q${size*.9} ${-size*.9} 0 ${-size*2} Q${-size*.85} ${-size*.75} 0 0Z`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle.toFixed(1)})`} fill={colors[tint]} opacity={i%3===0?".7":".94"}/>)}
+    </g>
+    <g class="grove-falling" fill="#cfa06a">
+      <path d="M0 0Q5 -6 0 -12Q-5 -5 0 0Z" transform="translate(105 130) rotate(-35)"/>
+      <path d="M0 0Q4 -5 0 -10Q-4 -4 0 0Z" transform="translate(405 174) rotate(48)"/>
+      <path d="M0 0Q5 -6 0 -11Q-5 -5 0 0Z" transform="translate(350 94) rotate(18)"/>
     </g>
   </svg>
-  <div class="atelier-bottom"><span>FIG. 01 — CONTOUR STUDY</span><span>01 / 01</span></div>
+  <div class="grove-label grove-footer"><span>ROOTS / BRANCHES / SYSTEMS</span><span>PL. 01</span></div>
 </figure>
 <style>
-  .atelier-figure { position: relative; min-width: 0; margin: 0; padding: clamp(15px, 2.5vw, 29px); border: 1px solid var(--line); background: linear-gradient(145deg, #f8f5ec, #e5e0d1); color: var(--accent); box-shadow: 0 24px 55px #67483115; }
-  .atelier-figure::before { content: ""; position: absolute; inset: 6px; border: 1px solid #bcb39d65; pointer-events: none; }
-  .atelier-top, .atelier-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font: .62rem/1.5 var(--mono); letter-spacing: .08em; color: var(--gold); }
-  .atelier-top { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-  .atelier-bottom { border-top: 1px solid var(--line); padding-top: 10px; }
-  .atelier-svg { display: block; width: 100%; height: auto; margin-block: 12px; }
-  .atelier-contours { transform-origin: 250px 235px; }
-  .contour { opacity: .56; }
-  .contour.major { color: var(--walnut); opacity: .83; }
-  .atelier-nodes { color: var(--walnut); }
-  @media (prefers-reduced-motion: no-preference) {
-    .atelier-contours { animation: contour-settle 2.4s cubic-bezier(.2,.75,.25,1) both; }
-    .atelier-nodes { animation: node-reveal 1.5s ease-out both; }
-  }
-  @keyframes contour-settle { from { transform: rotate(-8deg) scale(.93); opacity: .35; } to { transform: none; opacity: 1; } }
-  @keyframes node-reveal { from { opacity: 0; } to { opacity: 1; } }
-  @media (max-width: 760px) { .atelier-figure { max-width: 560px; width: 100%; margin-inline: auto; } }
+.grove-plate { position:relative; isolation:isolate; min-width:0; padding:clamp(16px,3vw,30px); color:#efe5d0; background:radial-gradient(ellipse at 50% 40%,#41503a 0,#303e2e 42%,#382c22 100%); border:1px solid #897454; box-shadow:0 25px 60px #6748312b; overflow:hidden; }
+.grove-plate::before { content:"";position:absolute;inset:7px;z-index:-1;border:1px solid #d7bb8a40; background:repeating-linear-gradient(97deg,#c6a47809 0 1px,transparent 1px 7px);pointer-events:none; }
+.grove-label { display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:.65rem/1.5 var(--mono);letter-spacing:.12em;color:#e1caa3;border-bottom:1px solid #d7bb8a45;padding-bottom:12px; }
+.grove-footer { border-bottom:0;border-top:1px solid #d7bb8a45;padding-top:12px;padding-bottom:0; }
+.grove-art { display:block;width:100%;height:auto;max-height:550px;margin:8px auto; }
+.grove-foliage { transform-origin:250px 220px; }
+@media(prefers-reduced-motion:no-preference) {
+ .grove-trunk path,.grove-roots path,.grove-boughs path { stroke-dasharray:1;animation:grove-draw 1.25s cubic-bezier(.35,.1,.2,1) both; }
+ .grove-roots path { animation-delay:.15s; }
+ .grove-boughs .grove-depth-1 { animation-delay:.4s; }
+ .grove-boughs .grove-depth-2 { animation-delay:.68s; }
+ .grove-boughs .grove-depth-3 { animation-delay:.95s; }
+ .grove-boughs .grove-depth-4 { animation-delay:1.2s; }
+ .grove-foliage { animation:grove-bloom 1.15s 1.05s ease-out both; }
+ .grove-orbits { transform-origin:250px 224px;animation:grove-orbit 3s ease-out both; }
+ .grove-falling { animation:grove-fall 4.4s .7s ease-out both; }
+}
+@keyframes grove-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes grove-bloom { from { opacity:0;transform:scale(.985); } to { opacity:1;transform:none; } }
+@keyframes grove-orbit { from { transform:rotate(-12deg);opacity:.08; } to { transform:none;opacity:.32; } }
+@keyframes grove-fall { 0%{opacity:0;transform:translateY(-18px);} 20%{opacity:.8;} 85%{opacity:.55;} 100%{opacity:0;transform:translate(20px,90px);} }
+@media(max-width:760px){.grove-plate{width:100%;max-width:530px;margin-inline:auto;}}
 </style>
