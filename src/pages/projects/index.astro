@@ -5,14 +5,13 @@ import { projects } from "../../data/projects";
 ---
 <BaseLayout title="Projects" description="Offensive security tools, an Active Directory lab, SSH deception, security record preservation, and phishing awareness projects built by Arman Mishra.">
   <section class="page-hero container">
-    <div class="eyebrow">PROJECTS / BUILT THROUGH PRACTICE</div>
     <h1>Security tools and lab projects</h1>
-    <p class="lead">Reconnaissance tooling, encrypted assessment notes, an Active Directory red-team lab, and experiments in SSH deception, security records, and phishing awareness.</p>
+    <p class="lead">These case studies cover the problems I set out to solve, the design decisions I made and the limits of each tool.</p>
   </section>
   <section class="container section" aria-labelledby="project-case-studies">
     <h2 id="project-case-studies" class="section-title">Case studies</h2>
     <div class="project-grid project-grid-light">
-      {projects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}
+      {projects.map(project => <ProjectCard project={project} />)}
     </div>
   </section>
 </BaseLayout>

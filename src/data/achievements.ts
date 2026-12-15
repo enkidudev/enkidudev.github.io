@@ -1,9 +1,15 @@
 export const competitions = [
   {
-    event: "CyberArena CTF 2026 (2× winner)",
+    event: "CyberArena CTF 2026",
     place: 1,
     format: "Team",
-    detail: "~150 participants · non-national event · 1st individual rank",
+    detail: "First appearance",
+  },
+  {
+    event: "CyberArena CTF 2026 (Aranya)",
+    place: 2,
+    format: "Team",
+    detail: "Highest individual rank · ~150 participants",
   },
   {
     event: "ROOTBREACH CTF 2026 (NITJ)",

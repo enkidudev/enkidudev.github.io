@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../components/BaseLayout.astro";
 import { profile } from "../data/profile";
+import { counterOrigin } from "../../analytics.mjs";
 ---
 <BaseLayout title="Contact" description="Contact Arman Mishra about security research, penetration testing, CTF development, and opportunities.">
   <section class="page-hero container">
     <h1>Contact</h1>
-    <p class="lead">{profile.availability}. Get in touch about internships, security research, CTF projects, or responsible disclosure.</p>
+    <a class="text-link" href="/research/#disclosure">Report a security issue →</a>
+    <p class="lead">{profile.availability}. You can also reach me about research collaborations, CTF development or vulnerability disclosures.</p>
   </section>
   <section class="container section">
     <div class="contact-grid">
@@ -23,4 +25,5 @@ import { profile } from "../data/profile";
       </a>
     </div>
   </section>
+  {counterOrigin && <section id="privacy" class="container section prose"><h2>Visitor privacy</h2><p>I use GoatCounter to count visits by section. The request omits cookies, page titles, search terms and referring URLs. GoatCounter receives network information such as your IP address. The counter is disabled when your browser sends Do Not Track or Global Privacy Control.</p><p><a href="https://www.goatcounter.com/privacy">GoatCounter privacy policy</a></p></section>}
 </BaseLayout>

@@ -18,7 +18,7 @@ const dates = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: 
     {writeupCount > 0 ? (
       <>
         <div class="writeup-filters">
-          <label>Search <input type="search" placeholder="Title, topic, or tag" data-writeup-search /></label>
+          <label>Search <input type="search" placeholder="Title, ID, topic or tag" data-writeup-search /></label>
           <label>Category <select data-writeup-category><option value="">All categories</option>{categories.map((category) => <option value={category}>{category}</option>)}</select></label>
           <label>Technology <select data-writeup-tag><option value="">All tags</option>{tags.map((tag) => <option value={tag}>{tag}</option>)}</select></label>
         </div>
@@ -26,7 +26,7 @@ const dates = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: 
         <div class="writeup-grid">
           {writeups.map((post) => (
             <article class="writeup-card" data-writeup-card data-category={post.category} data-tags={JSON.stringify(post.tags)}
-              data-search={`${post.title} ${post.description} ${post.category} ${post.difficulty} ${post.tags.join(" ")}`.toLowerCase()}>
+              data-search={`${post.id} ${post.title} ${post.description} ${post.category} ${post.difficulty} ${post.tags.join(" ")}`.toLowerCase()}>
               <div class="project-meta"><span>{post.category}</span><time datetime={post.date}>{dates.format(new Date(post.date))}</time></div>
               <h2><a href={`/writeups/${post.slug}/`}>{post.title}</a></h2>
               <p>{post.description}</p>
@@ -39,7 +39,7 @@ const dates = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: 
             </article>
           ))}
         </div>
-        <p data-no-results hidden>No writeups match those filters.</p>
+        <p data-no-results hidden>No writeups match those filters. <button type="button" class="button button-secondary" data-reset-filters>Clear filters</button></p>
       </>
     ) : (
       <div class="empty-state"><h2>No published writeups yet.</h2><p>In the meantime, browse the <a href="/projects/">project case studies</a>.</p></div>
