@@ -1,6 +1,5 @@
 ---
-import { Image } from "astro:assets";
-import forest from "../assets/forest-wanderer.webp";
+import AtelierFigure from "../components/AtelierFigure.astro";
 import { Icon } from "astro-icon/components";
 import BaseLayout from "../components/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
@@ -34,7 +33,7 @@ const expertise = [
           <a href={`mailto:${profile.email}`}><Icon name="lucide:mail" /> Email</a>
         </div>
       </div>
-      <Image class="hero-art" src={forest} alt="A traveller overlooking a forest and a ruined stone arch" widths={[360, 540, 720, 960, 1100]} sizes="(max-width: 760px) 90vw, (max-width: 1380px) 42vw, 580px" quality={82} loading="eager" fetchpriority="high" />
+      <AtelierFigure />
     </section>
   </div>
 

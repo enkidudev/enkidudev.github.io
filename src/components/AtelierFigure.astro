@@ -1,0 +1,53 @@
+---
+const paths = Array.from({ length: 33 }, (_, ring) => {
+  const r = 28 + ring * 5.55;
+  return Array.from({ length: 181 }, (_, i) => {
+    const a = i / 180 * Math.PI * 2;
+    const v = r * (1 + .085 * Math.sin(3*a + ring*.16) + .047*Math.cos(7*a-ring*.13));
+    const x = 250 + Math.cos(a) * v;
+    const y = 235 + Math.sin(a) * v * .91;
+    return (i === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2);
+  }).join(" ") + " Z";
+});
+const nodes = Array.from({length: 12}, (_, i) => {
+  const a = i * Math.PI / 6;
+  return { x: 250 + 220*Math.cos(a), y: 235 + 201*Math.sin(a) };
+});
+---
+<figure class="atelier-figure" aria-hidden="true">
+  <div class="atelier-top"><span>RESEARCH / SYSTEMS</span><span>PLATE 01</span></div>
+  <svg viewBox="0 0 500 470" xmlns="http://www.w3.org/2000/svg" class="atelier-svg" fill="none">
+    <g class="atelier-grid" stroke="currentColor" stroke-width=".5" opacity=".28">
+      {Array.from({length: 9}, (_, i) => <path d={`M30 ${35+i*50}H470 M${50+i*50} 25V445`} />)}
+      <ellipse cx="250" cy="235" rx="220" ry="201" stroke-dasharray="2 5"/>
+      <path d="M250 15V455 M10 235H490" stroke-dasharray="4 6"/>
+    </g>
+    <g class="atelier-contours">
+      {paths.map((d, i) => <path d={d} class:list={["contour", { major: i%5 === 0 }]} stroke="currentColor" stroke-width={i%5 === 0 ? 1.1 : .65} />)}
+    </g>
+    <g class="atelier-nodes" fill="currentColor">
+      {nodes.map(({x,y}) => <circle cx={x} cy={y} r="2.2" />)}
+      <circle cx="250" cy="235" r="3.5"/>
+    </g>
+  </svg>
+  <div class="atelier-bottom"><span>FIG. 01 — CONTOUR STUDY</span><span>01 / 01</span></div>
+</figure>
+<style>
+  .atelier-figure { position: relative; min-width: 0; margin: 0; padding: clamp(15px, 2.5vw, 29px); border: 1px solid var(--line); background: linear-gradient(145deg, #f8f5ec, #e5e0d1); color: var(--accent); box-shadow: 0 24px 55px #67483115; }
+  .atelier-figure::before { content: ""; position: absolute; inset: 6px; border: 1px solid #bcb39d65; pointer-events: none; }
+  .atelier-top, .atelier-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font: .62rem/1.5 var(--mono); letter-spacing: .08em; color: var(--gold); }
+  .atelier-top { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .atelier-bottom { border-top: 1px solid var(--line); padding-top: 10px; }
+  .atelier-svg { display: block; width: 100%; height: auto; margin-block: 12px; }
+  .atelier-contours { transform-origin: 250px 235px; }
+  .contour { opacity: .56; }
+  .contour.major { color: var(--walnut); opacity: .83; }
+  .atelier-nodes { color: var(--walnut); }
+  @media (prefers-reduced-motion: no-preference) {
+    .atelier-contours { animation: contour-settle 2.4s cubic-bezier(.2,.75,.25,1) both; }
+    .atelier-nodes { animation: node-reveal 1.5s ease-out both; }
+  }
+  @keyframes contour-settle { from { transform: rotate(-8deg) scale(.93); opacity: .35; } to { transform: none; opacity: 1; } }
+  @keyframes node-reveal { from { opacity: 0; } to { opacity: 1; } }
+  @media (max-width: 760px) { .atelier-figure { max-width: 560px; width: 100%; margin-inline: auto; } }
+</style>

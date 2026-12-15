@@ -88,3 +88,22 @@ for item in dist.rglob("*"):
         continue
     if any(part.startswith(".") for part in item.relative_to(dist).parts):
         raise SystemExit(f"Unexpected hidden output: {item}")
+
+# Web-only theme must be appended exactly once; preserve the original archive and
+# every search index byte, and change only the explicit theme initialisation in JS.
+from zipfile import ZipFile
+with ZipFile("public/documents/field-manual-ui-refined.zip") as archive:
+    prefix = "The Field Manual/assets/"
+    original_css = archive.read(prefix + "site.css")
+    original_js = archive.read(prefix + "site.js")
+    original_index = archive.read(prefix + "search-index.js")
+expected_css = original_css.decode("utf-8") + "\n" + Path("src/styles/manual-atelier.css").read_text(encoding="utf-8") + "\n"
+if (reader / "assets/site.css").read_text(encoding="utf-8") != expected_css:
+    raise SystemExit("Reader web theme does not match the expected overlay")
+old_theme = b"if (localStorage.getItem('field-manual-theme') === 'paper') root.dataset.theme = 'paper';"
+new_theme = b"root.dataset.theme = localStorage.getItem('field-manual-theme') === 'nocturne' ? 'nocturne' : 'paper';"
+if old_theme not in original_js or (reader / "assets/site.js").read_bytes() != original_js.replace(old_theme, new_theme, 1):
+    raise SystemExit("Reader JavaScript changed beyond the theme preference")
+if (reader / "assets/search-index.js").read_bytes() != original_index:
+    raise SystemExit("Reader search index changed")
+print("Verified reader theme overlay, unchanged search index and theme-only JavaScript patch.")
