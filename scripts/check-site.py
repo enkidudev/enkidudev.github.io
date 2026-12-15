@@ -118,6 +118,19 @@ home_markup = (dist / "index.html").read_text(encoding="utf-8")
 for marker in ("YGGDRASIL", "data-branch-start", "data-wood-grain", "data-motion-toggle"):
     if marker not in home_markup:
         raise SystemExit(f"Missing woodland component: {marker}")
-if "data-branch-start" in (dist / "field-manual/index.html").read_text(encoding="utf-8"):
+class WoodlandMarkup(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.rails = 0
+    def handle_starttag(self, tag, attrs):
+        if tag == "div" and "data-branch-rail" in dict(attrs):
+            self.rails += 1
+home_tree = WoodlandMarkup()
+home_tree.feed(home_markup)
+manual_tree = WoodlandMarkup()
+manual_tree.feed((dist / "field-manual/index.html").read_text(encoding="utf-8"))
+if home_tree.rails != 1:
+    raise SystemExit("Expected one actual woodland rail on homepage")
+if manual_tree.rails:
     raise SystemExit("Decorative scroll rail must not overlap the embedded reader")
 print("Woodland artwork and motion controls present; Field Manual isolated.")

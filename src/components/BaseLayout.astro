@@ -98,7 +98,7 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
     {counterOrigin && !noindex && <meta name="page-counter" content={counterOrigin} />}
   </head>
   <body>
-    {Astro.url.pathname !== "/field-manual/" && <WoodlandBackdrop />}
+    {Astro.url.pathname.replace(/\/+$/, "") !== "/field-manual" && <WoodlandBackdrop />}
     <a class="skip-link" href="#main-content">Skip to content</a>
     <SiteHeader />
     <main id="main-content" tabindex="-1"><slot /></main>
