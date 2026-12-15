@@ -27,7 +27,7 @@ with ZipFile("public/documents/field-manual-ui-refined.zip") as archive:
                 raise ValueError(f"Missing head in {dest}")
             html = html.replace('data-theme="nocturne"', 'data-theme="paper"', 1)
             for asset in ("site.css", "site.js"):
-                html = html.replace(f"assets/{asset}\"", f"assets/{asset}?v=atelier3\"")
+                html = html.replace(f"assets/{asset}\"", f"assets/{asset}?v=atelier4\"")
             data = html.replace("<head>", "<head>" + meta, 1).encode()
         dest.write_bytes(data)
 if len(list(root.rglob("*.html"))) != 313:

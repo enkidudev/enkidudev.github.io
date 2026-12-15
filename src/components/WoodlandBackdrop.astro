@@ -18,7 +18,7 @@ const leaves = [{x:8,y:461,a:-38,p:.3},{x:93,y:418,a:30,p:.42},{x:5,y:333,a:-30,
 <div class="woodland-wash" aria-hidden="true">
   <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
     <g data-wood-grain stroke="#866342" fill="none" stroke-width=".8">
-      {grain.map(d=><path d={d}/>)}
+      {grain.map((d,i)=><path d={d} data-fluid-grain={i}/>)}
       {Array.from({length:11},(_,i)=><ellipse cx="1250" cy="320" rx={30+i*12} ry={50+i*19} transform="rotate(-12 1250 320)"/>)}
     </g>
   </svg>
