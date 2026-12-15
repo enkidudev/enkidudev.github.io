@@ -1,0 +1,71 @@
+name: Verify Walnut & Moss redesign
+
+on:
+  push:
+    branches: [design/walnut-moss]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  WRITEUPS_REPO: enkidudev/security-writeups
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Checkout trusted writeups
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: ${{ env.WRITEUPS_REPO }}
+          token: ${{ secrets.WRITEUPS_REPO_READ_TOKEN || github.token }}
+          persist-credentials: false
+          path: writeups-source
+
+      - name: Import writeups
+        run: |
+          mkdir -p src/content/writeups
+          rsync -a --no-links --delete --exclude=".git" --exclude=".github" writeups-source/ src/content/writeups/
+          rm -rf writeups-source
+
+      - name: Prepare the Field Manual reader
+        run: |
+          python3 scripts/prepare-manual.py
+          node --check public/field-manual/reader/assets/site.js
+          node --check public/field-manual/reader/assets/search-index.js
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Astro source
+        run: npm run check
+
+      - name: Build Astro site
+        env:
+          PUBLIC_GOATCOUNTER_CODE: ${{ vars.PUBLIC_GOATCOUNTER_CODE }}
+        run: npm run build
+
+      - name: Verify distinct reader and portfolio routes
+        run: |
+          python3 scripts/check-site.py
+          test -s dist/field-manual/index.html
+          test -s dist/field-manual/reader/index.html
+          grep -Fq 'src="/field-manual/reader/index.html"' dist/field-manual/index.html
+          grep -Fq 'id="searchTrigger"' dist/field-manual/reader/index.html
+          test "$(find dist/field-manual/reader -type f -name '*.html' | wc -l)" -eq 313
+          test -s dist/field-manual/reader/assets/search-index.js
+          test -s dist/field-manual/reader/assets/site.css
+          echo "Portfolio wrapper and archive reader are separate; all 313 pages present."
+
