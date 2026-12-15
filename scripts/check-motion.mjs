@@ -80,6 +80,7 @@ try {
   assert(await evaluate('document.documentElement.classList.contains("motion-off")'));
   await navigate("/field-manual/");
   assert(await evaluate('document.querySelector("[data-book-intro]").hidden && !document.querySelector("[data-manual-frame]").inert'),"Motion opt-out must skip book introduction");
+  await until(()=>evaluate('document.querySelector("[data-manual-frame]").contentDocument?.documentElement.classList.contains("motion-off")'),"Reader motion preference not synchronized");
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   for(const path of ["/","/projects/","/research/","/about/"]) {
     await navigate(path);
