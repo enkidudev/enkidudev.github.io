@@ -1,5 +1,5 @@
 
-// Shared with the web reader: real SVG paths in local pixel coordinates.
+// Shared with the web reader: diffuse ivory hover and independent name artwork.
 // No SVG markup interpolation, network calls, or changes to link behavior.
 // @ts-nocheck
 (function () {
@@ -25,52 +25,16 @@
     if (!el || el.matches(":disabled,[aria-disabled=true]") || el.querySelector(":scope > img") || !el.textContent.trim() && !el.getAttribute("aria-label")) return null;
     return el;
   }
-  function makeVine(el) {
-    const width = Math.max(20, Math.round(el.getBoundingClientRect().width));
-    const prior = el.querySelector(":scope > .botanical-vine");
-    if (getComputedStyle(el).position === "static") el.setAttribute("data-vine-position","");
-    if (prior && Number(prior.getAttribute("data-width")) === width) return;
-    prior?.remove();
-    const w = Math.min(width, 1600);
-    const svg = node("svg", {class:"botanical-vine",viewBox:"0 0 "+w+" 16","data-width":width,"aria-hidden":"true",focusable:"false",preserveAspectRatio:"xMidYMid meet"});
-    const pad = Math.min(8,w*.09), left=pad, right=w-pad, span=right-left;
-    const steps=Math.max(2,Math.min(10,Math.round(span/24)));
-    const y = x => 10 + Math.sin(x*.052)*1.6 - (x/w)*2.2;
-    let d="M"+left+" "+y(left).toFixed(2);
-    for(let i=1;i<=steps;i++){
-      const x=left+span*i/steps, prev=left+span*(i-1)/steps, mid=(x+prev)/2;
-      d+=" Q"+mid.toFixed(2)+" "+(y(mid)+(i%2?1.2:-1.2)).toFixed(2)+" "+x.toFixed(2)+" "+y(x).toFixed(2);
-    }
-    svg.append(path(d,{class:"vine-stem",stroke:"#745239","stroke-width":1.15,fill:"none","stroke-linecap":"round"}));
-    const count=Math.max(1,Math.min(11,Math.floor(span/22)));
-    for(let i=0;i<count;i++){
-      const fraction=(i+1)/(count+1), x=left+span*fraction, yy=y(x);
-      const dir=i%2===0?-1:1, endX=Math.min(right,x+Math.min(11,span/(count+1)*.64)), endY=Math.max(2.5,Math.min(13.5,yy+dir*5));
-      const twig=path("M"+x+" "+yy+" Q"+(x+3)+" "+(yy+dir*2)+" "+endX+" "+endY,{class:"vine-twig",stroke:"#745239","stroke-width":.8,fill:"none","stroke-linecap":"round"});
-      twig.style.setProperty("--sprout-delay",(0.1+fraction*.8).toFixed(3)+"s");
-      svg.append(twig);
-      const leafGroup=node("g",{transform:"translate("+endX+" "+endY+") rotate("+(dir===-1?42:140)+")"});
-      const leaf=path("M0 0 Q4 -3.3 7 0 Q3 3 0 0Z",{class:"vine-leaf",fill:i%3===0?"#a77a43":"#526b42"});
-      leaf.style.setProperty("--leaf-delay",(.32+fraction*.82).toFixed(3)+"s");
-      leafGroup.append(leaf);svg.append(leafGroup);
-    }
-    el.append(svg);
-    el.toggleAttribute("data-vine-inline",getComputedStyle(el).display==="inline");
-  }
   function activate(el) {
-    if (!el) return;
-    if (el.hasAttribute("data-vine-active") && el.querySelector(":scope > .botanical-vine")) return;
-    el.removeAttribute("data-vine-active");
-    makeVine(el);
-    el.setAttribute("data-vine-ready","");
-    // Flush the resting stroke lengths once, then transition to the same geometry.
-    void getComputedStyle(el.querySelector(".vine-stem")).strokeDashoffset;
-    el.setAttribute("data-vine-active","");
+    if (!el || el.hasAttribute("data-mist-active")) return;
+    el.setAttribute("data-mist-ready","");
+    void getComputedStyle(el).getPropertyValue("--mist-density");
+    el.setAttribute("data-mist-active","");
   }
   function deactivate(el, related) {
     if (!el || related instanceof Node && el.contains(related)) return;
     if (el.matches(":hover,:focus-visible")) return;
-    el.removeAttribute("data-vine-active");
+    el.removeAttribute("data-mist-active");
   }
   document.addEventListener("pointerover",e=>{ if(e.pointerType!=="touch") activate(target(e)); });
   document.addEventListener("pointerout",e=>{const el=target(e); if(el&&(!(e.relatedTarget instanceof Node)||!el.contains(e.relatedTarget))){requestAnimationFrame(()=>deactivate(el,e.relatedTarget));}});

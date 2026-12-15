@@ -3,17 +3,6 @@ const grain = Array.from({length:42},(_,i)=>{
  const x=20+i*35;
  return `M${x} -100 C${x+65} 120 ${x-90} 255 ${x+5} 470 S${x+65} 760 ${x-12} 1050`;
 });
-const limbs = [
- {d:"M43 735 C60 650 38 555 55 455 S42 250 52 115 L46 26",start:0,end:.72,w:2.2},
- {d:"M52 612 Q28 577 14 516 Q11 487 4 460",start:.12,end:.3,w:1.2},
- {d:"M48 550 Q72 505 82 441 L94 417",start:.23,end:.42,w:1.35},
- {d:"M55 454 Q34 409 13 359 L5 333",start:.37,end:.54,w:1.2},
- {d:"M50 380 Q70 347 87 288 L96 264",start:.48,end:.66,w:1.2},
- {d:"M47 282 Q25 245 15 195 L6 170",start:.61,end:.78,w:1.1},
- {d:"M51 194 Q70 151 86 103 L92 80",start:.72,end:.89,w:1.1},
- {d:"M52 116 Q33 85 26 39 L20 12",start:.84,end:.98,w:1},
-];
-const leaves = [{x:8,y:461,a:-38,p:.3},{x:93,y:418,a:30,p:.42},{x:5,y:333,a:-30,p:.54},{x:95,y:264,a:35,p:.66},{x:6,y:170,a:-35,p:.78},{x:92,y:80,a:35,p:.89},{x:20,y:12,a:-20,p:.98}];
 ---
 <div class="woodland-wash" aria-hidden="true">
   <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -21,13 +10,6 @@ const leaves = [{x:8,y:461,a:-38,p:.3},{x:93,y:418,a:30,p:.42},{x:5,y:333,a:-30,
       {grain.map((d,i)=><path d={d} data-fluid-grain={i}/>)}
       {Array.from({length:11},(_,i)=><ellipse cx="1250" cy="320" rx={30+i*12} ry={50+i*19} transform="rotate(-12 1250 320)"/>)}
     </g>
-  </svg>
-</div>
-<div class="branch-rail" data-branch-rail aria-hidden="true">
-  <svg viewBox="0 0 100 750" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#b9a68d" opacity=".38" stroke-linecap="round">{limbs.map(({d,w})=><path d={d} stroke-width={w}/>)}</g>
-    <g stroke="#795539" stroke-linecap="round">{limbs.map(({d,w,start,end})=><path d={d} stroke-width={w} pathLength="1" data-branch-start={start} data-branch-end={end}/>)}</g>
-    {leaves.map(({x,y,a,p})=><path d="M0 0 Q6 -5 0 -13 Q-6 -5 0 0Z" fill="#9a7545" transform={`translate(${x} ${y}) rotate(${a})`} data-leaf-at={p}/>)}
   </svg>
 </div>
 <div class="woodland-progress" aria-hidden="true"><span data-woodland-progress></span></div>

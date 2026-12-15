@@ -68,7 +68,7 @@ jobs:
           python3 scripts/check-site.py
           test -s dist/field-manual/index.html
           test -s dist/field-manual/reader/index.html
-          grep -Fq 'src="/field-manual/reader/index.html?v=atelier4"' dist/field-manual/index.html
+          grep -Fq 'src="/field-manual/reader/index.html?v=atelier5"' dist/field-manual/index.html
           grep -Fq 'id="searchTrigger"' dist/field-manual/reader/index.html
           test "$(find dist/field-manual/reader -type f -name '*.html' | wc -l)" -eq 313
           test -s dist/field-manual/reader/assets/search-index.js

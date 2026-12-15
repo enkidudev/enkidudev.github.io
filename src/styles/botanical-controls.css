@@ -1,45 +1,25 @@
-/* Living botanical interactions. SVG geometry never scales during a reveal. */
-@property --ivory-front {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: -18%;
-}
+/* Ivory mist: fixed, overlapping diffuse gradients; no moving image or branch. */
+@property --mist-density { syntax:"<number>"; inherits:false; initial-value:0; }
 :root { --botanical-ease:cubic-bezier(.22,.65,.22,1); }
-[data-vine-ready] {
-  --ivory-front:-18%;
-  background-image:linear-gradient(105deg,#fffefa 0%,#fffefa calc(var(--ivory-front) - 18%),#fffefa00 var(--ivory-front)) !important;
-  background-repeat:no-repeat !important;
-  background-size:100% 100% !important;
-  background-position:0 0 !important;
-  transition:--ivory-front .94s var(--botanical-ease),color .52s ease .12s,border-color .65s ease,box-shadow .65s ease !important;
+[data-mist-ready] {
+ --mist-density:0;
+ background-image:radial-gradient(ellipse at 12% 35%,rgb(255 254 250 / var(--mist-density)),transparent 95%),radial-gradient(ellipse at 78% 75%,rgb(255 254 250 / var(--mist-density)),transparent 95%),linear-gradient(105deg,rgb(255 254 250 / var(--mist-density)),rgb(255 254 250 / var(--mist-density))) !important;
+ background-size:100% 100% !important;
+ background-repeat:no-repeat !important;
+ transition:--mist-density .85s ease-in-out,color .38s ease,border-color .6s ease,box-shadow .6s ease !important;
 }
-[data-vine-position] { position:relative; }
-[data-vine-active] {
-  --ivory-front:123%;
-  color:#211e19 !important;
-  border-color:#927454;
-}
-[data-vine-active] > :is(span,small,strong,b,em) { color:inherit; }
+[data-mist-active] { --mist-density:1; color:#211e19 !important; border-color:#927454; }
+[data-mist-active] > :is(span,small,strong,b,em) { color:inherit; }
 :is(.button,button,summary.button,.primary-action,.search-trigger,.theme-toggle,.mobile-menu):not(:disabled) {
   border-radius:23px 20px 25px 21px !important;
   border-color:#967b5c;
   box-shadow:inset 0 0 0 1px #a98e6735,inset 0 -2px 3px #5b402a16,0 2px 7px #5138200c;
 }
-:is(.button,button,summary.button,.primary-action,.search-trigger):not(:disabled)[data-vine-active] {
+:is(.button,button,summary.button,.primary-action,.search-trigger):not(:disabled)[data-mist-active] {
   box-shadow:inset 0 0 0 1px #ad93704d,inset 0 -2px 4px #5b402a13,0 4px 12px #51382010;
 }
 :is(a[href],button,summary):focus-visible { outline:2px solid #977148;outline-offset:3px; }
-.nav-links a[data-vine-active]::after { transform:scaleX(0); }
-.botanical-vine { position:absolute!important;left:0;bottom:0;width:100%!important;height:13px!important;overflow:visible;pointer-events:none;z-index:1;opacity:0;transition:opacity .48s ease;transform:none!important;margin:0!important; }
-[data-vine-inline] > .botanical-vine { bottom:-4px;height:9px!important; }
-[data-vine-active] > .botanical-vine { opacity:1; }
-.botanical-vine path { vector-effect:non-scaling-stroke; }
-.botanical-vine .vine-stem,.botanical-vine .vine-twig { stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .72s ease,opacity .35s ease; }
-.botanical-vine .vine-leaf { opacity:0;transform:scale(.28);transform-box:fill-box;transform-origin:center;transition:opacity .34s ease,transform .43s var(--botanical-ease); }
-[data-vine-active] .vine-stem { stroke-dashoffset:0;transition:stroke-dashoffset 1.04s var(--botanical-ease) .06s; }
-[data-vine-active] .vine-twig { stroke-dashoffset:0;transition:stroke-dashoffset .42s var(--botanical-ease) var(--sprout-delay); }
-[data-vine-active] .vine-leaf { opacity:1;transform:scale(1);transition-delay:var(--leaf-delay); }
-[data-vine-active] .vine-leaf:nth-of-type(3n) { opacity:.78; }
+.nav-links a[data-mist-active]::after { transform:scaleX(0); }
 /* Organic typography: actual root strokes, soft alpha-mask ink and crisp final type. */
 .rooted-word { position:relative;display:inline-block;white-space:nowrap;isolation:isolate; }
 .rooted-ink { display:inline-block;position:relative;z-index:1; }
@@ -65,12 +45,12 @@
 @keyframes root-ink-cycle { 0%,100%{opacity:.72;filter:blur(.22px);transform:translateY(1px)} 23%,62%{opacity:1;filter:none;transform:none} 85%{opacity:.78;filter:blur(.18px);transform:translateY(1px)} }
 @keyframes rootwork-cycle { 0%,100%{opacity:.62} 12%{opacity:.82} 26%,62%{opacity:0} 85%{opacity:.65} }
 @keyframes root-filament-cycle { 0%,100%{stroke-dashoffset:.45} 18%{stroke-dashoffset:0} 34%,62%{stroke-dashoffset:1} 86%{stroke-dashoffset:.1} }
-html.motion-off [data-vine-ready] { transition:none!important; }
-html.motion-off :is(.rooted-ink,.name-rootwork,.name-rootwork path,.botanical-vine,.botanical-vine *) { animation:none!important;transition:none!important; }
+html.motion-off [data-mist-ready] { transition:none!important; }
+html.motion-off :is(.rooted-ink,.name-rootwork,.name-rootwork path) { animation:none!important;transition:none!important; }
 html.motion-off .rooted-ink { opacity:1!important;mask-image:none!important;filter:none!important;transform:none!important; }
-html.motion-off :is(.name-rootwork,.botanical-vine) { opacity:0!important; }
+html.motion-off :is(.name-rootwork) { opacity:0!important; }
 @media(prefers-reduced-motion:reduce) {
- [data-vine-ready],.rooted-ink,.name-rootwork,.name-rootwork path,.botanical-vine,.botanical-vine * { animation:none!important;transition:none!important; }
+ [data-mist-ready],.rooted-ink,.name-rootwork,.name-rootwork path { animation:none!important;transition:none!important; }
  .rooted-ink { opacity:1!important;mask-image:none!important;filter:none!important;transform:none!important; }
- .name-rootwork,.botanical-vine { opacity:0!important; }
+ .name-rootwork { opacity:0!important; }
 }

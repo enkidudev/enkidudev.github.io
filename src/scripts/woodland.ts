@@ -5,8 +5,6 @@ function initializeWoodland() {
   const control = document.querySelector<HTMLButtonElement>("[data-motion-toggle]");
   let optedOut = false;
   try { optedOut = localStorage.getItem("atelier-motion") === "off"; } catch {}
-  const branches = Array.from(document.querySelectorAll<SVGPathElement>("[data-branch-start]"));
-  const leaves = Array.from(document.querySelectorAll<SVGPathElement>("[data-leaf-at]"));
   const grain = document.querySelector<SVGGElement>("[data-wood-grain]");
   const progress = document.querySelector<HTMLElement>("[data-woodland-progress]");
   const fluid = Array.from(document.querySelectorAll<SVGPathElement>("[data-fluid-grain]"));
@@ -49,13 +47,6 @@ function initializeWoodland() {
     const y = Math.max(0,window.scrollY);
     const max = Math.max(1,root.scrollHeight-window.innerHeight);
     const p = clamp(y/max);
-    for(const b of branches) {
-      const start = Number(b.dataset.branchStart);
-      const end = Number(b.dataset.branchEnd);
-      b.setAttribute("stroke-dasharray","1");
-      b.setAttribute("stroke-dashoffset",String(1-clamp((p-start)/(end-start))));
-    }
-    for(const leaf of leaves) leaf.setAttribute("opacity",String(clamp((p-Number(leaf.dataset.leafAt))/.045)));
     grain?.setAttribute("transform", `translate(${Math.sin(p*3)*22} ${-p*60})`);
     if(progress) progress.style.transform = `scaleX(${p})`;
   }
@@ -76,8 +67,6 @@ function initializeWoodland() {
     if(!active) {
       cancelAnimationFrame(frame); frame=0;
       animations.forEach(a=>a.cancel()); animations.clear();
-      branches.forEach(b=>{b.removeAttribute("stroke-dasharray");b.removeAttribute("stroke-dashoffset");});
-      leaves.forEach(l=>l.removeAttribute("opacity"));
       grain?.removeAttribute("transform");
       fluid.forEach((path,i)=>path.setAttribute("d",originalGrain[i]));
       if(progress) progress.style.removeProperty("transform");
