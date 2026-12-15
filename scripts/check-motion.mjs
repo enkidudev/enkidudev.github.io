@@ -78,6 +78,7 @@ try {
   await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");return getComputedStyle(b).color==="rgb(33, 30, 25)" && parseFloat(getComputedStyle(b.querySelector(".vine-stem")).strokeDashoffset)<.01 && parseFloat(getComputedStyle(b.querySelector(".vine-leaf")).opacity)>.7;})()'),"Branch and leaf reveal did not settle");
   assert.equal(await evaluate('document.querySelector(".hero-actions .button .vine-stem").getAttribute("d")'),branchGeometry,"Branch geometry changed during reveal");
   await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:0,y:0});
+  await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");return !b.hasAttribute("data-vine-active") && parseFloat(getComputedStyle(b.querySelector(".botanical-vine")).opacity)<.03;})()'),"Branch must softly fade on exit");
   await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
   await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
   await evaluate('document.querySelector(".hero-actions .button").focus()');
@@ -89,6 +90,9 @@ try {
   await until(()=>evaluate('Number(document.querySelector("[data-branch-start]").getAttribute("stroke-dashoffset")) === 0 && document.querySelector("[data-wood-grain]").hasAttribute("transform")'),"Scroll-linked art did not update");
   await evaluate('document.querySelector("[data-motion-toggle]").click()');
   assert(await evaluate('document.documentElement.classList.contains("motion-off")'));
+  const still=await evaluate('document.querySelector("[data-fluid-grain]").getAttribute("d")');
+  await sleep(220);
+  assert.equal(await evaluate('document.querySelector("[data-fluid-grain]").getAttribute("d")'),still,"Fluid background must stop with motion disabled");
   await navigate("/field-manual/");
   assert(await evaluate('document.querySelector("[data-book-intro]").hidden && !document.querySelector("[data-manual-frame]").inert'),"Motion opt-out must skip book introduction");
   await until(()=>evaluate('document.querySelector("[data-manual-frame]").contentDocument?.documentElement.classList.contains("motion-off")'),"Reader motion preference not synchronized");

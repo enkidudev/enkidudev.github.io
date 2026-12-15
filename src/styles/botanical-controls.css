@@ -46,7 +46,7 @@
 .name-rootwork { position:absolute;inset:0;overflow:visible;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0; }
 .name-rootwork path { stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke; }
 @media(prefers-reduced-motion:no-preference) {
- .rooted-home[data-root-ready] .rooted-ink { animation:root-ink-once 3s var(--botanical-ease) both; }
+ .rooted-home[data-root-ready] .rooted-ink { mask-image:linear-gradient(to top,#000 44%,transparent 60%);mask-size:100% 240%;mask-repeat:no-repeat;animation:root-ink-once 3s var(--botanical-ease) both; }
  .rooted-home[data-root-ready] .name-rootwork { animation:rootwork-once 3s ease both; }
  .rooted-home[data-root-ready] .name-rootwork path { animation:root-filament 1.8s var(--botanical-ease) var(--root-delay) both; }
  .rooted-about[data-root-ready] .rooted-ink { animation:root-ink-cycle 18s ease-in-out infinite; }
@@ -55,16 +55,16 @@
  .rooted-about[data-root-paused] :is(.rooted-ink,.name-rootwork,.name-rootwork path) { animation-play-state:paused; }
 }
 @keyframes root-ink-once {
- 0% { opacity:0;mask-image:linear-gradient(to top,#000 44%,transparent 60%);mask-size:100% 240%;mask-position:0 0;filter:blur(2px);transform:translateY(3px); }
+ 0% { opacity:0;mask-position:0 0;filter:blur(2px);transform:translateY(3px); }
  24% { opacity:.28;mask-position:0 35%;filter:blur(1px); }
  72% { opacity:.94;mask-position:0 100%;filter:blur(0);transform:none; }
  100% { opacity:1;mask-position:0 100%;filter:none;transform:none; }
 }
 @keyframes rootwork-once { 0%{opacity:0} 13%{opacity:.85} 58%{opacity:.8} 100%{opacity:0} }
 @keyframes root-filament { from{stroke-dashoffset:1} to{stroke-dashoffset:0} }
-@keyframes root-ink-cycle { 0%,100%{opacity:1;filter:none;transform:none} 48%{opacity:1} 70%{opacity:.62;filter:blur(.35px);transform:translateY(1px)} 84%{opacity:.88;filter:none} }
-@keyframes rootwork-cycle { 0%,42%,100%{opacity:0} 66%{opacity:.7} 82%{opacity:.48} }
-@keyframes root-filament-cycle { 0%,42%{stroke-dashoffset:1} 69%,83%{stroke-dashoffset:0} 100%{stroke-dashoffset:1} }
+@keyframes root-ink-cycle { 0%,100%{opacity:.72;filter:blur(.22px);transform:translateY(1px)} 23%,62%{opacity:1;filter:none;transform:none} 85%{opacity:.78;filter:blur(.18px);transform:translateY(1px)} }
+@keyframes rootwork-cycle { 0%,100%{opacity:.62} 12%{opacity:.82} 26%,62%{opacity:0} 85%{opacity:.65} }
+@keyframes root-filament-cycle { 0%,100%{stroke-dashoffset:.45} 18%{stroke-dashoffset:0} 34%,62%{stroke-dashoffset:1} 86%{stroke-dashoffset:.1} }
 html.motion-off [data-vine-ready] { transition:none!important; }
 html.motion-off :is(.rooted-ink,.name-rootwork,.name-rootwork path,.botanical-vine,.botanical-vine *) { animation:none!important;transition:none!important; }
 html.motion-off .rooted-ink { opacity:1!important;mask-image:none!important;filter:none!important;transform:none!important; }
