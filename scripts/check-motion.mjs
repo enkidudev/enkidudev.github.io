@@ -72,17 +72,18 @@ try {
   await until(()=>evaluate(`document.querySelector("[data-fluid-grain]").getAttribute("d") !== ${JSON.stringify(grainBefore)}`),"Fluid grain did not deform");
   const button = await evaluate('(()=>{const r=document.querySelector(".hero-actions .button").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
   await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:button.x,y:button.y});
-  await until(()=>evaluate('!!document.querySelector(".hero-actions .button[data-vine-active] .vine-stem")'),"Real branch SVG missing");
-  const branchGeometry=await evaluate('document.querySelector(".hero-actions .button .vine-stem").getAttribute("d")');
-  await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button .vine-stem"));const d=parseFloat(s.strokeDashoffset);return d>0 && d<1;})()'),"Branch must visibly draw rather than stretch");
-  await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");return getComputedStyle(b).color==="rgb(33, 30, 25)" && parseFloat(getComputedStyle(b.querySelector(".vine-stem")).strokeDashoffset)<.01 && parseFloat(getComputedStyle(b.querySelector(".vine-leaf")).opacity)>.7;})()'),"Branch and leaf reveal did not settle");
-  assert.equal(await evaluate('document.querySelector(".hero-actions .button .vine-stem").getAttribute("d")'),branchGeometry,"Branch geometry changed during reveal");
+  await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));const d=Number(s.getPropertyValue("--mist-density"));return d>.02 && d<.98 && s.backgroundImage.includes("radial-gradient");})()'),"Mist must diffuse through intermediate alpha values");
+  await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));return Number(s.getPropertyValue("--mist-density"))>.99 && s.color==="rgb(33, 30, 25)";})()'),"Mist and text did not settle");
+  assert(await evaluate('!document.querySelector(".botanical-vine,.vine-stem,.vine-leaf,[data-vine-active]")'),"Hover branches must be removed");
+  const settledSize=await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).backgroundSize');
   await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:0,y:0});
-  await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");return !b.hasAttribute("data-vine-active") && parseFloat(getComputedStyle(b.querySelector(".botanical-vine")).opacity)<.03;})()'),"Branch must softly fade on exit");
+  await until(()=>evaluate('(()=>{const d=Number(getComputedStyle(document.querySelector(".hero-actions .button")).getPropertyValue("--mist-density"));return d>.02 && d<.98;})()'),"Mist must softly dissipate");
+  await until(()=>evaluate('Number(getComputedStyle(document.querySelector(".hero-actions .button")).getPropertyValue("--mist-density"))<.01'),"Mist did not return to resting state");
+  assert.equal(await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).backgroundSize'),settledSize,"Fog geometry must never resize");
   await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
   await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
   await evaluate('document.querySelector(".hero-actions .button").focus()');
-  await until(()=>evaluate('document.querySelector(".hero-actions .button").matches(":focus-visible") && getComputedStyle(document.querySelector(".hero-actions .button")).color === "rgb(33, 30, 25)"'),"Keyboard focus interaction missing");
+  await until(()=>evaluate('document.querySelector(".hero-actions .button").matches(":focus-visible") && getComputedStyle(document.querySelector(".hero-actions .button")).color === "rgb(33, 30, 25)" && Number(getComputedStyle(document.querySelector(".hero-actions .button")).getPropertyValue("--mist-density"))>.99'),"Keyboard focus interaction missing");
   await navigate("/about/");
   await until(()=>evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-cycle" && a.effect.getTiming().iterations === Infinity) && !!document.querySelector(".rooted-about .name-rootwork")'),"Recurring rooted name animation missing");
   await navigate("/");
@@ -106,7 +107,7 @@ try {
   assert(await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).transitionDuration.split(",").every(x=>parseFloat(x)===0)'),"Motion opt-out must stop hover transitions");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   await until(()=>evaluate('document.documentElement.classList.contains("motion-off") && document.querySelector("[data-motion-toggle]").disabled'),"Reduced motion preference ignored");
-  console.log("Chromium: artwork, scroll growth, persistent opt-out, reader skip, mobile layout and reduced motion passed.");
+  console.log("Chromium: mist diffusion and dissipation, fixed geometry, no hover branches, keyboard focus, preserved artwork, reader and reduced motion passed.");
 } finally {
   socket?.close();
   chrome.kill();
