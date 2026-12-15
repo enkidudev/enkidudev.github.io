@@ -71,6 +71,11 @@ try {
   const button = await evaluate('(()=>{const r=document.querySelector(".hero-actions .button").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
   await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:button.x,y:button.y});
   await until(()=>evaluate('(()=>{const s=getComputedStyle(document.querySelector(".hero-actions .button"));return s.color === "rgb(33, 30, 25)" && s.backgroundSize.includes("100% 100%") && parseFloat(s.borderTopLeftRadius)>15;})()'),"Botanical button hover did not activate");
+  await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:0,y:0});
+  await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
+  await evaluate('document.querySelector(".hero-actions .button").focus()');
+  await until(()=>evaluate('document.querySelector(".hero-actions .button").matches(":focus-visible") && getComputedStyle(document.querySelector(".hero-actions .button")).color === "rgb(33, 30, 25)"'),"Keyboard focus interaction missing");
   await navigate("/about/");
   assert(await evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-cycle" && a.effect.getTiming().iterations === Infinity)'),"Recurring rooted name animation missing");
   await navigate("/");
@@ -87,6 +92,7 @@ try {
     assert(await evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"Mobile overflow: "+path);
   }
   assert(await evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().length === 0'),"Motion opt-out must stop rooted name");
+  assert(await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).transitionDuration === "0s"'),"Motion opt-out must stop hover transitions");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
   await until(()=>evaluate('document.documentElement.classList.contains("motion-off") && document.querySelector("[data-motion-toggle]").disabled'),"Reduced motion preference ignored");
   console.log("Chromium: artwork, scroll growth, persistent opt-out, reader skip, mobile layout and reduced motion passed.");

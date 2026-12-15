@@ -7,7 +7,7 @@
   --botanical-white: #fffefa;
   --botanical-ease: cubic-bezier(.22,.75,.24,1);
 }
-/* Image-only links, skip links, icon-only controls and disabled controls keep
+/* Image-only links, skip links and disabled controls keep
    their existing styling. Text links receive an inline, non-layout-changing wipe. */
 a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),
 button:not(:disabled), summary {
@@ -97,9 +97,9 @@ summary:is(:hover,:focus-visible) > :is(span,small,strong,b,em) { color:inherit;
 }
 html.motion-off .rooted-ink,html.motion-off .rooted-word::after { animation:none!important;clip-path:none!important; }
 html.motion-off .rooted-word::after { opacity:0!important; }
-html.motion-off :is(a,button,summary) { transition:none!important; }
+html.motion-off :is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary) { transition:none!important; }
 @media(prefers-reduced-motion:reduce) {
-  :is(a,button,summary),.rooted-ink,.rooted-word::after { animation:none!important;transition:none!important; }
+  :is(a[href]:not(.skip-link,.about-avatar):not(:has(> img)):not(:empty),button:not(:disabled),summary),.rooted-ink,.rooted-word::after { animation:none!important;transition:none!important; }
   .rooted-ink { clip-path:none!important;opacity:1!important; }
   .rooted-word::after { opacity:0!important; }
 }
