@@ -1,0 +1,144 @@
+---
+// Home hero: Yggdrasil above ground, an Active Directory attack path below it.
+// All geometry is generated here at build time from a fixed seed, so the page ships static SVG
+// and src/scripts/hero.ts only drives the scroll. Without JavaScript the full picture is shown.
+import { Icon } from "astro-icon/components";
+import { competitions, nationalWins, wins } from "../data/achievements";
+import "../styles/grove-hero.css";
+
+let seed = 7231;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const f = (n: number) => n.toFixed(1);
+
+const stars = Array.from({ length: 42 }, () => ({ cx: f(rnd() * 600), cy: f(rnd() * 300), r: f(.6 + rnd() * 1.3) }));
+const strata: string[] = [];
+for (let y = 470; y < 1100; y += 46) strata.push(`M0 ${y} Q150 ${f(y + (rnd() - .5) * 18)} 300 ${y} T600 ${y}`);
+
+const limbs: { d: string; w: string; o: string }[] = [];
+const tips: [number, number][] = [];
+function branch(x: number, y: number, a: number, len: number, w: number, d: number) {
+  const ex = x + Math.cos(a) * len, ey = Math.max(28, y + Math.sin(a) * len), bend = (rnd() - .5) * len * .34;
+  const cx = x + Math.cos(a) * len * .48 - Math.sin(a) * bend, cy = y + Math.sin(a) * len * .48 + Math.cos(a) * bend;
+  limbs.push({ d: `M${f(x)} ${f(y)} Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`, w: f(w), o: f(Math.min(1, .45 + w / 8)) });
+  if (d >= 5 || len < 10) { tips.push([ex, ey]); return; }
+  if (d >= 2 && rnd() > .15) tips.push([ex, ey]);
+  branch(ex, ey, a - .2 - rnd() * .36, len * (.7 + rnd() * .08), w * .62, d + 1);
+  branch(ex, ey, a + .2 + rnd() * .36, len * (.68 + rnd() * .1), w * .6, d + 1);
+  if (d <= 2 && rnd() > .35) branch(ex, ey, a + (rnd() - .5) * .3, len * .7, w * .5, d + 1);
+}
+([[300, 304, -2.8, 72, 9], [300, 294, -.34, 72, 9], [300, 276, -2.4, 74, 8.4], [300, 270, -.74, 74, 8.4], [300, 254, -2.0, 72, 7.6], [300, 250, -1.14, 72, 7.6], [300, 240, -1.57, 66, 7]] as const)
+  .forEach(([x, y, a, l, w]) => branch(x, y, a, l, w, 1));
+const dome = Array.from({ length: 34 }, (_, i) => {
+  const t = Math.PI * (1.02 + i / 33 * .96), k = .35 + rnd() * .65;
+  return { cx: f(300 + Math.cos(t) * 205 * k), cy: f(250 + Math.sin(t) * 170 * k), r: f(30 + rnd() * 26) };
+});
+const back: { cx: string; cy: string; r: string }[] = [], front: typeof back = [], highlights: typeof back = [];
+tips.forEach(([x, y], i) => {
+  const r = 9 + rnd() * 10;
+  back.push({ cx: f(x + (rnd() - .5) * 10), cy: f(y + 7), r: f(r * 1.15) });
+  front.push({ cx: f(x), cy: f(y), r: f(r) });
+  if (i % 2 === 0) highlights.push({ cx: f(x - 4), cy: f(y - 6), r: f(r * .55) });
+});
+const flies = Array.from({ length: 16 }, () => ({ cx: f(150 + rnd() * 300), cy: f(110 + rnd() * 300), delay: f(-rnd() * 5), dur: f(4 + rnd() * 4) }));
+
+const roots: { d: string; w: string; o: string; depth: number }[] = [];
+function root(x: number, y: number, a: number, len: number, w: number, d: number) {
+  const ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len, bend = (rnd() - .5) * len * .5;
+  const cx = x + Math.cos(a) * len * .5 - Math.sin(a) * bend, cy = y + Math.sin(a) * len * .5 + Math.cos(a) * bend;
+  roots.push({ d: `M${f(x)} ${f(y)} Q${f(cx)} ${f(cy)} ${f(ex)} ${f(ey)}`, w: f(w), o: f(Math.min(1, .4 + w / 7)), depth: d });
+  if (d >= 5 || ey > 1080) return;
+  root(ex, ey, a - .2 - rnd() * .5, len * (.72 + rnd() * .12), w * .66, d + 1);
+  if (rnd() > .25) root(ex, ey, a + .2 + rnd() * .5, len * (.7 + rnd() * .12), w * .62, d + 1);
+}
+// Yggdrasil's three great roots, then the lesser ones.
+([[.55, 120, 10], [1.57, 110, 11], [2.6, 120, 10], [.15, 80, 4.5], [1.1, 85, 5], [2.05, 85, 5], [3.0, 80, 4.5]] as const)
+  .forEach(([a, l, w]) => root(300 + Math.cos(a) * 16, 436, a, l, w, 1));
+
+// An illustrative chain, not a client engagement.
+const chain = [
+  [300, 488, "WEB01", "foothold · upload to RCE"],
+  [205, 585, "svc_web", "creds in web.config"],
+  [380, 672, "svc_backup", "kerberoasted · cracked"],
+  [235, 770, "Backup Operators", "SeBackupPrivilege"],
+  [390, 868, "DC01", "NTDS.dit copied"],
+  [300, 985, "Domain Admin", "path written up · fix verified"],
+] as const;
+let prev: readonly [number, number] = [300, 434];
+const hops = chain.map(([x, y, name, detail]) => {
+  const d = `M${prev[0]} ${prev[1]} C${prev[0]} ${prev[1] + 48} ${x} ${y - 48} ${x} ${y}`;
+  prev = [x, y];
+  const right = x >= 300;
+  return { d, x, y, name, detail, tx: right ? x + 22 : x - 22, anchor: right ? "start" : "end" };
+});
+const latest = competitions[0];
+---
+<section class="grove-scene" data-grove-scene aria-labelledby="home-title">
+  <div class="grove-stage">
+    <div class="grove-copy">
+      <div class="grove-cap" data-cap="0">
+        <h1 id="home-title" data-grow>Arman <em>Mishra.</em></h1>
+        <p class="grove-lead">I test web applications, APIs and Windows networks, then follow the access as far as it goes. Every report shows how to reproduce the finding, what it puts at risk and how to verify the fix.</p>
+        <p class="grove-proof"><a href="/certifications/">CPTS · PJPT</a> · <a href="/achievements/"><b>{wins}</b> CTF wins, <b>{nationalWins}</b> national titles</a></p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/projects/">View work <Icon name="lucide:arrow-up-right" /></a>
+          <a class="button" href="/writeups/">Read writeups</a>
+        </div>
+      </div>
+      <div class="grove-cap" data-cap="1">
+        <h2>Every network has roots.</h2>
+        <p class="grove-lead">Below every login page is a tangle of service accounts, groups and trust. I trace it the way BloodHound draws it: one hop at a time, each step backed by evidence.</p>
+        <p class="grove-note">Illustrative chain, not a client engagement.</p>
+      </div>
+      <div class="grove-cap" data-cap="2">
+        <h2>Followed all the way down.</h2>
+        <p class="grove-lead">Then written up so the next tester can walk the same path, and the defender can close it.</p>
+        <p class="grove-proof">CPTS · PJPT · <b>{wins}</b> wins · latest: {latest.event.replace(/\s*\(.*\)/, "")}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/projects/">View work <Icon name="lucide:arrow-up-right" /></a>
+          <a class="button" href="/resume/">Résumé</a>
+        </div>
+      </div>
+    </div>
+    <div class="grove-view" data-grove-view aria-hidden="true">
+      <svg class="grove-art" data-grove-art viewBox="0 0 600 1100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="grove-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <filter id="grove-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+          <filter id="grove-cotton" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.6" /></filter>
+          <filter id="grove-mist" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="14" /></filter>
+          <radialGradient id="grove-halo"><stop offset="0" stop-opacity="1" /><stop offset=".55" stop-opacity=".45" /><stop offset="1" stop-opacity="0" /></radialGradient>
+        </defs>
+        <circle class="g-halo" cx="300" cy="230" r="300" fill="url(#grove-halo)" />
+        <g>{stars.map((s) => <circle class="g-star" cx={s.cx} cy={s.cy} r={s.r} />)}</g>
+        <rect class="g-soil" x="0" y="432" width="600" height="700" />
+        <g>{strata.map((d) => <path class="g-strata" d={d} />)}</g>
+        <line class="g-ground" x1="0" y1="432" x2="600" y2="432" />
+        <g class="g-roots">{roots.map((r) => <path class="g-root" d={r.d} stroke-width={r.w} opacity={r.o} pathLength="1" data-depth={r.depth} />)}</g>
+        <g class="g-path">{hops.map((h) => <path class="g-hop" d={h.d} pathLength="1" />)}</g>
+        <path class="g-trunk" d="M276 438 C287 400 290 330 293 236 L307 236 C310 330 313 400 324 438 Z" />
+        <g class="g-crown">
+          <g class="g-puffs" filter="url(#grove-cotton)" opacity=".55">
+            {dome.map((c) => <circle class="g-puff" cx={c.cx} cy={c.cy} r={c.r} />)}
+            {back.map((c) => <circle class="g-puff g-puff-b" cx={c.cx} cy={c.cy} r={c.r} />)}
+          </g>
+          <g>{limbs.map((l) => <path class="g-limb" d={l.d} stroke-width={l.w} opacity={l.o} />)}</g>
+          <g class="g-puffs" filter="url(#grove-cotton)" opacity=".6">{front.map((c) => <circle class="g-puff" cx={c.cx} cy={c.cy} r={c.r} />)}</g>
+          <g class="g-puffs" filter="url(#grove-cotton)" opacity=".7">{highlights.map((c) => <circle class="g-puff g-puff-h" cx={c.cx} cy={c.cy} r={c.r} />)}</g>
+        </g>
+        <ellipse class="g-mist" cx="300" cy="432" rx="330" ry="16" filter="url(#grove-mist)" />
+        <g>{flies.map((fl) => <circle class="g-fly" cx={fl.cx} cy={fl.cy} r="2.2" style={`animation-delay:${fl.delay}s;animation-duration:${fl.dur}s`} />)}</g>
+        <g>{hops.map((h) => (
+          <g class="g-node">
+            <circle class="g-ring" cx={h.x} cy={h.y} r="11" />
+            <circle class="g-core" cx={h.x} cy={h.y} r="4.5" />
+            <text class="g-name" x={h.tx} y={h.y - 2} text-anchor={h.anchor}>{h.name}</text>
+            <text class="g-detail" x={h.tx} y={h.y + 17} text-anchor={h.anchor}>{h.detail}</text>
+          </g>
+        ))}</g>
+      </svg>
+      <div class="grove-gauge"><b data-grove-hops>{hops.length}/{hops.length}</b>hops below ground</div>
+      <div class="grove-hint" data-grove-hint>scroll to dig<i></i></div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/hero.ts"></script>

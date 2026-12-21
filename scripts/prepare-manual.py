@@ -27,14 +27,14 @@ with ZipFile("public/documents/field-manual-ui-refined.zip") as archive:
                 raise ValueError(f"Missing head in {dest}")
             html = html.replace('data-theme="nocturne"', 'data-theme="paper"', 1)
             for asset in ("site.css", "site.js"):
-                html = html.replace(f"assets/{asset}\"", f"assets/{asset}?v=atelier5\"")
+                html = html.replace(f"assets/{asset}\"", f"assets/{asset}?v=grove1\"")
             data = html.replace("<head>", "<head>" + meta, 1).encode()
         dest.write_bytes(data)
 if len(list(root.rglob("*.html"))) != 313:
     raise ValueError("Unexpected reader page count")
 
 # Keep the offline download byte-for-byte intact; theme only the extracted web reader.
-theme = Path("src/styles/manual-atelier.css").read_text(encoding="utf-8") + "\n" + Path("src/styles/botanical-controls.css").read_text(encoding="utf-8")
+theme = Path("src/styles/manual-atelier.css").read_text(encoding="utf-8")
 stylesheet = root / "assets/site.css"
 with stylesheet.open("a", encoding="utf-8") as output:
     output.write("\n" + theme + "\n")
@@ -47,4 +47,4 @@ if script.count(old) != 1:
 reader_script.write_text(script.replace(old, new, 1).replace("localStorage.setItem(\'field-manual-theme\'", "localStorage.setItem(\'field-manual-theme-atelier2\'"), encoding="utf-8")
 
 with reader_script.open("a", encoding="utf-8") as output:
-    output.write(Path("src/scripts/manual-motion.js").read_text(encoding="utf-8"))
+    output.write(Path("src/scripts/reader-sync.js").read_text(encoding="utf-8"))

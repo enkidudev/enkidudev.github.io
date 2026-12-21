@@ -1,0 +1,84 @@
+/* Home hero. Without the .js class, or with motion off, the whole tree and path are shown at once. */
+:root { --hero-glow: none; --hero-soft: none; --hero-cotton: none; }
+:root[data-theme="dark"] { --hero-glow: url(#grove-glow); --hero-soft: url(#grove-soft); --hero-cotton: url(#grove-glow); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-glow: url(#grove-glow); --hero-soft: url(#grove-soft); --hero-cotton: url(#grove-glow); } }
+
+.grove-scene { position: relative; height: 340vh; border-bottom: 1px solid var(--line); }
+.grove-stage { position: sticky; top: var(--header); height: calc(100svh - var(--header)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow: hidden; }
+.grove-copy { position: relative; }
+.grove-cap { position: absolute; inset: 0 clamp(16px, 4vw, 48px) 0 max(var(--gutter), calc((100vw - 1240px) / 2)); display: flex; flex-direction: column; justify-content: center; gap: 20px; transition: opacity .6s, transform .8s var(--ease), visibility .6s; }
+.grove-cap[data-cap]:not([data-cap="0"]), .grove-cap.is-off { opacity: 0; transform: translateY(24px); visibility: hidden; }
+.js .grove-cap.is-on { opacity: 1; transform: none; visibility: visible; }
+.grove-cap h1 { font: 400 clamp(4rem, 8.6vw, 8.6rem)/.86 var(--serif); letter-spacing: -.04em; margin-bottom: .14em; }
+.grove-cap h1 em { display: block; }
+.grove-cap h2 { font: 400 clamp(2.6rem, 5vw, 4.6rem)/.95 var(--serif); }
+.grove-lead { max-width: 46ch; color: var(--muted); font-size: clamp(1rem, 1.25vw, 1.1rem); }
+.grove-proof { font: 500 .88rem/1.7 var(--mono); }
+.grove-proof b { color: var(--accent); font-weight: 500; }
+.grove-proof a:hover { color: var(--accent); }
+.grove-note { font: .8rem var(--mono); color: var(--muted); }
+.grove-cap .hero-actions { margin-top: 6px; }
+
+.grove-view { position: relative; overflow: hidden; border-left: 1px solid var(--line); }
+.grove-art { position: absolute; left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%); }
+.js .grove-art { will-change: transform; }
+.grove-gauge { position: absolute; right: 18px; bottom: 18px; padding: 6px 10px; border-radius: 10px; background: var(--soil); color: var(--muted); text-align: right; font: 500 .76rem/1.5 var(--mono); transition: background-color .5s; }
+.grove-gauge b { display: block; color: var(--ink); font: 400 2rem/1 var(--serif); }
+.grove-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font: .78rem var(--mono); transition: opacity .4s; }
+.js .grove-hint { display: flex; }
+.grove-hint i { width: 1px; height: 36px; background: linear-gradient(var(--glow), transparent); animation: grove-drip 1.8s infinite; }
+@keyframes grove-drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* svg */
+.g-halo { opacity: var(--halo-a); transition: opacity .8s; }
+#grove-halo stop { stop-color: var(--halo); }
+.g-star { fill: var(--ink); opacity: calc(var(--star) * .7); transition: opacity .8s; }
+.g-soil { fill: var(--soil); transition: fill .5s; }
+.g-strata { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 1 9; }
+.g-ground { stroke: var(--line); stroke-width: 1.2; }
+.g-mist { fill: var(--bg); opacity: .75; transition: fill .5s; }
+.g-trunk { fill: var(--bark); transition: fill .5s; }
+.g-limb { fill: none; stroke: var(--bark); stroke-linecap: round; transition: stroke .5s; }
+.g-crown { transform-origin: 300px 436px; animation: grove-sway 9s ease-in-out infinite; }
+@keyframes grove-sway { 0%, 100% { transform: rotate(-.5deg); } 50% { transform: rotate(.6deg); } }
+.g-puff { fill: var(--leaf); transition: fill .5s; }
+.g-puff-b { fill: var(--leaf2); }
+.g-puff-h { fill: var(--hi); }
+.g-root { fill: none; stroke: var(--root); stroke-linecap: round; stroke-dasharray: 1; transition: stroke .5s; filter: var(--hero-soft); }
+.g-hop { fill: none; stroke: var(--glow); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; filter: var(--hero-glow); }
+.g-ring { fill: var(--bg); stroke: var(--glow); stroke-width: 2.6; transition: fill .5s; }
+.g-core { fill: var(--glow); filter: var(--hero-glow); }
+.g-node text { font-family: var(--mono); paint-order: stroke; stroke: var(--soil); stroke-width: 6px; stroke-linejoin: round; transition: stroke .5s; }
+.g-name { font-size: 17px; fill: var(--ink); font-weight: 500; }
+.g-detail { font-size: 12.5px; fill: var(--muted); }
+.g-fly { fill: #c9ffdc; opacity: var(--star); animation: grove-fly 5s ease-in-out infinite; }
+@keyframes grove-fly { 0%, 100% { transform: translate(0, 0); fill-opacity: .2; } 50% { transform: translate(9px, -14px); fill-opacity: 1; } }
+.g-node { transition: opacity .5s, transform .6s var(--ease); }
+
+/* scroll-driven state, only when the script runs */
+.grove-scene.is-live .g-root, .grove-scene.is-live .g-hop { stroke-dashoffset: 1; visibility: hidden; }
+.grove-scene.is-live .g-node { opacity: 0; transform: translateY(8px); }
+.grove-scene.is-live .g-node.is-on { opacity: 1; transform: none; }
+
+/* still: no scroll scene, everything visible and stacked */
+.grove-scene:not(.is-live) { height: auto; }
+.grove-scene:not(.is-live) .grove-stage { position: relative; top: 0; height: auto; min-height: calc(100svh - var(--header)); }
+.grove-scene:not(.is-live) .grove-copy { display: flex; flex-direction: column; justify-content: center; gap: 56px; padding: 56px clamp(16px, 4vw, 48px) 56px max(var(--gutter), calc((100vw - 1240px) / 2)); }
+.grove-scene:not(.is-live) .grove-cap { position: relative; inset: auto; opacity: 1; transform: none; visibility: visible; }
+.grove-scene:not(.is-live) .grove-art { height: 100%; }
+
+@media (max-width: 820px) {
+  .grove-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 50% 50%; }
+  .grove-view { order: -1; border-left: 0; border-bottom: 1px solid var(--line); }
+  .grove-cap { inset: 0 var(--gutter); justify-content: flex-start; padding-top: 22px; gap: 14px; }
+  .grove-cap h1 { font-size: clamp(3.1rem, 15vw, 4.6rem); }
+  .grove-cap h2 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .grove-lead { font-size: .98rem; }
+  .g-name { font-size: 24px; }
+  .g-detail { font-size: 18px; }
+  .grove-hint { display: none !important; }
+  .grove-scene:not(.is-live) .grove-stage { grid-template-rows: 60svh auto; }
+  .grove-scene:not(.is-live) .grove-copy { padding: 32px var(--gutter); }
+  .grove-scene:not(.is-live) .grove-cap { padding-top: 0; }
+}
+@media (max-height: 640px) and (min-width: 821px) { .grove-cap h1 { font-size: clamp(3.4rem, 7vw, 6rem); } .grove-cap { gap: 14px; } }

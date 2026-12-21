@@ -60,24 +60,23 @@ const report = "/documents/Arman-Mishra-Assessment-Sample.pdf";
 
   .research-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(160px,300px); gap:32px; align-items:end; padding-block:clamp(50px,8vw,105px); border-bottom:1px solid var(--line); }
   .research-heading h1 { font:400 clamp(3.8rem,8vw,7.8rem)/.9 var(--serif); letter-spacing:-.045em; max-width:12ch; margin-top:18px; }
-  .research-plate { background:var(--wash); color:var(--accent); border:1px solid var(--line); padding:24px; display:grid; gap:16px; }
-  .research-plate span { font:.65rem var(--mono); letter-spacing:.1em; color:var(--gold); }
+  .research-plate { background:var(--surface); color:var(--accent); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px; display:grid; gap:16px; }
+  .research-plate span { font:.72rem var(--mono); color:var(--muted); }
   .research-plate svg { width:100%; height:auto; }
   .research-ledger { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); align-items:start; gap:clamp(25px,7vw,100px); }
   .research-ledger h2 { margin:12px 0 16px; }
   .research-ledger p:not(.eyebrow) { color:var(--muted); }
-  .research-findings { border-left:1px solid var(--line); padding-left:clamp(18px,3vw,40px); }
+  .research-findings { border-left:1px solid var(--glow); padding-left:clamp(18px,3vw,40px); }
   .research-findings h3 { margin-top:8px; }
   .finding-label { margin-top:32px; border-top:1px solid var(--line); padding-top:22px; }
-  .research-report { background:#493a2e; color:#f5f1e8; }
-  .research-report p:not(.eyebrow) { color:#eee3d2; }
-  .research-report .text-link { color:#e1e9d0; }
-  .research-report .button-primary { background:#e6e9d6; border-color:#e6e9d6; color:#293b2a; }
-  .research-report .button-primary:hover { background:#f5f1e8; border-color:#f5f1e8; }
-  .report-cover { background:#f5f1e8; color:#262d24; padding:clamp(22px,4vw,45px); border:1px solid #b7a589; box-shadow:8px 8px 0 #b2a18b, 14px 14px 0 #79654f; }
-  .report-cover .eyebrow { color:#795539; }
+  .research-report { background:#14201a; color:#ebe8dc; --ink:#ebe8dc; --muted:#a9b3a5; --accent:#5ef29a; --line:#2a3a31; }
+  .research-report p:not(.eyebrow) { color:#c8cfc2; }
+  .research-report .button-primary { background:#5ef29a; border-color:#5ef29a; color:#0b120f; }
+  .research-report .button-primary:hover { background:#ebe8dc; border-color:#ebe8dc; }
+  .report-cover { background:#f4f1e8; color:#1f2a22; padding:clamp(22px,4vw,45px); border-radius:6px; box-shadow:10px 10px 0 #2c5a3d, 20px 20px 0 #1d3d2a, 0 40px 80px -30px #000; }
+  .report-cover .eyebrow { color:#13773f; }
   .report-rules { display:grid; gap:9px; margin:30px 0; }
-  .report-rules i { height:1px; background:#b8ad98; }
+  .report-rules i { height:1px; background:#dcd5c5; }
   .report-rules i:nth-child(2n) { width:72%; }
   @media(max-width:760px) { .research-hero,.research-ledger { grid-template-columns:1fr; } .research-plate { max-width:360px; } .report-cover { margin-right:14px; } }
 </style>

@@ -1,0 +1,29 @@
+---
+// The ⌘K terminal. Its commands live in src/scripts/grove.ts; this is only the shell.
+---
+<div class="palette" data-palette hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-out" data-palette-out aria-live="polite"></div>
+    <div class="palette-chips" data-palette-chips></div>
+    <form class="palette-form" data-palette-form>
+      <label for="palette-input">arman@grove:~$</label>
+      <input id="palette-input" data-palette-input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help" />
+    </form>
+  </div>
+</div>
+<style is:global>
+  .palette { position: fixed; inset: 0; z-index: 70; display: grid; place-items: start center; padding-top: 13vh; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(6px); }
+  .palette[hidden] { display: none !important; }
+  .palette-box { width: min(640px, calc(100% - 32px)); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 40px 90px -30px #0007; overflow: hidden; font-family: var(--mono); animation: palette-in .35s var(--ease) both; }
+  @keyframes palette-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } }
+  .palette-out { max-height: 46vh; overflow: auto; padding: 18px 20px 6px; font-size: .86rem; line-height: 1.7; white-space: pre-wrap; }
+  .palette-out .cmd { color: var(--accent); }
+  .palette-out .dim { color: var(--muted); }
+  .palette-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 20px 14px; }
+  .palette-chips button { font: .76rem var(--mono); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; min-height: 34px; }
+  .palette-chips button:hover { color: var(--ink); border-color: var(--ink); }
+  .palette-form { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-top: 1px solid var(--line); }
+  .palette-form label { color: var(--accent); font-size: .9rem; white-space: nowrap; }
+  .palette-form input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font: 16px var(--mono); min-height: 44px; }
+  kbd { font: .78em var(--mono); padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+</style>

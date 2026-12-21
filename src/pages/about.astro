@@ -25,7 +25,7 @@ const interests = [
         <img src={avatar} width="320" height="320" alt="" data-external-image />
         <span aria-hidden="true" hidden>AM</span>
       </a>
-      <h1 class="about-name rooted-about" aria-label={profile.name}>{profile.name.split(" ").map((word,index) => <>{index > 0 && " "}<span class="rooted-word" data-root-word={word}><span class="rooted-ink">{word}</span></span></>)}</h1>
+      <h1 class="about-name" data-grow>{profile.name}.</h1>
       <p class="about-alias">Known online as {profile.alias}</p>
       <p class="lead">I’m a penetration tester and security researcher. I’m pursuing a BCA in cybersecurity at {profile.university} and working toward a career in red team operations.</p>
       <div class="hero-actions">
@@ -66,7 +66,7 @@ const interests = [
 
 <style>
   .about-hero {
-    background: radial-gradient(ellipse at 50% 0%, #c9cdb8, transparent 70%), var(--wash);
+    background: radial-gradient(ellipse 70% 90% at 50% 0%, color-mix(in srgb, var(--leaf) 45%, transparent), transparent 70%), var(--wash);
     border-bottom: 1px solid var(--line);
     text-align: center;
   }
@@ -79,10 +79,10 @@ const interests = [
     width: clamp(106px, 15vw, 152px);
     aspect-ratio: 1;
     margin: 0 auto 22px;
-    border: 1px solid var(--accent);
+    border: 1px solid var(--glow);
     border-radius: 50%;
     background: var(--panel);
-    box-shadow: 0 0 0 5px var(--bg), 0 0 0 6px var(--line);
+    box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--line), 0 20px 50px -20px color-mix(in srgb, var(--glow) 50%, transparent);
     overflow: hidden;
   }
 
@@ -97,7 +97,7 @@ const interests = [
     text-align: center;
   }
 
-  .about-alias { margin-top: 10px; color: var(--gold); font: .82rem/1.5 var(--mono); }
+  .about-alias { margin-top: 10px; color: var(--accent); font: .82rem/1.5 var(--mono); }
   .lead { margin-inline: auto; max-width: 54ch; }
   .hero-actions { justify-content: center; }
 
@@ -129,11 +129,12 @@ const interests = [
     gap: 12px;
     padding: 16px;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: var(--radius);
     background: var(--surface);
+    box-shadow: var(--shadow);
   }
 
-  .about-interests svg { margin-top: 4px; color: var(--gold); }
+  .about-interests svg { margin-top: 4px; color: var(--accent); }
   .about-interests h3 { font-size: 1.55rem; }
   .about-interests p { margin-top: 4px; color: var(--muted); font-size: .9rem; }
 
