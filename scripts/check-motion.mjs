@@ -64,57 +64,64 @@ try {
   await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   await navigate("/");
-  await until(()=>evaluate('(()=>{const marks=[...document.querySelectorAll(".brand-sigil")];return marks.length===2 && marks.every(m=>m.complete && m.naturalWidth===104) && !!document.querySelector("link[rel=icon][href*=am1]");})()'),"Canonical sigil did not load");
-  assert(await evaluate('document.querySelector(".grove-art") !== null'));
-  assert(await evaluate('document.querySelectorAll(".grove-boughs path").length > 70'));
+  // Hero: build-time Yggdrasil, live scroll scene, growing name.
+  assert(await evaluate('document.querySelectorAll(".grove-art .g-limb").length > 70 && document.querySelectorAll(".grove-art .g-root").length > 40 && document.querySelectorAll(".grove-art .g-node").length === 6'),"Grove artwork missing");
+  assert(await evaluate('document.querySelector("[data-grove-scene]").classList.contains("is-live")'),"Hero scroll scene did not start");
   assert(await evaluate('document.documentElement.scrollWidth <= innerWidth+1'),"Desktop overflow");
-  await until(()=>evaluate('document.querySelector("#home-title .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-once" && a.effect.getTiming().duration === 3000) && document.querySelectorAll("#home-title .name-rootwork path").length > 10'),"Rooted homepage name animation missing");
-  const grainBefore=await evaluate('document.querySelector("[data-fluid-grain]").getAttribute("d")');
-  await until(()=>evaluate(`document.querySelector("[data-fluid-grain]").getAttribute("d") !== ${JSON.stringify(grainBefore)}`),"Fluid grain did not deform");
-  const button = await evaluate('(()=>{const r=document.querySelector(".hero-actions .button").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
-  await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:button.x,y:button.y});
-  await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");const n=parseFloat(getComputedStyle(b).getPropertyValue("--mist-density"));return n>0&&n<1;})()'),"Mist must fade gradually");
-  await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");return getComputedStyle(b).color==="rgb(33, 30, 25)" && parseFloat(getComputedStyle(b).getPropertyValue("--mist-density"))>.99;})()'),"Mist did not settle");
-  assert(await evaluate('!document.querySelector(".botanical-vine,[data-branch-rail]")'),"Branch artwork must not be injected");
-  await send("Input.dispatchMouseEvent",{type:"mouseMoved",x:0,y:0});
-  await until(()=>evaluate('(()=>{const b=document.querySelector(".hero-actions .button");return !b.hasAttribute("data-mist-active") && parseFloat(getComputedStyle(b).getPropertyValue("--mist-density"))<.01;})()'),"Mist must fade out");
-  await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
-  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Tab",code:"Tab",windowsVirtualKeyCode:9});
-  await evaluate('document.querySelector(".hero-actions .button").focus()');
-  await until(()=>evaluate('document.querySelector(".hero-actions .button").matches(":focus-visible") && getComputedStyle(document.querySelector(".hero-actions .button")).color === "rgb(33, 30, 25)"'),"Keyboard focus interaction missing");
-  for(const width of [1440,1140]) {
+  await until(()=>evaluate('document.querySelectorAll("#home-title .glyph").length === 12 && document.querySelectorAll("#home-title .grow-leaf").length >= 4 && document.querySelector("#home-title .glyph").getAnimations().some(a=>a.animationName === "glyph-grow")'),"Growing homepage name missing");
+  assert.equal(await evaluate('document.querySelector("#home-title").getAttribute("aria-label")'),"Arman Mishra.","Name must stay readable to assistive tech");
+  await evaluate('scrollTo(0, document.querySelector("[data-grove-scene]").offsetHeight * .62)');
+  await until(()=>evaluate('document.querySelectorAll(".g-node.is-on").length >= 3 && document.querySelector("[data-cap=\'1\']").classList.contains("is-on")'),"Attack path did not draw on scroll");
+  await evaluate('scrollTo(0, document.querySelector("[data-grove-scene]").offsetHeight)');
+  await until(()=>evaluate('document.querySelectorAll(".g-node.is-on").length === 6 && document.querySelector("[data-grove-hops]").textContent === "6/6"'),"Attack path did not finish");
+  // Proof figures decode when they scroll into view.
+  await evaluate('document.querySelector(".proof-figures").scrollIntoView({block:"center"})');
+  await until(()=>evaluate('[...document.querySelectorAll(".proof-figures [data-decode]")].every(b=>b.classList.contains("is-open") && b.textContent === b.dataset.decode)'),"Redacted figures did not decode");
+  // Header: four sections, résumé, palette and theme controls, 44px targets.
+  for(const width of [1440,1000]) {
     await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
     await evaluate("scrollTo(0,0)");
-    assert(await evaluate('(()=>{const links=[...document.querySelectorAll(".nav-links a")];const nav=document.querySelector(".nav-links");const resume=document.querySelector(".header-resume");return links.length===8 && links.every(a=>parseFloat(getComputedStyle(a).borderTopLeftRadius)>=22 && a.getBoundingClientRect().height>=44) && nav.getBoundingClientRect().right<=resume.getBoundingClientRect().left && document.documentElement.scrollWidth<=innerWidth+1;})()'),"Header capsule layout at "+width);
+    assert(await evaluate('(()=>{const links=[...document.querySelectorAll(".nav-links a")];const resume=document.querySelector(".header-resume");return links.length===4 && links.every(a=>a.getBoundingClientRect().height>=44) && resume.getBoundingClientRect().height>=44 && document.documentElement.scrollWidth<=innerWidth+1;})()'),"Header layout at "+width);
   }
-  const navPoint=await evaluate('(()=>{const a=document.querySelector(".nav-links a");const r=a.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()');
-  await send("Input.dispatchMouseEvent",{type:"mouseMoved",...navPoint});
-  await until(()=>evaluate('(()=>{const a=document.querySelector(".nav-links a");return a.hasAttribute("data-mist-active") && parseFloat(getComputedStyle(a).getPropertyValue("--mist-density"))>.95 && getComputedStyle(a).backgroundImage.includes("radial-gradient") && parseFloat(getComputedStyle(a).borderTopLeftRadius)>=22;})()'),"Rounded nav fog missing");
-  await send("Emulation.setDeviceMetricsOverride",{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+  // Day/night switch persists.
+  await evaluate('document.querySelector("[data-theme-toggle]").click()');
+  await until(()=>evaluate('!!document.documentElement.dataset.theme && localStorage.getItem("grove-theme") === document.documentElement.dataset.theme'),"Theme switch did not persist");
+  const theme=await evaluate('document.documentElement.dataset.theme');
+  await navigate("/projects/");
+  assert.equal(await evaluate('document.documentElement.dataset.theme'),theme,"Theme must survive navigation");
+  assert(await evaluate('document.querySelectorAll(".section-tabs a").length === 2 && document.querySelector(".nav-links a[aria-current]").textContent === "Work"'),"Section tabs missing on Work");
+  // ⌘K terminal opens, runs a command, closes on Escape.
+  await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"k",code:"KeyK",windowsVirtualKeyCode:75,modifiers:2});
+  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"k",code:"KeyK",windowsVirtualKeyCode:75,modifiers:2});
+  await until(()=>evaluate('!document.querySelector("[data-palette]").hidden && document.activeElement === document.querySelector("[data-palette-input]")'),"Palette did not open");
+  await evaluate('(()=>{const i=document.querySelector("[data-palette-input]");i.value="ls wins";i.form.requestSubmit();})()');
+  assert(await evaluate('document.querySelector("[data-palette-out]").textContent.includes("national titles")'),"Palette command failed");
+  await send("Input.dispatchKeyEvent",{type:"rawKeyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await until(()=>evaluate('document.querySelector("[data-palette]").hidden'),"Palette did not close");
+  // About name grows too.
   await navigate("/about/");
-  await until(()=>evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().some(a=>a.animationName === "root-ink-cycle" && a.effect.getTiming().iterations === Infinity) && !!document.querySelector(".rooted-about .name-rootwork")'),"Recurring rooted name animation missing");
-  await navigate("/");
-  await evaluate("scrollTo(0,document.documentElement.scrollHeight)");
-  await until(()=>evaluate('document.querySelector("[data-wood-grain]").hasAttribute("transform")'),"Scroll-linked art did not update");
+  await until(()=>evaluate('document.querySelectorAll(".about-name .glyph").length > 8 && !!document.querySelector(".about-name .grow-layer")'),"About name did not grow");
+  // Motion opt-out persists and stills the hero.
   await evaluate('document.querySelector("[data-motion-toggle]").click()');
-  assert(await evaluate('document.documentElement.classList.contains("motion-off")'));
-  const still=await evaluate('document.querySelector("[data-fluid-grain]").getAttribute("d")');
-  await sleep(220);
-  assert.equal(await evaluate('document.querySelector("[data-fluid-grain]").getAttribute("d")'),still,"Fluid background must stop with motion disabled");
+  assert(await evaluate('document.documentElement.classList.contains("motion-off") && localStorage.getItem("atelier-motion") === "off"'));
+  await navigate("/");
+  assert(await evaluate('!document.querySelector("[data-grove-scene]").classList.contains("is-live") && document.querySelector("#home-title").classList.contains("is-grown")'),"Motion opt-out must still the hero");
   await navigate("/field-manual/");
   assert(await evaluate('document.querySelector("[data-book-intro]").hidden && !document.querySelector("[data-manual-frame]").inert'),"Motion opt-out must skip book introduction");
   await until(()=>evaluate('document.querySelector("[data-manual-frame]").contentDocument?.documentElement.classList.contains("motion-off")'),"Reader motion preference not synchronized");
   assert(await evaluate('(()=>{const doc=document.querySelector("[data-manual-frame]").contentDocument;const link=doc.querySelector("a[href]:not(.skip-link)");return !!link;})()'),"Reader navigation missing");
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
-  for(const path of ["/","/projects/","/research/","/about/"]) {
+  for(const path of ["/","/projects/","/research/","/about/","/achievements/","/contact/"]) {
     await navigate(path);
     assert(await evaluate("document.documentElement.scrollWidth <= innerWidth+1"),"Mobile overflow: "+path);
   }
-  assert(await evaluate('document.querySelector(".rooted-about .rooted-ink").getAnimations().length === 0'),"Motion opt-out must stop rooted name");
-  assert(await evaluate('getComputedStyle(document.querySelector(".hero-actions .button")).transitionDuration.split(",").every(x=>parseFloat(x)===0)'),"Motion opt-out must stop hover transitions");
+  assert(await evaluate('getComputedStyle(document.querySelector(".button")).transitionDuration.split(",").every(x=>parseFloat(x)===0)'),"Motion opt-out must stop hover transitions");
+  await evaluate('localStorage.setItem("atelier-motion","on")');
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"reduce"}]});
-  await until(()=>evaluate('document.documentElement.classList.contains("motion-off") && document.querySelector("[data-motion-toggle]").disabled'),"Reduced motion preference ignored");
-  console.log("Chromium: artwork, mist hover, persistent opt-out, reader skip, mobile layout and reduced motion passed.");
+  await navigate("/");
+  await until(()=>evaluate('document.documentElement.classList.contains("motion-off") && document.querySelector("[data-motion-toggle]").disabled && !document.querySelector("[data-grove-scene]").classList.contains("is-live")'),"Reduced motion preference ignored");
+  console.log("Chromium: grove hero, growing names, decode, theme, palette, opt-out, reader sync, mobile layout and reduced motion passed.");
 } finally {
   socket?.close();
   chrome.kill();

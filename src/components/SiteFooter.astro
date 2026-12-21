@@ -1,20 +1,36 @@
 ---
 import { profile } from "../data/profile";
 import { counterOrigin } from "../../analytics.mjs";
+import { sections } from "../lib/nav";
 ---
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div>
-      <a class="footer-wordmark" href="/" aria-label="Arman Mishra home"><img class="brand-sigil" src="/brand-sigil.png" width="42" height="42" alt="" decoding="async" /><span class="brand-name">arman mishra<span>.</span></span></a>
-      <p class="footer-note">{profile.tagline}</p>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-wordmark" href="/" aria-label="Arman Mishra home">arman mishra<span>.</span></a>
+        <p class="footer-note">{profile.tagline}. Press <kbd>⌘K</kbd> or <kbd>/</kbd> anywhere for the terminal.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Site</strong>
+        <ul>
+          {sections.flatMap(({ label, href, pages }) => pages.length ? pages.slice(0, 2) : [{ label, href }]).map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          <li><a href="/field-manual/">Field Manual</a></li>
+          <li><a href="/resume/">Résumé</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <strong>Elsewhere</strong>
+        <ul>
+          <li><a href={profile.github} target="_blank" rel="me noopener noreferrer">GitHub ↗</a></li>
+          <li><a href={profile.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          {counterOrigin && <li><a href="/contact/#privacy">Privacy</a></li>}
+        </ul>
+      </div>
     </div>
-    <div class="footer-links">
-      <a href="/github/">Open source</a>
-      {counterOrigin && <a href="/contact/#privacy">Privacy</a>}
-      <a href={profile.github} target="_blank" rel="me noopener noreferrer">GitHub ↗</a>
-      <a href={profile.linkedin} target="_blank" rel="me noopener noreferrer">LinkedIn ↗</a>
-      <a href={`mailto:${profile.email}`}>Email ↗</a>
+    <div class="footer-base">
+      <span>© {new Date().getFullYear()} Arman Mishra</span>
+      <div class="motion-preference"><button type="button" data-motion-toggle aria-pressed="false">Motion: on</button></div>
     </div>
-    <p class="footer-copy">© {new Date().getFullYear()} Arman Mishra</p>
   </div>
 </footer>

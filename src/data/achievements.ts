@@ -1,5 +1,11 @@
 export const competitions = [
   {
+    event: "Shikhar CTF 2026 (IIT Jammu)",
+    place: 1,
+    format: "Team",
+    detail: "National · ~300 players",
+  },
+  {
     event: "CyberArena CTF 2026",
     place: 1,
     format: "Team",
@@ -76,8 +82,8 @@ export const competitions = [
 ];
 
 // Reported career totals; the competition list above is a selection, not a complete history.
-export const wins = 11;
-export const nationalWins = 5;
+export const wins = 12;
+export const nationalWins = 6;
 export const podiums = competitions.filter(({ place }) => place <= 3).length;
 
 export const labs = [

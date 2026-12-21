@@ -97,12 +97,12 @@ with ZipFile("public/documents/field-manual-ui-refined.zip") as archive:
     original_css = archive.read(prefix + "site.css")
     original_js = archive.read(prefix + "site.js")
     original_index = archive.read(prefix + "search-index.js")
-expected_css = original_css.decode("utf-8") + "\n" + Path("src/styles/manual-atelier.css").read_text(encoding="utf-8") + "\n" + Path("src/styles/botanical-controls.css").read_text(encoding="utf-8") + "\n"
+expected_css = original_css.decode("utf-8") + "\n" + Path("src/styles/manual-atelier.css").read_text(encoding="utf-8") + "\n"
 if (reader / "assets/site.css").read_text(encoding="utf-8") != expected_css:
     raise SystemExit("Reader web theme does not match the expected overlay")
 old_theme = b"if (localStorage.getItem('field-manual-theme') === 'paper') root.dataset.theme = 'paper';"
 new_theme = b"root.dataset.theme = localStorage.getItem('field-manual-theme-atelier2') === 'nocturne' ? 'nocturne' : 'paper';"
-if old_theme not in original_js or (reader / "assets/site.js").read_bytes() != original_js.replace(old_theme, new_theme, 1).replace(b"localStorage.setItem('field-manual-theme'", b"localStorage.setItem('field-manual-theme-atelier2'") + Path("src/scripts/manual-motion.js").read_bytes():
+if old_theme not in original_js or (reader / "assets/site.js").read_bytes() != original_js.replace(old_theme, new_theme, 1).replace(b"localStorage.setItem('field-manual-theme'", b"localStorage.setItem('field-manual-theme-atelier2'") + Path("src/scripts/reader-sync.js").read_bytes():
     raise SystemExit("Reader JavaScript changed beyond the theme preference")
 if (reader / "assets/search-index.js").read_bytes() != original_index:
     raise SystemExit("Reader search index changed")
@@ -110,14 +110,14 @@ print("Verified reader theme overlay, unchanged search index and theme-only Java
 
 for page in reader.rglob("*.html"):
     markup = page.read_text(encoding="utf-8")
-    if 'assets/site.css?v=atelier5"' not in markup or 'assets/site.js?v=atelier5"' not in markup or 'data-theme="paper"' not in markup:
+    if 'assets/site.css?v=grove1"' not in markup or 'assets/site.js?v=grove1"' not in markup or 'data-theme="paper"' not in markup:
         raise SystemExit(f"{page}: versioned reader assets or default theme missing")
 
 # Decorative layer must never introduce duplicate IDs or alter the reader.
 home_markup = (dist / "index.html").read_text(encoding="utf-8")
-for marker in ("YGGDRASIL", "data-wood-grain", "data-motion-toggle"):
+for marker in ("data-grove-scene", "data-grove-art", "data-grow", "data-motion-toggle", "data-palette", "data-theme-toggle"):
     if marker not in home_markup:
-        raise SystemExit(f"Missing woodland component: {marker}")
+        raise SystemExit(f"Missing grove component: {marker}")
 class WoodlandMarkup(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -133,4 +133,4 @@ if home_tree.rails != 0:
     raise SystemExit("Unexpected branch rail on homepage")
 if manual_tree.rails:
     raise SystemExit("Decorative scroll rail must not overlap the embedded reader")
-print("Woodland artwork and motion controls present; Field Manual isolated.")
+print("Grove artwork, terminal and motion controls present; Field Manual isolated.")

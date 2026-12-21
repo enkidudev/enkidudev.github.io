@@ -1,36 +1,44 @@
 ---
 import { Icon } from "astro-icon/components";
+import { sections, sectionFor } from "../lib/nav";
 
-const primary = [
-  { label: "Projects", href: "/projects/" },
-  { label: "Research", href: "/research/" },
-  { label: "Writeups", href: "/writeups/" },
-  { label: "My Field Manual", href: "/field-manual/" },
-  { label: "Blog", href: "/blog/" },
-  { label: "About", href: "/about/" },
-  { label: "Credentials", href: "/credentials/" },
-  { label: "Contact", href: "/contact/" },
-];
 const current = Astro.url.pathname;
-const credentialPages = ["/certifications/", "/achievements/", "/skills/"];
-const active = (href: string) =>
-  current === href ? "page" :
-  current.startsWith(href) || (href === "/credentials/" && credentialPages.includes(current)) ? "location" : undefined;
+const section = sectionFor(current);
+const showTabs = section && section.pages.length > 1;
+const tabCurrent = (href: string) =>
+  current === href ? "page" : href !== "/projects/" && current.startsWith(href) ? "location" :
+  href === "/projects/" && current.startsWith("/projects/") ? "location" : undefined;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/" aria-label="Arman Mishra home"><img class="brand-sigil" src="/brand-sigil.png" width="42" height="42" alt="" decoding="async" /><span class="brand-name">arman<span>.</span></span></a>
+    <a class="wordmark" href="/" aria-label="Arman Mishra home">arman<span>.</span></a>
     <nav class="nav-links" aria-label="Main navigation">
-      {primary.map(({ label, href }) => <a href={href} aria-current={active(href)}>{label}</a>)}
+      {sections.map(({ label, href }) => (
+        <a href={href} aria-current={section?.href === href ? (current === href ? "page" : "location") : undefined}>{label}</a>
+      ))}
     </nav>
-    <a class="button button-secondary header-resume" href="/resume/" aria-current={active("/resume/")}>Résumé <Icon name="lucide:arrow-up-right" /></a>
+    <button class="palette-trigger" type="button" data-palette-open aria-label="Open command palette" aria-keyshortcuts="Control+K Meta+K">⌘K</button>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between day and night">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <g class="theme-sun"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></g>
+        <path class="theme-moon" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z" />
+      </svg>
+    </button>
+    <a class="button header-resume" href="/resume/" aria-current={current.startsWith("/resume/") ? "page" : undefined}>Résumé</a>
     <details class="mobile-nav" data-mobile-nav>
-      <summary class="button button-secondary"><Icon name="lucide:menu" /> Menu</summary>
+      <summary class="icon-button" aria-label="Menu"><Icon name="lucide:menu" /></summary>
       <nav aria-label="Mobile navigation">
-        {[...primary, { label: "Résumé", href: "/resume/" }].map(({ label, href }) => (
-          <a href={href} aria-current={active(href)}>{label}</a>
+        {[...sections.flatMap(({ label, href, pages }) => pages.length ? pages : [{ label, href }]), { label: "Résumé", href: "/resume/" }].map(({ label, href }) => (
+          <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
         ))}
       </nav>
     </details>
   </div>
+  {showTabs && (
+    <div class="section-tabs">
+      <nav class="container" aria-label={`${section.label} pages`}>
+        {section.pages.map(({ label, href }) => <a href={href} aria-current={tabCurrent(href)}>{label}</a>)}
+      </nav>
+    </div>
+  )}
 </header>
