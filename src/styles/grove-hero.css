@@ -20,9 +20,9 @@
 .grove-cap .hero-actions { margin-top: 6px; }
 
 .grove-view { position: relative; overflow: hidden; border-left: 1px solid var(--line); }
-.grove-art { position: absolute; left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%); }
+.grove-art { position: absolute; left: 50%; top: 0; height: 100%; width: auto; overflow: visible; transform: translateX(-50%); }
 .js .grove-art { will-change: transform; }
-.grove-gauge { position: absolute; right: 18px; bottom: 18px; padding: 6px 10px; border-radius: 10px; background: var(--soil); color: var(--muted); text-align: right; font: 500 .76rem/1.5 var(--mono); transition: background-color .5s; }
+.grove-gauge { position: absolute; right: 18px; bottom: 18px; padding: 6px 10px; border-radius: 10px; background: var(--soil); color: var(--muted); text-align: right; font: 500 .8rem/1.5 var(--mono); transition: background-color .5s; }
 .grove-gauge b { display: block; color: var(--ink); font: 400 2rem/1 var(--serif); }
 .grove-hint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font: .78rem var(--mono); transition: opacity .4s; }
 .js .grove-hint { display: flex; }
@@ -68,17 +68,45 @@
 .grove-scene:not(.is-live) .grove-art { height: 100%; }
 
 @media (max-width: 820px) {
-  .grove-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: 50% 50%; }
+  .grove-stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 42fr) minmax(0, 58fr); }
   .grove-view { order: -1; border-left: 0; border-bottom: 1px solid var(--line); }
-  .grove-cap { inset: 0 var(--gutter); justify-content: flex-start; padding-top: 22px; gap: 14px; }
-  .grove-cap h1 { font-size: clamp(3.1rem, 15vw, 4.6rem); }
-  .grove-cap h2 { font-size: clamp(2.1rem, 9vw, 2.8rem); }
-  .grove-lead { font-size: .98rem; }
-  .g-name { font-size: 24px; }
-  .g-detail { font-size: 18px; }
+  .grove-cap { inset: 0 var(--gutter); justify-content: flex-start; padding-top: clamp(14px, 3svh, 26px); gap: clamp(10px, 1.8svh, 16px); }
+  .grove-cap h1 { font-size: clamp(2.8rem, 13.5vw, 4.4rem); }
+  .grove-cap h2 { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .grove-lead { font-size: .97rem; line-height: 1.55; }
+  .grove-proof { font-size: .8rem; }
+  .grove-cap .hero-actions { flex-wrap: nowrap; margin-top: 2px; }
+  .grove-cap .hero-actions .button { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
+  .g-name { font-size: 19px; }
+  .g-detail { font-size: 14px; }
+  .grove-gauge { display: none; }
   .grove-hint { display: none !important; }
   .grove-scene:not(.is-live) .grove-stage { grid-template-rows: 60svh auto; }
   .grove-scene:not(.is-live) .grove-copy { padding: 32px var(--gutter); }
   .grove-scene:not(.is-live) .grove-cap { padding-top: 0; }
+}
+/* tablets in portrait: more tree, buttons at a natural width */
+@media (min-width: 600px) and (max-width: 820px) and (min-height: 761px) {
+  .grove-stage { grid-template-rows: minmax(0, 56fr) minmax(0, 44fr); }
+  .grove-cap { padding-top: 32px; }
+  .grove-cap .hero-actions .button { flex: 0 0 auto; padding-inline: 22px; }
+  .grove-gauge { display: block; }
+}
+/* short phones (SE, older Androids): keep the call to action above the fold */
+@media (max-width: 820px) and (max-height: 760px) {
+  .grove-more { display: none; }
+  .grove-stage { grid-template-rows: minmax(0, 38fr) minmax(0, 62fr); }
+}
+@media (max-width: 820px) and (max-height: 600px) {
+  .grove-cap h1 { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+  .grove-proof { display: none; }
+}
+/* landscape phones: side by side again, compact */
+@media (max-height: 520px) and (orientation: landscape) {
+  .grove-stage { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); grid-template-rows: none; }
+  .grove-view { order: 0; border-bottom: 0; border-left: 1px solid var(--line); }
+  .grove-cap { justify-content: center; padding-top: 0; }
+  .grove-cap h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); }
+  .grove-more, .grove-proof { display: none; }
 }
 @media (max-height: 640px) and (min-width: 821px) { .grove-cap h1 { font-size: clamp(3.4rem, 7vw, 6rem); } .grove-cap { gap: 14px; } }

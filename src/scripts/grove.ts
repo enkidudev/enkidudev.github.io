@@ -112,6 +112,7 @@ let lastFocus: Element | null = null;
 const isOpen = () => palette && !palette.hidden;
 function openPalette() {
   if (!palette || isOpen()) return;
+  document.querySelector<HTMLDetailsElement>("[data-mobile-nav]")?.removeAttribute("open");
   lastFocus = document.activeElement;
   palette.hidden = false;
   if (out && !out.childElementCount) print("welcome to the grove. type help, or tap a command.", "dim");
@@ -193,16 +194,17 @@ function grow(heading: HTMLElement) {
   const start = 0.15 + glyphs.length * 0.075;
   function build() {
     layer?.remove();
-    const box = heading.getBoundingClientRect();
-    if (!box.width) return;
+    // Layout offsets, not getBoundingClientRect: the glyphs may still be mid-animation
+    // (translated and scaled), and transforms must not move the roots or sprouts.
+    if (!heading.offsetWidth) return;
     const fs = parseFloat(getComputedStyle(heading).fontSize);
-    const b1 = m1.getBoundingClientRect().top - box.top, b2 = m2.getBoundingClientRect().top - box.top;
-    const lastTop = glyphs.at(-1)!.getBoundingClientRect().top;
-    const lastLine = glyphs.filter((g) => Math.abs(g.getBoundingClientRect().top - lastTop) < fs * .3);
-    const firstTop = glyphs[0].getBoundingClientRect().top;
-    const firstLine = glyphs.filter((g) => Math.abs(g.getBoundingClientRect().top - firstTop) < fs * .3);
-    const x0 = lastLine[0].getBoundingClientRect().left - box.left + fs * .02;
-    const x1 = lastLine.at(-1)!.getBoundingClientRect().right - box.left;
+    const b1 = m1.offsetTop, b2 = m2.offsetTop;
+    const lastTop = glyphs.at(-1)!.offsetTop;
+    const lastLine = glyphs.filter((g) => Math.abs(g.offsetTop - lastTop) < fs * .3);
+    const firstTop = glyphs[0].offsetTop;
+    const firstLine = glyphs.filter((g) => Math.abs(g.offsetTop - firstTop) < fs * .3);
+    const x0 = lastLine[0].offsetLeft + fs * .02;
+    const x1 = lastLine.at(-1)!.offsetLeft + lastLine.at(-1)!.offsetWidth;
     const svg = svgEl("svg", { class: "grow-layer" + (built ? " done" : ""), "aria-hidden": "true" }) as SVGSVGElement;
     const add = (node: SVGElement, delay?: number) => { if (delay != null) node.style.animationDelay = `${delay}s`; svg.append(node); return node; };
     const y = b2 + fs * .045, w = x1 - x0, sw = Math.max(1.1, fs * .016);
@@ -224,16 +226,15 @@ function grow(heading: HTMLElement) {
         g.append(leaf); svg.append(g);
       });
     };
-    const rect = (g: Element) => g.getBoundingClientRect();
-    const first = rect(glyphs[0]);
-    sprout(first.left - box.left + first.width * .5, b1 - fs * .68, 0, fs * .2, start + .2);
-    if (firstLine.length > 1 && firstLine.at(-1) !== glyphs.at(-1)) {
-      const end = rect(firstLine.at(-1)!);
-      sprout(end.right - box.left - fs * .05, b1 - fs * .44, 12, fs * .15, start + .5);
+    const first = glyphs[0];
+    sprout(first.offsetLeft + first.offsetWidth * .5, b1 - fs * .68, 0, fs * .2, start + .2);
+    const firstEnd = firstLine.at(-1)!;
+    if (firstLine.length > 1 && firstEnd !== glyphs.at(-1) && firstLine.length < glyphs.length) {
+      sprout(firstEnd.offsetLeft + firstEnd.offsetWidth - fs * .05, b1 - fs * .44, 12, fs * .15, start + .5);
     }
     if (glyphs.at(-1)!.textContent === ".") {
-      const dot = rect(glyphs.at(-1)!);
-      sprout(dot.left - box.left + dot.width * .35 + fs * .03, b2 - fs * .07, 18, fs * .24, start + .8);
+      const dot = glyphs.at(-1)!;
+      sprout(dot.offsetLeft + dot.offsetWidth * .35 + fs * .03, b2 - fs * .07, 18, fs * .24, start + .8);
     }
     heading.append(svg);
     layer = svg;
@@ -268,3 +269,23 @@ if ("IntersectionObserver" in window) {
   }), { threshold: .6 });
   decodeTargets.forEach((el) => watcher.observe(el));
 } else decodeTargets.forEach(decode);
+
+/* ---------- section tabs: show where they continue, keep the current tab in view ---------- */
+document.querySelectorAll<HTMLElement>(".section-tabs nav").forEach((strip) => {
+  const sync = () => {
+    const overflow = strip.scrollWidth > strip.clientWidth + 2;
+    const atStart = strip.scrollLeft < 4, atEnd = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 4;
+    strip.classList.toggle("is-overflowing", overflow);
+    strip.classList.toggle("is-end", overflow && atEnd && !atStart);
+    strip.classList.toggle("is-middle", overflow && !atStart && !atEnd);
+  };
+  const active = strip.querySelector<HTMLElement>("[aria-current]");
+  if (active && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+  strip.addEventListener("scroll", sync, { passive: true });
+  new ResizeObserver(sync).observe(strip);
+  sync();
+});
+
+/* ---------- mobile menu: close when the viewport grows past it (site.ts handles the rest) ---------- */
+const mobileNav = document.querySelector<HTMLDetailsElement>("[data-mobile-nav]");
+matchMedia("(min-width: 981px)").addEventListener("change", (query) => { if (query.matches && mobileNav) mobileNav.open = false; });

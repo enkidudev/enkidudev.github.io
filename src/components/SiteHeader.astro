@@ -28,9 +28,18 @@ const tabCurrent = (href: string) =>
     <details class="mobile-nav" data-mobile-nav>
       <summary class="icon-button" aria-label="Menu"><Icon name="lucide:menu" /></summary>
       <nav aria-label="Mobile navigation">
-        {[...sections.flatMap(({ label, href, pages }) => pages.length ? pages : [{ label, href }]), { label: "Résumé", href: "/resume/" }].map(({ label, href }) => (
-          <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
+        {sections.map(({ label, href, pages }) => (
+          <>
+            {pages.length > 0 && <span class="mobile-nav-group" aria-hidden="true">{label}</span>}
+            {(pages.length ? pages : [{ label, href }]).map((page) => (
+              <a href={page.href} aria-current={current === page.href ? "page" : undefined}>{page.label}</a>
+            ))}
+          </>
         ))}
+        <div class="mobile-nav-tools">
+          <a class="button button-primary" href="/resume/">Résumé</a>
+          <button class="button" type="button" data-palette-open>Terminal</button>
+        </div>
       </nav>
     </details>
   </div>

@@ -111,6 +111,12 @@ try {
   assert(await evaluate('document.querySelector("[data-book-intro]").hidden && !document.querySelector("[data-manual-frame]").inert'),"Motion opt-out must skip book introduction");
   await until(()=>evaluate('document.querySelector("[data-manual-frame]").contentDocument?.documentElement.classList.contains("motion-off")'),"Reader motion preference not synchronized");
   assert(await evaluate('(()=>{const doc=document.querySelector("[data-manual-frame]").contentDocument;const link=doc.querySelector("a[href]:not(.skip-link)");return !!link;})()'),"Reader navigation missing");
+  // Small phone: the hero's calls to action must sit above the fold, with live motion on.
+  await evaluate('localStorage.setItem("atelier-motion","on")');
+  await send("Emulation.setDeviceMetricsOverride",{width:375,height:667,deviceScaleFactor:1,mobile:true});
+  await navigate("/");
+  assert(await evaluate('(()=>{const b=[...document.querySelectorAll("[data-cap=\'0\'] .hero-actions .button")];return b.length===2 && b.every(x=>{const r=x.getBoundingClientRect();return r.bottom<=innerHeight && r.height>=44;});})()'),"Hero buttons below the fold on a small phone");
+  await evaluate('document.querySelector("[data-motion-toggle]").click()');
   await send("Emulation.setDeviceMetricsOverride",{width:390,height:844,deviceScaleFactor:1,mobile:true});
   for(const path of ["/","/projects/","/research/","/about/","/achievements/","/contact/"]) {
     await navigate(path);
