@@ -24,7 +24,8 @@ if (scene && view && art) {
     viewHeight = view!.clientHeight;
     const width = view!.clientWidth;
     if (live) {
-      scale = Math.min(width / 600, viewHeight / 540);
+      // On phones the view is short, so frame just the crown and the ground line at first.
+      scale = Math.min(width / 600, viewHeight / (width < 821 ? 470 : 540));
       art!.style.height = `${1100 * scale}px`;
       art!.style.width = `${600 * scale}px`;
     } else {
